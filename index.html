@@ -2661,6 +2661,166 @@ body:has(.fuelModal[open]){overflow:hidden}
 #hub .driverStop .moneyLinks{margin:0}
 #hub .driverStop p{margin:0}
 @media(max-width:400px){.driverCosts{padding:15px}.fuelModal{padding:16px}}
+
+/* Historial del intermediario */
+#hub .dashLinks{flex-wrap:wrap;gap:4px 22px}
+#hub .dashLinks .historyLink{background:#e0f2ed;border-radius:10px;min-height:40px;padding:0 14px}
+.historyPage{container:history / inline-size;margin-top:28px;font-size:1rem;line-height:1.45}
+.historyPage [hidden]{display:none!important}
+.historyTop,.hPeriod,.hTools,.hPages,.historyPage [role=group],.hLeaders>div,#histOrdering{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.historyTop,.hPeriod,.hTools,.hPages{justify-content:space-between}
+.historyTop{margin-bottom:19px}
+.historyTop .eyebrow{color:var(--green);font-weight:750;margin-bottom:4px}
+#hub .historyPage button{font-size:14px;padding:9px 14px}
+#histFilters,#histKPIs>div,.hCompare{background:#fff;border:1px solid var(--stroke);border-radius:17px;box-shadow:var(--lift)}
+#histFilters{padding:12px 20px 15px}
+.hPeriod{margin-bottom:9px}
+.historyPage [role=group]{gap:3px}
+#hub .historyPage [role=group] button,#hub .historyPage [data-clear],#hub [data-hback],#hub .hLeaders button,#hub #histTable button{background:none;border:0;box-shadow:none;color:#42566c;border-radius:9px}
+#hub .historyPage [role=group] button[aria-pressed=true]{background:#e0f4ee;color:#005c50}
+#hub .historyPage [role=group] button:hover,#hub .historyPage [data-clear]:hover,#hub [data-hback]:hover{background:#f1f5f8;color:#005c50}
+#hub .historyPage [data-clear],#hub [data-hback]{color:#00685b}
+.histFields,#histKPIs{display:grid;gap:14px}
+.histFields{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(2,minmax(0,1.42fr))}
+.histFields>div{min-width:0}
+.histFields label{display:block;font-size:14px;margin-bottom:6px;color:#334c61}
+#hub .historyPage select,#hub .historyPage input[type=date]{background-color:#fff;font-size:16px;border:1px solid #adbfcd;border-radius:10px;min-width:0;padding:8px 11px;min-height:45px;width:100%;font-weight:500}
+#hub .historyPage select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23325068' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 11px) center}
+#hub .historyPage input[aria-invalid=true]{border-color:#b43231}
+#hError,.hLoss{color:#a1302e}
+#hDateNote,.hHint,.historyPage small,.hHelp p,.hBreakdown p{font-size:14px;color:#516477}
+#hDateNote{margin-top:10px;font-size:13px}
+#histKPIs{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}
+#histKPIs>div{display:grid;align-content:start;gap:4px;padding:17px 19px;min-width:0}
+#histKPIs span{font-size:14px;font-weight:650}
+#histKPIs strong{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.038em;line-height:1.28;overflow-wrap:anywhere}
+#histKPIs>div:nth-child(2){background:#113d3e;color:white;border-color:#113d3e}
+#histKPIs>div:nth-child(2) small{color:#9aefd1}
+#histKPIs>div:nth-child(4) strong{color:#995012}
+.hCompare{margin-top:16px;overflow:clip}
+.hTools{padding:11px 17px;border-bottom:1px solid var(--stroke)}
+ .hTools::after{content:'Ordena las columnas para comparar';margin-left:auto;font-size:13px;color:#53677b}
+ @container history (max-width:980px){.hTools::after{display:none}}
+#histOrdering{display:none}
+.hLeaders{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;padding:16px 22px;font-size:14px}
+.hLeaders>div{gap:5px 9px}
+.hLeaders span{color:#53677b}
+#hub .hLeaders button{min-height:34px;text-align:left;padding:0;color:#006859;overflow-wrap:anywhere}
+#hub .hLeaders button:hover,#hub #histTable tbody button:hover{text-decoration:underline}
+.hLeaders>div+div{border-inline-start:1px solid var(--stroke);padding-left:20px}
+.hGrid{overflow:auto;max-height:70vh}
+#histTable{border-spacing:0;border-collapse:separate;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#histTable th,#histTable td{border-bottom:1px solid #e5ebef;padding:11px 12px;vertical-align:middle}
+#histTable th{background:#fff}
+#histTable tr>*:first-child{text-align:left;padding-left:20px;position:sticky;left:0;z-index:1}
+#histTable tr>*:last-child{padding-right:20px}
+#histTable thead th{position:sticky;top:0;z-index:2;background:#f0f4f7;padding-block:2px}
+#histTable thead th:first-child{z-index:3}
+#hub #histTable button{padding:0;gap:6px;font-size:14px;justify-content:flex-start;text-align:left;min-height:44px;border-radius:4px}
+#hub #histTable thead th:not(:first-child) button{margin-left:auto;white-space:nowrap}
+#hub #histTable thead button>span{width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 3px 3px 0;opacity:.38}
+#hub #histTable th[aria-sort] button{color:#006557}
+#hub #histTable th[aria-sort] button>span{opacity:1}
+#hub #histTable th[aria-sort=ascending] button>span{transform:rotate(225deg);margin:3px 3px 0 0}
+#hub #histTable tbody button{color:#006959;font-size:15px;overflow-wrap:anywhere;justify-content:space-between;width:100%}
+#histTable tr:hover>*{background:#f4faf8}
+#histTable b{font-weight:750}
+#histTable tbody td{white-space:nowrap}
+.hTrack{display:block;height:5px;background:#e1ebe9;border-radius:5px;min-width:92px;margin-top:6px}
+.hTrack i{display:block;border-radius:5px;height:100%}
+.hAffected{padding:4px 9px;border-radius:8px;font-weight:650}
+.hAffected.hasEvents{background:#fff1dc;color:#8c4609}
+.hHint{padding:14px 20px;font-size:13px}
+.hHelp{margin:12px 0 20px}
+.hHelp summary{cursor:pointer;color:#056555;padding:12px 0;width:fit-content;font-size:14px}
+.hHelp p,.hBreakdown p{margin:8px 0}
+.hEmpty{padding:40px 22px;text-align:center}
+.hEmpty button{margin:auto}.hEmpty p{margin:8px 0}
+#hResults,#hTrips{scroll-margin-top:10px}
+.hBreakdown{padding:10px 22px 22px}
+#hub [data-hback]{padding-left:0}
+.hBreakdown h2{font-size:22px;overflow-wrap:anywhere}
+.hBreakdown h3{font-size:16px;margin-top:14px}
+.hCauses{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 16px}
+.hCauses span{padding:5px 10px;font-size:14px;border-radius:7px;background:#fff1dc;color:#884506}
+.hCauses b{margin-left:5px}
+#hTrips{list-style:none;padding:0;margin:12px 0}
+#hTrips li{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;gap:13px;padding:14px 0;font-size:14px;border-top:1px solid var(--stroke);overflow-wrap:anywhere}
+#hTrips li>div:last-child{text-align:right}
+#hTrips strong,#hTrips small{display:block}
+.hPages{margin-bottom:12px}
+@container history (max-width:980px){
+ .histFields,#histKPIs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #histOrdering #hSort{flex:1;min-width:0}
+ @container history (min-width:820px){
+  #histKPIs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #histKPIs>div{padding-inline:14px}
+  .histFields{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(2,minmax(0,1.36fr))}
+ }
+ .hGrid{overflow:visible;max-height:none}
+ #histTable,#histTable tbody{display:block}
+ #histTable thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;visibility:hidden}
+ #histOrdering{display:flex;flex-wrap:nowrap}
+ #histTable tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;padding:0 16px 12px}
+ #histTable tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--stroke);border-radius:14px;padding:13px 16px;align-content:start}
+ #histTable tbody tr th{grid-column:1/-1;position:static;padding:0}
+ #histTable tbody tr td{display:flex;justify-content:space-between;align-items:center;position:relative;padding:9px 0;gap:6px;flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;border:0}
+ #histTable td::before{content:attr(data-label);color:#586d80}
+ #histTable tbody tr td:nth-child(even){margin-right:12px}
+ #histTable tbody tr td:nth-child(odd){margin-left:12px}
+ #histTable tbody tr td:nth-child(2){grid-column:1/-1;margin:0}
+ .hTrack{display:none}
+ .hLeaders{gap:7px}
+ .hLeaders>div{align-content:start}
+ #hTrips li{grid-template-columns:1fr 1fr}
+ #hTrips li>div:first-child{grid-column:1/-1}
+}
+@container history (max-width:650px){
+ .historyTop{gap:3px}
+ #hub .historyTop button{padding:0;border:0;background:none;color:var(--green)}
+ .hPeriod{gap:0;flex-wrap:nowrap}
+ #hub .historyPage .hPeriod [data-clear]{padding:4px;min-width:42px}
+ .hPeriod [data-clear] span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .historyTop{margin-bottom:5px}
+ #histOrdering #hSort{width:0;flex:1}
+ #hub .historyPage .hPeriod [role=group]{gap:0;flex-wrap:nowrap}
+ #hub .historyPage [role=group] button,#hub .historyPage [data-clear]{font-size:14px;padding:7px 9px}
+ .histFields{gap:8px}
+ .histFields>div:nth-child(n+3){grid-column:1/-1}
+ #histFilters{padding:9px 13px 14px}
+ #histKPIs{gap:9px;margin:12px 0}
+ #histKPIs>div{padding:12px;gap:5px;border-radius:13px}
+ #histKPIs small{font-size:13px}
+ .hTools{padding:10px 12px}
+ .hLeaders{grid-template-columns:1fr;padding:13px 16px}
+ .hLeaders>div+div{border:0;padding:0}
+ .hLeaders span{width:100%}
+ #histOrdering{width:100%}
+ #histOrdering button{flex-shrink:0}
+ .hBreakdown{padding:10px 14px 18px}
+ #hTrips li{display:block}
+ #hTrips li>div:last-child{text-align:left}
+ #hTrips li>div+div{margin-top:9px}
+ #histTable tbody{padding:0 10px 8px}
+ #histTable tbody tr td{flex-direction:column;align-items:start}
+ #histTable tbody tr td:nth-child(2){flex-direction:row}
+ .hHint{padding:14px}
+}
+@media(max-width:520px){
+ #hub .dashLinks{gap:2px 14px}
+ #hub .dashLinks .historyLink{padding-inline:9px}
+ .historyPage{margin-top:19px}
+}
+@container history (max-width:365px){
+ #hub .historyPage [role=group] button{font-size:13px;padding-inline:6px}
+ #hub .historyPage input[type=date]{font-size:14px;padding:7px 5px}
+ #histKPIs strong{font-size:19px}
+ #histKPIs>div{padding:10px}
+ #hub .hPeriod [role=group] button{padding-inline:4px}
+ #hub .historyPage button#hDirection{font-size:13px;padding-inline:8px}
+ #hub .historyPage [data-days]{white-space:nowrap}
+ .hPages{gap:3px}
+}
 </style>
 </head>
 <body>
@@ -3471,13 +3631,13 @@ const primary=(txt,key,ic='arrow-right')=>B(key,txt,'primary',ic);
 const heading=(ey,h,t='')=>`<div><div class="eyebrow">${ey}</div><h1 id="htitle" tabindex="-1">${h}</h1>${t?'<p class="ex">'+t+'</p>':''}</div>`;
 const nav=()=>`<a class="skip" href="#htitle">Saltar al contenido</a><header class="navh"><div class="wrap navinner">
 <button type="button" data-hub="rapido" class="brand" aria-label="ShippiHub, inicio">${logo}</button>
-<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard'].includes(view))||(k==='home'&&!['rapido','directory','dashboard'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
+<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard','historico'].includes(view))||(k==='home'&&!['rapido','directory','dashboard','historico'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
 <div class="userblock"><span class="demoTag">Demo <span>· México</span></span><button type="button" data-hub="help" class="hint" aria-label="Guía de la demo" title="Guía de la demo">${ico('circle-help')||ico('circle-question-mark')}</button><span class="avatar" aria-label="Perfil de operaciones">OP</span></div></div></header>`;
 function leaveMap(){
  modeMap='';pilotFit=null;originFleet=false;desk.hidden=true;desk.classList.remove('solo','tallSheet');stopMenu.hidden=false;el('orders').hidden=true;root.hidden=false;el('notice').textContent='';map.closePopup();clearHistory()
 }
 function showHub(content,top=true){
- if(view!=='directory'&&view!=='access'&&view!=='dashboard')directoryPath(null);
+ if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
  root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
@@ -3737,6 +3897,7 @@ function decide(pass){
 function finish(proof){
  if(!podReady(x)||x.pod||proof.pending||!requirements(proof).every(Boolean))return;
  x.pod=proof;x.podDraft=null;x.step=7;
+ x.closedOn=x.daysAgo?inDays((delta()?1:0)-x.daysAgo):inDays(0);
  if(delta())log(arrival()+delta(),'Andén disponible','La bodega autorizó la descarga tras 24 h.','Bodega','Ruta',1);
  log(arrival()+delta()+29,'Evidencias registradas',proof.photos.length+(proof.photos.length===1?' evidencia':' evidencias')+' y firma de recepción · '+folio()+'-POD.','Conductor','Documentos',1,false,true);
  log(arrival()+delta()+30,'Entrega confirmada',(proof.observed?'Recibida con observaciones':'Recibida conforme')+' · '+folio()+'-POD.','Receptor','Documentos',1);
@@ -3879,6 +4040,7 @@ function controls(ev){
  if(k==='addClient')return editRecord('clients',0,c=>{if(!c.state)selectParty(x,c.id);x.confirmed=false;renderStep(false)});
  if(k==='addStaff')return editRecord('team',0,d=>{if(!d.state)x.leadId=d.id;renderStep(false)});
  if(k==='addProvider')return editRecord('providers',0,p=>{if(!p.state)return editRecord('trucks',0,()=>renderStep(),{provider:p.id,equipment:kind()});renderStep()});
+ if(k==='historico')return historyPage();
  if(k==='dashboard'||(k==='rapido'&&window.ShipLive))return dashboard();
  if(k==='rapido'||k==='quick')return entrada();
  if(k==='help')return guide();
@@ -4130,8 +4292,8 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
@@ -4144,6 +4306,7 @@ function openFromLink(){
   if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
   return true
  }
+ if(location.hash==='#historico'){historyPage();return true}
  if(location.hash==='#dashboard'){dashboard();return true}
  if(location.hash==='#operador'){operatorPage(trips.find(t=>t.id===84));return true}
  if(location.hash==='#movimientos'){tripMoney(trips.find(t=>t.id===84));return true}
@@ -6074,12 +6237,16 @@ function dashboard(){
  showHub(`<div class="dash">
   <div class="dashTop"><div><div class="eyebrow">Intermediario · México</div><h1 id="htitle" tabindex="-1">Resumen de operaciones</h1></div>
   <div class="dashButtons">${B('quick','Operación rápida','','zap')+B('compose','Cotizar','primary','plus')}</div></div>
-  <div class="dashLinks">${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')+flow('finance','Finanzas','wallet')}</div>
+  <div class="dashLinks">${B('historico','Histórico','historyLink','history')}${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')+flow('finance','Finanzas','wallet')}</div>
   <div id="summaryContent"></div><div id="dashStatus" class="vh" role="status"></div>
  </div>`);
  refreshDashboard()
 }
 function refreshDashboard(note=''){
+ if(view==='historico'&&!root.hidden&&el('histFilters')){
+  if(note)window.ShipLive?.status(note);
+  return updateHistory()
+ }
  const target=el('summaryContent');if(!target||root.hidden||view!=='dashboard')return;
  const estimating=el('netCalc')?.open;
  const prev=document.activeElement,focusId=[...target.querySelectorAll('button')].findIndex(v=>v===prev);
@@ -6146,6 +6313,295 @@ root.addEventListener('click',e=>{
  directoryPath(null);fleetBack();focusUnit(+target.dataset.unit)
 });
 
+// La muestra se genera por fecha de entrega. Cambiar los filtros o avanzar
+// un día conserva los resultados de todos los días que se superponen.
+const routesDemo=[
+ // Origen, destino, tarifa, margen base, incidencia (%), peso de la ruta.
+ ['Manzanillo','Guadalajara',21800,19,16,29],
+ ['Manzanillo','Ciudad de México',43200,14,31,22],
+ ['Guadalajara','Querétaro',19500,23,10,15],
+ ['Guadalajara','Manzanillo',18900,12,23,16],
+ ['Guadalajara','Aguascalientes',14200,17,11,10],
+ ['Guadalajara','Morelia',14800,10,38,8]
+];
+const historyRouteName=([origin,destination])=>origin+' → '+destination;
+const causeNames=['Espera en destino','Tráfico en carretera','Revisión documental','Falla mecánica','Desvío por obras'];
+const historyDays=180;
+const historyDate=n=>inDays(-n);
+const demoHistory=(()=>{
+ let day='',archive=[];
+ function build(){
+  const list=[];
+  for(let ago=0;ago<historyDays;ago++){
+   const date=historyDate(ago);
+   let seed=Math.imul(Number(date.replaceAll('-','')),2654435761)>>>0;
+   function rand(n){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    return Math.floor(seed*n/4294967296)
+   }
+   for(let j=0;j<4;j++){
+    let draw=rand(100);
+    const lane=routesDemo.findIndex(r=>(draw-=r[5])<0);
+    const spec=routesDemo[lane],client=rand(4)+1,provider=rand(3)+1;
+    const sales=spec[2]+(rand(25)-11)*100;
+    const causes=[];
+    if(rand(100)<spec[4]+[0,-5,6][provider-1]){
+     const first=rand(causeNames.length);
+     causes.push(causeNames[first]);
+     if(rand(5)===0)causes.push(causeNames[(first+1+rand(causeNames.length-1))%causeNames.length])
+    }
+    // Hay incidencias que se resuelven sin afectar la cita de entrega.
+    const delay=causes.length&&rand(10)<7?(rand(24)+1)*15:0;
+    const cost=Math.round(sales*(100-spec[3]+rand(13)-6+[0,2,-2][provider-1])/1000)*10+
+     causes.length*(550+rand(24)*100)+delay*5;
+    list.push({code:'H-'+date.slice(2).replaceAll('-','')+'-'+(j+1),date,client,provider,route:historyRouteName(spec),sales,cost,delay,causes})
+   }
+  }
+  return list
+ }
+ return ()=>{
+  if(day!==historyDate(0)){day=historyDate(0);archive=build()}
+  return archive
+ }
+})();
+function historyRows(){
+ const closed=privateTrips().filter(t=>t.step===7).map(t=>{
+  const {sales,cost}=outcome(t);
+  const waited=t.events.some(e=>e.title==='Espera confirmada');
+  const causes=waited?[causeNames[0]]:[];
+  if(t.pod?.observed)causes.push('Observación de entrega');
+  return {code:codeFor(t),date:t.closedOn,client:t.clientId,provider:t.chosen.provider,
+   route:historyRouteName(['Manzanillo',namesD[t.dest]]),sales,cost,delay:waited?1440:0,causes}
+ });
+ return closed.concat(demoHistory()).sort((a,b)=>b.date.localeCompare(a.date))
+}
+function historyMetrics(rows){
+ const count=rows.length;
+ const sales=sumMoney(rows,r=>r.sales),cost=sumMoney(rows,r=>r.cost),profit=pesos(sales-cost);
+ const timely=rows.filter(v=>!v.delay).length,affected=rows.filter(v=>v.causes.length).length;
+ const incidents=rows.reduce((s,v)=>s+v.causes.length,0);
+ return {count,sales,cost,profit,incidents,affected,timely,
+  margin:sales?profit/sales:0,ontime:count?timely/count:0,frequency:count?affected/count:0}
+}
+function historyGroups(rows,by){
+ const groups=new Map();
+ for(const row of rows){
+  const key=row[by];
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row)
+ }
+ return [...groups].map(([key,items],id)=>({
+  id,key,items,name:by==='route'?key:ref(by==='client'?'clients':'providers',key)?.name||'Sin registro',
+  ...historyMetrics(items)
+ }))
+}
+
+const historyModes={route:['Rutas','Ruta'],client:['Clientes','Cliente'],provider:['Transportistas','Transportista']};
+const historyColumns={count:'Viajes',sales:'Ingresos',profit:'Utilidad',margin:'Margen',ontime:'A tiempo',incidents:'Incidencias',frequency:'% afectados'};
+const historyPercent=n=>(100*n).toLocaleString('es-MX',{maximumFractionDigits:1})+'\u00a0%';
+const historyCollator=new Intl.Collator('es-MX',{numeric:true,sensitivity:'base'});
+const periodFilter=days=>({start:historyDate(days-1),end:historyDate(0)});
+const historyDefaults=()=>({...periodFilter(30),client:'',provider:''});
+const hist={...historyDefaults(),by:'route',sort:'profit',descending:true,groups:[],detail:null,subset:'all',page:0};
+function historyPage(){
+ stopRecord();view='historico';directoryPath('historico');hist.detail=null;
+ const selector=(field,title,choices,all)=>`<div><label for="hist-${field}">${title}</label>
+ <select id="hist-${field}" name="${field}"><option value="">${all}</option>
+ ${choices.map(a=>`<option value="${a.id}" ${String(a.id)===hist[field]?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>`;
+ showHub(`<section class="historyPage" aria-labelledby="htitle">
+ <div class="historyTop"><div><div class="eyebrow">Red privada · Datos ficticios</div><h1 id="htitle" tabindex="-1">Histórico de viajes</h1></div>
+ ${B('dashboard','Volver al resumen','','layout-dashboard')}</div>
+ <form id="histFilters" aria-label="Filtrar viajes cerrados" novalidate>
+ <div class="hPeriod"><div role="group" aria-label="Últimos días hasta hoy">${[7,30,90,180].map(n=>`<button type="button" data-days="${n}">${n} días</button>`).join('')}</div>
+ <button type="button" data-clear aria-label="Restablecer filtros" title="Restablecer filtros">${ico('rotate-ccw')}<span>Restablecer</span></button></div>
+ <div class="histFields">
+ ${[['start','Desde'],['end','Hasta']].map(([k,title])=>`<div><label for="hist-${k}">${title}</label>
+ <input type="date" id="hist-${k}" name="${k}" min="${historyDate(179)}" max="${historyDate(0)}" value="${hist[k]}" aria-describedby="hDateNote hError"></div>`).join('')}
+ ${selector('client','Cliente',book.clients,'Todos los clientes')}
+ ${selector('provider','Transportista',book.providers,'Todos los transportistas')}
+ </div>
+ <div id="hDateNote">Por fecha de entrega · 180 días de prueba</div>
+ <div id="hError" role="alert"></div></form>
+ <div id="hAnnounce" class="vh" role="status"></div>
+ <div id="historyBody">
+ <section id="histKPIs" aria-label="Resultados del periodo"></section>
+ <div class="hCompare"><div class="hTools">
+ <div role="group" aria-label="Comparar por">${Object.entries(historyModes).map(([k,[title]])=>`<button type="button" data-group="${k}">${title}</button>`).join('')}</div>
+ <div id="histOrdering"><label class="vh" for="hSort">Ordenar por</label><select id="hSort"></select>
+ <button type="button" id="hDirection" title="Invertir orden"></button></div></div>
+ <div id="hResults"></div></div>
+ <details class="hHelp"><summary>Cómo se calculan los indicadores</summary>
+ <p>El histórico reúne 720 viajes de muestra distribuidos en 180 días y los viajes cerrados de la red privada de esta sesión. Solo estos últimos se contabilizan en el resumen y en Finanzas. Se incluyen las dos fechas seleccionadas.</p>
+ <p><b>Utilidad directa</b> es el ingreso sin IVA menos el flete y los costos directos, incluidas las esperas. El margen divide la utilidad total entre los ingresos totales del grupo. Excluye gastos generales e ISR.</p>
+ <p><b>A tiempo</b> indica qué proporción de entregas se completó dentro de la cita original. Una espera de 24 horas cuenta como retraso, aunque se haya acordado una nueva cita.</p>
+ <p><b>Incidencias</b> cuenta cada evento. El porcentaje de afectados divide los viajes con una o más incidencias entre todos los del grupo. En los viajes de la sesión se incluyen las esperas confirmadas y las observaciones de entrega. Las pausas previstas y los avisos repetidos quedan fuera.</p>
+ </details></div></section>`);
+ const form=el('histFilters');
+ form.onchange=()=>{
+  for(const k of ['start','end','client','provider'])hist[k]=form.elements.namedItem(k).value;
+  hist.detail=null;updateHistory()
+ };
+ form.onsubmit=e=>{e.preventDefault();form.onchange()};
+ el('hSort').onchange=e=>sortHistory(e.target.value,e.target.value!=='name');
+ el('hDirection').onclick=()=>sortHistory(hist.sort,!hist.descending);
+ updateHistory()
+}
+function historyRange(fields){
+ for(const [key,value] of Object.entries(fields)){
+  hist[key]=value;el('hist-'+key).value=value
+ }
+ hist.detail=null;updateHistory()
+}
+function updateHistory(){
+ const {start,end,client,provider,by}=hist;
+ const a=el('hist-start'),b=el('hist-end');
+ let error='';
+ if(a.validity.badInput||b.validity.badInput)error='Completa las fechas o deja el campo vacío.';
+ else if(!a.validity.valid||!b.validity.valid)error='Elige fechas entre el '+civil(historyDate(179))+' y el '+civil(historyDate(0))+'.';
+ else if(start&&end&&start>end)error='La fecha de inicio debe ser anterior o igual a la fecha final.';
+ for(const input of [a,b])input.setAttribute('aria-invalid',String(!!error));
+ el('hError').textContent=error;el('historyBody').hidden=!!error;
+ for(const btn of root.querySelectorAll('[data-days]')){
+  const days=periodFilter(+btn.dataset.days);
+  btn.setAttribute('aria-pressed',String(!error&&days.start===start&&days.end===end))
+ }
+ if(error){el('hDateNote').textContent='Por fecha de entrega · 180 días de prueba';return}
+ const rows=historyRows().filter(r=>(!start||r.date>=start)&&(!end||r.date<=end)&&
+  (!client||r.client===+client)&&(!provider||r.provider===+provider));
+ const m=historyMetrics(rows);
+ const sessionCount=rows.filter(row=>row.code.startsWith('MX-')).length;
+ el('hDateNote').textContent='Por fecha de entrega · '+(m.count-sessionCount)+' de muestra y '+sessionCount+' de la sesión';
+ hist.groups=historyGroups(rows,by);
+ const kpi=(label,value,desc)=>`<div><span>${label}</span><strong>${value}</strong><small>${desc}</small></div>`;
+ el('histKPIs').innerHTML=rows.length?
+ kpi('Ingresos',amountText(m.sales),m.count+(m.count===1?' viaje cerrado':' viajes cerrados'))+
+ kpi('Utilidad directa',amountText(m.profit),historyPercent(m.margin)+' de margen')+
+ kpi('A tiempo',historyPercent(m.ontime),m.timely+' de '+m.count+' entregas')+
+ kpi('Incidencias',m.incidents,m.affected+(m.affected===1?' afectado':' afectados')+' · '+historyPercent(m.frequency)):'';
+ el('histKPIs').hidden=!rows.length;
+ for(const btn of root.querySelectorAll('[data-group]'))btn.setAttribute('aria-pressed',String(btn.dataset.group===by));
+ el('hAnnounce').textContent=rows.length?m.count+' viajes. Utilidad directa '+amountText(m.profit)+'. '+m.incidents+' incidencias.':'Sin viajes para estos filtros.';
+ if(!rows.length){
+  el('histOrdering').hidden=true;
+  el('hResults').innerHTML=`<div class="hEmpty"><h2>Sin viajes para estos filtros</h2><p>Amplía el periodo o cambia el cliente o el transportista.</p>
+  <button type="button" data-clear>Restablecer filtros</button></div>`;
+  return
+ }
+ if(hist.detail!==null&&hist.groups.some(g=>g.key===hist.detail))return showHistoryDetail();
+ hist.detail=null;drawHistoryTable()
+}
+function drawHistoryTable(){
+ const columns={name:historyModes[hist.by][1],...historyColumns};
+ el('histOrdering').hidden=false;
+ el('hSort').innerHTML=Object.entries(columns).map(([key,label])=>`<option value="${key}">${label}</option>`).join('');
+ const max=Math.max(1,...hist.groups.map(g=>Math.abs(g.profit)));
+ function row(g){
+  const td=(k,value)=>`<td data-label="${columns[k]}">${value}</td>`;
+  return `<tr data-row="${g.id}"><th scope="row"><button type="button" data-inspect="${g.id}" aria-label="Ver viajes de ${esc(g.name)}">${esc(g.name)}${ico('chevron-right')}</button></th>
+  ${td('count',g.count)}${td('sales',amountText(g.sales))}
+  ${td('profit',`<b class="${g.profit<0?'hLoss':''}">${amountText(g.profit)}</b><span aria-hidden="true" class="hTrack"><i style="width:${Math.abs(g.profit)*100/max}%;background:${g.profit<0?'#b93837':'#139779'}"></i></span>`)}
+  ${td('margin',historyPercent(g.margin))}${td('ontime',historyPercent(g.ontime))}
+  ${td('incidents',g.incidents)}${td('frequency',`<span class="hAffected ${g.affected?'hasEvents':''}">${historyPercent(g.frequency)}</span>`)}
+  </tr>`
+ }
+ const lead=(key,label,formatter)=>{
+  const best=hist.groups.reduce((a,b)=>a[key]>=b[key]?a:b);
+  if(key==='incidents'&&!best.incidents)return '<span>Sin incidencias en este periodo</span>';
+  const ties=hist.groups.filter(g=>g[key]===best[key]).length;
+  return `<div><span>${label}</span><button type="button" data-inspect="${best.id}">${esc(best.name)}</button>
+  <b>${formatter(best[key])}</b>${ties>1?' <small>Empate entre '+ties+'</small>':''}</div>`
+ };
+ el('hResults').innerHTML=`${hist.groups.length>1?`<div class="hLeaders">${lead('margin','Mayor margen',historyPercent)}${lead('incidents','Más incidencias',n=>n)}</div>`:''}
+ <div class="hGrid"><table id="histTable">
+ <caption class="vh">Resultados por ${columns.name.toLowerCase()} en MXN. Selecciona un nombre para ver los viajes.</caption>
+ <thead><tr>${Object.entries(columns).map(([k,label])=>`<th scope="col" data-key="${k}"><button type="button" commandfor="histTable" command="--sort">${label}<span aria-hidden="true"></span></button></th>`).join('')}</tr></thead>
+ <tbody>${hist.groups.map(row).join('')}</tbody></table></div>
+ <div class="hHint">Importes en MXN antes de impuestos. Selecciona un nombre para consultar viajes y causas. Los grupos pequeños pueden tener porcentajes extremos.</div>`;
+ const table=el('histTable');
+ function order(btn){
+  const k=btn.closest('th').dataset.key;
+  sortHistory(k,hist.sort===k?!hist.descending:false)
+ }
+ if('commandForElement' in HTMLButtonElement.prototype)table.addEventListener('command',e=>{if(e.command==='--sort')order(e.source)});
+ else table.tHead.onclick=e=>{const btn=e.target.closest('button');if(btn)order(btn)};
+ sortHistory(hist.sort,hist.descending,false)
+}
+function sortHistory(key,descending,announce=true){
+ hist.sort=key;hist.descending=descending;
+ const table=el('histTable'),body=table.tBodies[0],column=table.querySelector('th[data-key="'+key+'"]');
+ for(const th of table.tHead.rows[0].cells)th.removeAttribute('aria-sort');
+ column.setAttribute('aria-sort',descending?'descending':'ascending');
+ const compare=(a,b)=>historyCollator.compare(a.name,b.name);
+ const rows=[...body.rows].sort((r,s)=>{
+  const a=hist.groups[+r.dataset.row],b=hist.groups[+s.dataset.row];
+  return (descending?-1:1)*(key==='name'?compare(a,b):a[key]-b[key])||compare(a,b)
+ });
+ for(const row of rows)body.moveBefore?body.moveBefore(row,null):body.append(row);
+ el('hSort').value=key;
+ const text=descending?'Descendente':'Ascendente';
+ el('hDirection').textContent=text;
+ el('hDirection').setAttribute('aria-label','Orden '+text.toLowerCase()+'. Invertir orden');
+ if(announce)el('hAnnounce').textContent=column.textContent.trim()+', orden '+text.toLowerCase()
+}
+
+function showHistoryDetail(){
+ const g=hist.groups.find(v=>v.key===hist.detail);
+ if(!g)return;
+ el('histOrdering').hidden=true;
+ const causes=new Map();
+ for(const r of g.items)for(const c of r.causes)causes.set(c,(causes.get(c)||0)+1);
+ const list=g.items.filter(r=>hist.subset==='all'||(hist.subset==='issues'?r.causes.length:r.delay));
+ const size=8,last=Math.max(0,Math.ceil(list.length/size)-1);
+ hist.page=Math.min(last,Math.max(0,hist.page));
+ const tabs=[['all','Todos',g.count],['issues','Con incidencias',g.affected],['late','Tarde',g.count-g.timely]];
+ const page=hist.page;
+ const item=r=>`<li><div><b>${esc(r.code)}</b> · <time datetime="${r.date}">${civil(r.date)}</time>
+ <strong>${esc(r.route)}</strong><small>${esc(ref('clients',r.client)?.name||'Sin cliente')} · ${esc(ref('providers',r.provider)?.name||'Sin transportista')}</small></div>
+ <div><b class="${r.delay?'hLoss':''}">${r.delay?(r.delay>=60?Math.floor(r.delay/60)+' h ':'')+(r.delay%60?r.delay%60+' min ':'')+'tarde':'A tiempo'}</b>
+ <small>${esc(r.causes.join(' · ')||'Sin incidencias')}</small></div>
+ <div><b>Utilidad ${amountText(pesos(r.sales-r.cost))}</b><small>Ingreso ${amountText(r.sales)} · Costo ${amountText(r.cost)}</small></div></li>`;
+ el('hResults').innerHTML=`<div class="hBreakdown">
+ <button type="button" data-hback>Volver a la comparación</button>
+ <h2 tabindex="-1" id="hDetailTitle">${esc(g.name)}</h2>
+ <p>${amountText(g.profit)} de utilidad · ${historyPercent(g.margin)} de margen · ${historyPercent(g.ontime)} a tiempo</p>
+ <h3>${g.incidents} ${g.incidents===1?'incidencia':'incidencias'} en ${g.affected} ${g.affected===1?'viaje':'viajes'}</h3>
+ <div class="hCauses">${[...causes.entries()].sort((a,b)=>b[1]-a[1]).map(([c,total])=>`<span>${esc(c)} <b>${total}</b></span>`).join('')}</div>
+ <div role="group" aria-label="Ver viajes del grupo">${tabs.map(([key,name,count])=>`<button type="button" data-subset="${key}" aria-pressed="${key===hist.subset}">${name} (${count})</button>`).join('')}</div>
+ <ul id="hTrips" tabindex="-1" aria-label="Viajes ordenados por entrega reciente">${list.slice(page*size,page*size+size).map(item).join('')}</ul>
+ ${!list.length?'<p>No hay viajes con este estado.</p>':''}
+ ${last?`<div class="hPages"><button type="button" data-hpage="-1" ${!page?'disabled':''}>Anterior</button><span>${page+1} de ${last+1}</span><button type="button" data-hpage="1" ${page===last?'disabled':''}>Siguiente</button></div>`:''}
+ <small>Los folios H corresponden a la muestra histórica y los MX a la sesión actual. Importes en MXN.</small></div>`;
+ el('hAnnounce').textContent=g.name+' · '+list.length+' viajes · página '+(page+1)
+}
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('.historyPage button');if(!btn)return;
+ const data=btn.dataset;
+ if('days' in data)return historyRange(periodFilter(+data.days));
+ if('clear' in data){
+  historyRange(historyDefaults());
+  if(!btn.isConnected)el('hist-start').focus();
+  return
+ }
+ if('group' in data){hist.by=data.group;hist.detail=null;return updateHistory()}
+ if('inspect' in data){
+  hist.detail=hist.groups[+data.inspect].key;hist.page=0;hist.subset='all';showHistoryDetail();
+  el('hDetailTitle').focus({preventScroll:true});el('hResults').scrollIntoView({block:'start'});return
+ }
+ if('hback' in data){
+  const id=hist.groups.find(v=>v.key===hist.detail)?.id;
+  hist.detail=null;drawHistoryTable();
+  el('histTable').querySelector('[data-inspect="'+id+'"]')?.focus();return
+ }
+ if('subset' in data){
+  hist.subset=data.subset;hist.page=0;showHistoryDetail();
+  root.querySelector('[data-subset="'+hist.subset+'"]').focus({preventScroll:true});return
+ }
+ if('hpage' in data){
+  hist.page+=+data.hpage;showHistoryDetail();el('hTrips').focus({preventScroll:true});
+  el('hTrips').scrollIntoView({block:'start'})
+ }
+});
+
 
 seed();seedBills();seedFinances();sampleCosts();
 let sourceMode=0, pendingPlan=null, recog=null;
@@ -6167,7 +6623,7 @@ function entrada(cotiza=false){
  <div class="qintro lineh spread"><div><h1 id="htitle" tabindex="-1"><span class="onDash">Panel de operaciones</span><span class="onQuote">Cotizar</span></h1>
  <div class="opsCounts"><span>${active} ${active===1?'viaje activo':'viajes activos'}</span><i></i><span>${urgent===1?'1 requiere atención':urgent+' requieren atención'}</span></div></div>
  ${B('newA','<span>Publicar<span class="longLabel"> carga</span></span>','public','plus')}</div>
- <div class="flowHome">${B('dashboard','Resumen','','layout-dashboard')}${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')+flow('finance','Finanzas','wallet')}${window.ShipLive?'':'<a class="liveAccess" target="_blank" rel="noopener" href="https://shippihub-viajes-mx.arkamike.chatgpt.site/">Probar en dos dispositivos</a>'}</div>
+ <div class="flowHome">${B('dashboard','Resumen','','layout-dashboard')+B('historico','Histórico','','history')}${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')+flow('finance','Finanzas','wallet')}${window.ShipLive?'':'<a class="liveAccess" target="_blank" rel="noopener" href="https://shippihub-viajes-mx.arkamike.chatgpt.site/">Probar en dos dispositivos</a>'}</div>
  <div class="qgrid">
  <section id="spotlight" aria-label="Seguimiento destacado" class="panel"></section>
  <section class="panel qinput" id="composeCard">
