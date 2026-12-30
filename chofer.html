@@ -1,7 +1,7 @@
 <!doctype html><html lang="es-MX"><head>
 <meta charset="utf-8"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrega del chofer · ShippiHub</title>
+<title>Portal del chofer · ShippiHub</title>
 <style>/*Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -367,6 +367,44 @@ body:has(#podModal[open]){overflow:hidden}
 @media(max-width:720px) and (min-height:480px){
  #desk.solo #floatbar button{max-width:132px}
 }
+.driverCosts,.fuelModal{color:#153248;font:15px/1.45 "DM Sans",sans-serif;background:#fff}
+.driverCosts{border:1px solid #dce6e9;border-radius:16px;padding:19px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.driverHeading,.ticketList button,.fuelModal>form[method=dialog]{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.driverHeading h2,.receiptDetail h2{font-size:18px;margin:0}
+.driverHeading>b{color:#006858}
+.driverCosts p,.fuelModal p{font-size:14px;color:#4a6072;margin:0}
+.driverCosts small,.fuelModal small{font-weight:450;font-size:13px;color:#4b6275;display:block}
+.driverCosts button,.fuelModal button,.receiptDetail a,#hub .driverCosts button,.contactOps summary{font:650 14px/1.3 "DM Sans",system-ui,sans-serif;border:1px solid #c6d7df;border-radius:10px;background:white;color:#074f48;padding:12px;min-height:44px;cursor:pointer}
+.driverCosts [data-driver-cost=new],#hub .driverCosts [data-driver-cost=new]{justify-content:center;display:flex;align-items:center;gap:8px}
+.driverCosts .ic{height:18px;width:18px}
+.ticketList,.messagesOps,.contactOps[open]{display:grid;gap:9px}
+.messagesOps:empty,.ticketList:empty{display:none}
+.ticketList button,#hub .ticketList button{background:#f4f8f8;justify-content:space-between;color:#213d50;text-align:left;border-color:#e0e8e9}
+.ticketList small{margin-top:3px}
+.contactOps summary{list-style:revert;text-align:center}
+.contactOps button,#hub .contactOps button{justify-content:center;margin-top:8px}
+.contactOps label{display:block;margin:8px 0}
+.contactOps select,.fuelModal input:not([type=checkbox]),.fuelModal select{display:block;width:100%;min-width:0;min-height:46px;font:450 16px/1.3 "DM Sans",sans-serif;padding:9px;border-radius:9px;border:1px solid #b9cbd4;color:#16354b;background:white;margin-top:5px}
+.fuelModal{border:0;border-radius:16px;max-height:90dvh;width:min(94%,480px);max-width:none;overflow:auto;overscroll-behavior:contain;padding:20px}
+.fuelModal::backdrop{background:#102942aa}
+body:has(.fuelModal[open]){overflow:hidden}
+.fuelModal>form{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.fuelModal label{font-size:14px;font-weight:650}
+.fuelModal .saveFuel{background:#006653;color:#fff}
+.fuelModal [role=alert]:empty{display:none}
+.fuelModal [role=alert]{color:#9b3619}
+.sampleFlag{display:flex;align-items:center;gap:9px;min-height:44px}
+.sampleFlag input{width:20px;height:20px;accent-color:#006653}
+.receiptDetail{margin-top:16px;display:grid;gap:10px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.receiptDetail img{display:block;max-width:100%;max-height:55dvh;margin:auto}
+.sampleReceipt{background:#faf7ec;padding:20px;font:14px/2 monospace;text-align:center}
+#driverHub{min-width:0}
+.driverIdentity button{margin-top:7px}
+#hub .driverPanel{max-width:580px;margin:auto;padding-top:15px}
+#hub .driverStop{margin-bottom:16px;padding:20px;display:grid;gap:10px}
+#hub .driverStop .moneyLinks{margin:0}
+#hub .driverStop p{margin:0}
+@media(max-width:400px){.driverCosts{padding:15px}.fuelModal{padding:16px}}
 </style>
 </head><body class="operator">
 <header><div class="wrap"><div class="brand"><svg aria-hidden="true" width="24" height="25" viewBox="0 0 23 24"><path fill="#97f1cb" d="M1 7 10 2h12l-9 5H1Zm0 7 9-5h12l-9 5H1Zm0 7 9-5h12l-9 5H1Z"/></svg>ShippiHub</div><small>DEMO · MÉXICO</small></div></header>
@@ -383,7 +421,7 @@ body:has(#podModal[open]){overflow:hidden}
 <section class="card" id="alerts"><h2>Avisos del viaje</h2><div id="messages" aria-live="polite"></div></section>
 </div>
 
-</div>
+<div id="driverHub"></div></div>
 <p class="hint">Solo datos ficticios. Al confirmar, esta demo comparte las evidencias con la pestaña de Operaciones si sigue abierta en el mismo navegador. En otro dispositivo, la entrega solo queda en esta pantalla hasta recargar.</p>
 <footer id="expires"></footer></main>
 <!--
@@ -486,11 +524,13 @@ function shareHash(entry,snapshot){
 function parseShare(kind){
  try{
   const raw=location.hash.slice(1);
-  if(!/^[A-Za-z0-9_-]{30,480}$/.test(raw))return null;
+  if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
   const [scope,key,expires,snapshot]=arr;
-  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires)||!checkSnapshot(snapshot))return null;
+  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires))return null;
+  if(kind==='cobro')return validPay(snapshot)?{kind,key,expires,snapshot}:null;
+  if(!checkSnapshot(snapshot))return null;
   if(kind==='cliente'?snapshot[5]!==0:snapshot[3]!==0||snapshot[5]<=0)return null;
   return {kind,key,expires,snapshot}
  }catch{return null}
@@ -534,7 +574,7 @@ function joinGuest(){
    if(data?.type==='state'){
     const value=data.snapshot;
     if(!checkSnapshot(value)||value[0]!==snapshot[0]||value[1]!==snapshot[1])return;
-    snapshot=value;connected=true;renderGuest()
+    snapshot=value;connected=true;if(scope==='chofer')receive(data);renderGuest()
    }else receive(data)
   };
   channel.postMessage({type:'ready'})
@@ -782,12 +822,105 @@ document.addEventListener('click',e=>{
  updatePod(d)
 });
 
+// Comprobación de gastos incluidos en la tarifa. Nunca son cargos al cliente.
+const receiptKinds=['Combustible','Casetas','Alimentos','Estacionamiento','Hospedaje','Otro gasto'];
+const operatorMessages=['Estoy en destino.','Tengo una demora. Solicito apoyo.','Comprobante de gasto enviado.','Listo para descargar.'];
+const trafficMessages=['Confirma tu estatus en la siguiente parada segura.','Reporta cualquier demora al llegar a un lugar seguro.','Confirma la cita cuando estés estacionado.'];
+const receiptMoney=v=>v.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const receiptState=['Por revisar','Revisado','Requiere aclaración'];
+const chargeId=()=>Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+const docExtensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','text/xml':'xml','application/xml':'xml'};
+function checkReceipt(v){
+ const b=v?.blob;
+ return v&&typeof v.id==='string'&&/^[\d-]{3,38}$/.test(v.id)&&Number.isInteger(v.kind)&&v.kind>=0&&v.kind<receiptKinds.length&&
+ Number.isInteger(v.cents)&&v.cents>0&&v.cents<=5000000&&typeof v.note==='string'&&v.note.length<=120&&
+ (v.sample===true||b instanceof Blob&&b.size>0&&b.size<=10*1024*1024&&Object.hasOwn(docExtensions,b.type))
+}
+function transportReceipt(v){
+ return {id:v.id,kind:v.kind,cents:v.cents,note:v.note,...(v.sample?{sample:true}:{blob:v.blob})}
+}
+function inspectTicket(item){
+ const preview=document.createElement('dialog');
+ preview.className='fuelModal';
+ const url=item.sample?null:URL.createObjectURL(item.blob);
+ const ext=url?docExtensions[item.blob.type]:'';
+ const title=receiptKinds[item.kind];
+ preview.innerHTML=`<form method="dialog"><b>Comprobante del chofer</b><button autofocus>Cerrar</button></form>
+ <div class="receiptDetail"><h2>${title} · ${receiptMoney(item.cents/100)}</h2>
+ <p>${esc(item.note)}</p>
+ ${item.sample?`<div class="sampleReceipt"><b>RECIBO DE PRUEBA</b><hr>${title}<br>Total MXN · ${receiptMoney(item.cents/100)}<hr>Sin valor fiscal</div>`:
+ `${item.blob.type.startsWith('image/')?`<img src="${url}" alt="Comprobante de ${title}">`:''}
+ <a href="${url}" download="Comprobante-${item.id}.${ext}">Descargar comprobante · ${ext.toUpperCase()}</a>`}</div>`;
+ document.body.append(preview);preview.onclose=()=>{if(url)URL.revokeObjectURL(url);preview.remove()};preview.showModal()
+}
+function operatorTools(items=[],messages=[],open=true){
+ return `<div class="driverCosts"><div class="driverHeading"><h2>Mis viáticos</h2><b>${receiptMoney(items.reduce((v,c)=>v+c.cents,0)/100)}</b></div>
+ <p>Gastos reportados de este viaje · Incluidos en la tarifa.</p>
+ ${open?'<button type="button" data-driver-cost="new">'+ico('receipt')+' Registrar gasto</button>':''}
+ <div class="ticketList">${items.slice().reverse().map(v=>`<button type="button" data-driver-cost="${v.id}"><span>${receiptKinds[v.kind]}<small>${receiptState[v.status||0]}${v.sample?' · Ejemplo':''}</small></span><b>${receiptMoney(v.cents/100)}</b></button>`).join('')}</div>
+ ${open?`<details class="contactOps"><summary>Contactar a Operaciones</summary>
+ <label for="driverMsg">Mensaje de prueba</label><select id="driverMsg">${operatorMessages.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
+ <button type="button" data-driver-cost="msg">${ico('send')} Simular mensaje</button></details>`:''}
+ <div class="messagesOps">${messages.slice(0,4).map(s=>`<p>${esc(s)}</p>`).join('')}</div>
+ <small role="status" class="receiptNote">Usa la pantalla con el camión estacionado.</small></div>`
+}
+function wireOperator(container,items,save,send,active=()=>true){
+ const node=container.querySelector('.driverCosts');if(!node)return;
+ node.onclick=e=>{
+  const action=e.target.closest('[data-driver-cost]')?.dataset.driverCost;
+  if(!action||!active())return;
+  if(action==='msg')return send(+node.querySelector('select').value);
+  if(action!=='new'){const item=items.find(v=>v.id===action);if(item)inspectTicket(item);return}
+  newReceipt(save,active)
+ }
+}
+function newReceipt(save,active){
+ const dialog=document.createElement('dialog');dialog.className='fuelModal';dialog.id='receiptDialog';
+ dialog.setAttribute('aria-labelledby','ticketHeading');
+ dialog.innerHTML=`<form><div class="driverHeading"><h2 id="ticketHeading">Registrar gasto</h2><button type="button" data-exit>Cerrar</button></div>
+ <p>Adjunta un ticket o factura de prueba. Operaciones revisa el gasto antes de conciliarlo.</p>
+ <label>Concepto<select name="kind" autofocus>${receiptKinds.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>
+ <label>Importe (MXN)<input type="number" min=".01" max="50000" step=".01" inputmode="decimal" name="amount" required></label>
+ <label>Comentario (opcional)<input maxlength="120" name="note" placeholder="Ej. Caseta de Colima"></label>
+ <label>Comprobante<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,.pdf,.xml"></label>
+ <small>Foto, PDF o XML · Hasta 10 MB · Solo datos ficticios</small>
+ <label class="sampleFlag"><input type="checkbox" name="sample"> Usar recibo de ejemplo</label>
+ <span role="alert"></span><button type="submit" class="saveFuel">Enviar a revisión</button></form>`;
+ const form=dialog.querySelector('form'),{kind,amount,note,receipt,sample}=form.elements;
+ dialog.querySelector('[data-exit]').onclick=()=>dialog.close();
+ sample.onchange=()=>{receipt.disabled=sample.checked;if(sample.checked&&!amount.value)amount.value='350'};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const file=receipt.files[0],warn=msg=>dialog.querySelector('[role=alert]').textContent=msg;
+  if(!file&&!sample.checked)return warn('Adjunta un comprobante o selecciona el recibo de ejemplo.');
+  const item={id:chargeId(),kind:+kind.value,cents:Math.round(amount.valueAsNumber*100),note:note.value.trim(),sample:sample.checked};
+  if(!item.sample)item.blob=file.slice(0,file.size,file.type||(/\.xml$/i.test(file.name)?'application/xml':''));
+  if(!checkReceipt(item))return warn('Revisa el importe y el tipo o tamaño del archivo.');
+  if(item.blob){
+   try{
+    if(item.blob.type.startsWith('image/')){
+     const img=new Image();img.src=URL.createObjectURL(item.blob);
+     try{await img.decode()}finally{URL.revokeObjectURL(img.src)}
+    }else if(item.blob.type==='application/pdf'){
+     if(await item.blob.slice(0,5).text()!=='%PDF-')throw Error()
+    }else{
+     const text=await item.blob.text();
+     if(/<!DOCTYPE/i.test(text)||new DOMParser().parseFromString(text,'application/xml').querySelector('parsererror'))throw Error()
+    }
+   }catch{return warn('No se pudo leer el comprobante. Prueba con otro archivo.')}
+  }
+  if(!dialog.open||!active())return;
+  dialog.close();save(item)
+ };
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal()
+}
+
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const pair=(label,value)=>`<div class="cost"><span>${label}</span><b>${value}</b></div>`;
 const fold=v=>String(v).trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const namesD=sharedLanes.map(lane=>lane[1]),codeFor=t=>accessCode(t.id),timeText=guestTime;
 const reasons=alertReasons;
-let x=null,pending=null,receipt='';
+let x=null,pending=null,receipt='',driverData={receipts:[],notes:[]},driverInfo='';
 function canOpenProof(){return validLink()&&!pending}
 function afterProofClosed(){if(!closed)renderGuest()}
 function renderRole([id,dest,stage,,,weight]){
@@ -800,6 +933,7 @@ function renderRole([id,dest,stage,,,weight]){
   if(stage===6&&!pending)dismissPod()
  }
  const ready=podReady(x);
+ personalArea();
  el('details').innerHTML=x.pod?`<h2>Entrega confirmada</h2><p>${receipt}. Puedes consultar tu acuse hasta recargar esta página.</p><button class="primary" id="capture">Ver comprobante</button>`:
  stage===6?'<p>La entrega ya fue registrada. Se cerró la captura de evidencias.</p>':
  ready?`<h2>Comprobante de entrega</h2><p>Con la unidad estacionada, toma fotos y pide el nombre y la firma de quien recibe.</p><button class="primary" id="capture" ${pending?'disabled':''}>${ico('file-check-2')} ${x.podDraft?'Continuar entrega':'Registrar entrega'}</button>`:
@@ -815,6 +949,8 @@ function complete(d,synced){
  el('podTitle').closest('.podTop').insertAdjacentHTML('afterend',`<p class="ack">${receipt}</p>`)
 }
 function receive(data){
+ if(data?.type==='state'&&data.driver){driverData=data.driver;return}
+ if(data?.type==='refused'){driverInfo='Operaciones rechazó el registro. Revisa el estado del viaje.';personalArea();return}
  if(!pending||!['received','denied'].includes(data?.type))return;
  const {d,timer}=pending;pending=null;clearTimeout(timer);
  if(data.type==='received')return complete(d,true);
@@ -828,6 +964,24 @@ function submitProof(t,d){
  pending={d,timer:setTimeout(()=>{pending=null;connected=false;complete(d,false)},2400)};
  dismissPod();renderGuest();
  channel.postMessage({type:'delivery',evidence})
+}
+function personalArea(){
+ const home=el('driverHub'),active=()=>validLink()&&x.step===6&&!pending;
+ el('roleName').textContent=driverData.profile?'Chofer de Mi red · '+driverData.profile:'Chofer · Viaje asignado';
+ home.innerHTML=operatorTools(driverData.receipts,driverData.notes,x.step===6);
+ function submit(m){
+  if(!active())return;
+  if(connected){
+   driverInfo='Enviado a Operaciones en este navegador.';channel.postMessage(m)
+  }else{
+   driverInfo='Guardado solo en esta pestaña. No se envió a Operaciones.';
+   if(m.type==='contact')driverData.notes.unshift('Chofer · '+operatorMessages[m.code]);
+   else driverData.receipts.push(m.ticket)
+  }
+  personalArea()
+ }
+ wireOperator(home,driverData.receipts,v=>submit({type:'ticket',ticket:transportReceipt(v)}),code=>submit({type:'contact',code}),active);
+ if(driverInfo)home.querySelector('.receiptNote').textContent=driverInfo
 }
 
 joinGuest()

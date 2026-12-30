@@ -1063,11 +1063,13 @@ function shareHash(entry,snapshot){
 function parseShare(kind){
  try{
   const raw=location.hash.slice(1);
-  if(!/^[A-Za-z0-9_-]{30,480}$/.test(raw))return null;
+  if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
   const [scope,key,expires,snapshot]=arr;
-  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires)||!checkSnapshot(snapshot))return null;
+  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires))return null;
+  if(kind==='cobro')return validPay(snapshot)?{kind,key,expires,snapshot}:null;
+  if(!checkSnapshot(snapshot))return null;
   if(kind==='cliente'?snapshot[5]!==0:snapshot[3]!==0||snapshot[5]<=0)return null;
   return {kind,key,expires,snapshot}
  }catch{return null}
@@ -1111,7 +1113,7 @@ function joinGuest(){
    if(data?.type==='state'){
     const value=data.snapshot;
     if(!checkSnapshot(value)||value[0]!==snapshot[0]||value[1]!==snapshot[1])return;
-    snapshot=value;connected=true;renderGuest()
+    snapshot=value;connected=true;if(scope==='chofer')receive(data);renderGuest()
    }else receive(data)
   };
   channel.postMessage({type:'ready'})

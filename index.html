@@ -2433,6 +2433,147 @@ body:has(#podModal[open]){overflow:hidden}
 @media(max-width:380px){
  #hub .accessPage .accessTrip select{padding-inline:5px;font-size:14px}
 }
+
+/* Emisión y descarga */
+.fileActions,.invoiceTitle,.payTools,.moneyLinks,.payList li>div,.previewBill form,.previewBill dl>div,.cRow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.invoiceTitle,.payList li>div,.previewBill form,.previewBill dl>div,.cRow{justify-content:space-between}
+.fileActions{border-top:1px solid #d7e2e5;padding:14px 0 7px;margin-top:15px}
+.fileActions button,.previewBill button,#hub .fileActions button,#checkout button,.payTools a{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:650 14px/1.3 "DM Sans",sans-serif;border-radius:10px;min-height:44px;background:white;color:#19374e;border:1px solid #c9d9dc;padding:10px 14px;cursor:pointer}
+.fileActions .ic,.payTools .ic{height:17px;width:17px;flex:none}
+#hub .fileActions [data-output=view],.fileActions [data-output=view]{color:#006552;background:#e6f7f0;border-color:#b7e3d7}
+.fileActions button:hover,.previewBill button:hover,.payTools a:hover{background:#edf5f6}
+#hub .fileActions button:hover{border-color:var(--green)}
+#invoiceActions,#payHistory{padding:22px;margin:0 0 18px}
+.invoiceTitle strong,#payHistory b{display:block;font-variant-numeric:tabular-nums}
+.invoiceTitle strong{font-size:28px;letter-spacing:-.04em}
+#invoiceFeedback:not(:empty),#payResult:not(:empty),#payNote:not(:empty){padding:10px 12px;background:#e1f7ef;color:#00624c;border-radius:8px;font-size:14px;margin:10px 0}
+#payHistory .lineh{flex-wrap:wrap;gap:6px}
+.payList{margin:12px 0 0;list-style:none;padding:0;display:grid;gap:10px}
+.payList li{border-top:1px solid #dbe6e9;padding:12px 0 0;display:grid;gap:3px;font-size:15px;word-break:break-word}
+.payList strong{color:#006653}
+.payList li span{color:#466077;font-size:13px}
+.moneyLinks{margin:0 0 16px}
+#desk [data-money],#desk [data-operator]{margin-top:8px;width:100%;min-height:42px}
+#netEditor .collectSaldo{background:#142e42;color:white;padding:16px;border-radius:14px}
+.collectSaldo strong{display:block;font-weight:700;font-size:24px}
+#payURL{width:100%}
+#payResult:empty{display:none}
+.previewBill{border:none;border-radius:17px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;color:#102e41;width:min(610px,95vw);font:15px/1.45 'DM Sans',system-ui,sans-serif;background:white}
+.previewBill::backdrop{background:#102d44a8}
+body:has(.previewBill[open]){overflow:hidden}
+.previewBill form{padding:12px 22px;background:#102f42;color:white;position:sticky;top:0}
+.previewBill strong{font-size:20px;letter-spacing:-.04em}
+.paper{padding:20px 22px;overflow-wrap:anywhere}
+.paper h2{font-size:25px;letter-spacing:-.04em;margin:8px 0 0}
+.paper p{color:#506679;margin:4px 0}
+.paper small{font-size:13px;color:#834300}
+.paper pre{white-space:pre-wrap;font-size:12px;background:#f4f7f9;padding:12px}
+.docParties{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0;border-block:1px solid #dae4e7;padding:16px 0;color:#4e687a}
+.docParties div{flex:1 1 175px;min-width:0}
+.docParties b{display:block;color:#122a40}
+.paper dl{display:grid;gap:7px;margin:14px 0}
+.paper dd{margin:0;font-weight:650}
+.paper dl>div:last-child{background:#e3f7ee;color:#005e4b;border-radius:8px;padding:12px;font-size:18px;font-weight:750}
+.paper details{margin-top:14px}
+.paper summary{cursor:pointer;font-weight:600}
+#checkout{padding-bottom:18px}
+#checkout .card{margin:14px 0}
+#checkout .card>p,#checkout h2{margin:15px 0 6px}
+#checkout h1{margin:4px 0 16px}
+#checkout .cRow{gap:4px 10px;margin:8px 0;font-size:14px}
+#checkout .cRow span{color:#4e697b}
+#checkout .fileActions{padding-bottom:0}
+#checkout .fileActions button{padding:8px 12px;font-size:13px}
+#checkout button.primary{color:white;background:var(--green);border-color:var(--green);font-size:16px;margin-bottom:10px}
+#checkout label{font-weight:650;font-size:14px;display:block;margin-top:18px}
+#checkout input{display:block;width:100%;padding:11px;font-size:18px;border-radius:10px;border:1px solid #c5d3d8;margin:6px 0}
+#checkout #cancel{width:100%;margin-bottom:8px}
+#checkout button:disabled{opacity:.7;cursor:progress}
+@media(max-width:640px){
+ #invoiceActions,#payHistory{padding:16px}
+ .payTools,.invoiceTitle{align-items:stretch}
+ .invoiceTitle .payTools{width:100%}
+ #hub .payTools button,#netEditor .payTools button,.payTools a{flex:1 1 auto;justify-content:center}
+ #hub .payTools button.primary{width:100%}
+ #checkout .fileActions button,.fileActions button,#hub .fileActions button{padding:9px;flex:1;font-size:13px}
+ .fileActions .ic,#hub .fileActions .ic{display:none}
+ .paper{padding:16px}
+ #payHistory .lineh{margin-bottom:8px}
+}
+
+.payAccess,.logHead,#moneyRows article,.ticketActions{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}
+#hub .payAccess{padding:18px;margin-top:18px}
+#hub .payAccess h2{font-size:18px}
+#hub .logFilters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+#hub .logFilters .field{display:grid;gap:5px;min-width:0}
+#hub .logFilters input,#hub .logFilters select,#hub #ledgerTrip{width:100%;min-width:0;height:46px;border-radius:10px;border:1px solid #c9d8df;background:white;color:#17374d;font:500 16px var(--ui);padding:0 10px}
+#hub #ledgerTrip{max-width:100%;display:block}
+#moneyRows article{border-top:1px solid #dce6e9;padding:16px 0}
+#moneyRows article>div{min-width:0;overflow-wrap:anywhere}
+#hub #moneyRows h3{font-size:16px;letter-spacing:-.02em;margin:4px 0}
+#moneyRows article span,.logGuide{font-size:14px;color:#425d71}
+#moneyRows strong{font-size:17px}
+.color1{color:#006653}
+.color2,.color4{color:#984826}
+.color3{color:#295d96}
+.ticketActions{justify-content:start;margin-top:9px;gap:5px}
+#hub .ticketActions button{font-size:13px;min-height:42px;padding:9px}
+#hub .moneyLinks button{min-height:44px;justify-content:center}
+#hub .payAccess .payTools{flex-wrap:wrap}
+#hub .moneyPage .hh{flex-wrap:wrap}
+#hub .moneyPage .field{max-width:100%}
+#hub .logGuide{margin:14px 0}
+@media(max-width:670px){
+ #hub .moneyLinks button,#hub .ticketActions button{flex:1 1 138px}
+ #hub .logFilters{grid-template-columns:minmax(0,1fr)}
+ #moneyRows article{align-items:start;flex-direction:column}
+ #hub .payAccess button{flex:1 1 120px}
+}
+#hub #tripLog .moneyPanel{padding:var(--pad)}
+#hub #tripLog .logFilters .field{justify-self:stretch;align-self:stretch;margin:0;width:100%;max-width:100%;justify-content:normal;grid-template-columns:minmax(0,1fr)}
+#hub #tripLog .logFilters .field label{justify-self:start}
+#hub #tripLog .logFilters input,#hub #tripLog .logFilters select{max-width:100%;width:100%}
+#hub .driverPanel .driverStop .field{margin-bottom:5px}
+@media(max-width:370px){#hub #tripLog .billBack{flex-wrap:wrap;gap:5px}}
+
+.driverCosts,.fuelModal{color:#153248;font:15px/1.45 "DM Sans",sans-serif;background:#fff}
+.driverCosts{border:1px solid #dce6e9;border-radius:16px;padding:19px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.driverHeading,.ticketList button,.fuelModal>form[method=dialog]{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.driverHeading h2,.receiptDetail h2{font-size:18px;margin:0}
+.driverHeading>b{color:#006858}
+.driverCosts p,.fuelModal p{font-size:14px;color:#4a6072;margin:0}
+.driverCosts small,.fuelModal small{font-weight:450;font-size:13px;color:#4b6275;display:block}
+.driverCosts button,.fuelModal button,.receiptDetail a,#hub .driverCosts button,.contactOps summary{font:650 14px/1.3 "DM Sans",system-ui,sans-serif;border:1px solid #c6d7df;border-radius:10px;background:white;color:#074f48;padding:12px;min-height:44px;cursor:pointer}
+.driverCosts [data-driver-cost=new],#hub .driverCosts [data-driver-cost=new]{justify-content:center;display:flex;align-items:center;gap:8px}
+.driverCosts .ic{height:18px;width:18px}
+.ticketList,.messagesOps,.contactOps[open]{display:grid;gap:9px}
+.messagesOps:empty,.ticketList:empty{display:none}
+.ticketList button,#hub .ticketList button{background:#f4f8f8;justify-content:space-between;color:#213d50;text-align:left;border-color:#e0e8e9}
+.ticketList small{margin-top:3px}
+.contactOps summary{list-style:revert;text-align:center}
+.contactOps button,#hub .contactOps button{justify-content:center;margin-top:8px}
+.contactOps label{display:block;margin:8px 0}
+.contactOps select,.fuelModal input:not([type=checkbox]),.fuelModal select{display:block;width:100%;min-width:0;min-height:46px;font:450 16px/1.3 "DM Sans",sans-serif;padding:9px;border-radius:9px;border:1px solid #b9cbd4;color:#16354b;background:white;margin-top:5px}
+.fuelModal{border:0;border-radius:16px;max-height:90dvh;width:min(94%,480px);max-width:none;overflow:auto;overscroll-behavior:contain;padding:20px}
+.fuelModal::backdrop{background:#102942aa}
+body:has(.fuelModal[open]){overflow:hidden}
+.fuelModal>form{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.fuelModal label{font-size:14px;font-weight:650}
+.fuelModal .saveFuel{background:#006653;color:#fff}
+.fuelModal [role=alert]:empty{display:none}
+.fuelModal [role=alert]{color:#9b3619}
+.sampleFlag{display:flex;align-items:center;gap:9px;min-height:44px}
+.sampleFlag input{width:20px;height:20px;accent-color:#006653}
+.receiptDetail{margin-top:16px;display:grid;gap:10px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.receiptDetail img{display:block;max-width:100%;max-height:55dvh;margin:auto}
+.sampleReceipt{background:#faf7ec;padding:20px;font:14px/2 monospace;text-align:center}
+#driverHub{min-width:0}
+.driverIdentity button{margin-top:7px}
+#hub .driverPanel{max-width:580px;margin:auto;padding-top:15px}
+#hub .driverStop{margin-bottom:16px;padding:20px;display:grid;gap:10px}
+#hub .driverStop .moneyLinks{margin:0}
+#hub .driverStop p{margin:0}
+@media(max-width:400px){.driverCosts{padding:15px}.fuelModal{padding:16px}}
 </style>
 </head>
 <body>
@@ -3397,10 +3538,10 @@ function docView(){
  </section><aside class="stack"><div class="panel stack">
  <h2>${done===total&&!dispatchProblem()?'Revisión completa':'Salida pendiente'}</h2>
  <p>${esc(off().unit)} · ${esc(selectedOp().name)}</p>
- ${dispatchProblem()?box('Asignación bloqueada',esc(dispatchProblem()),'warn'):box(done===total?'Lista para simular despacho':'Falta verificar',docs().filter((_,i)=>!x.docs[i]).map(d=>d[0]).join(' · ')||'Todas las áreas marcaron su revisión.',done===total?'':'warn')}
+ ${dispatchProblem()?box('Asignación bloqueada',esc(dispatchProblem()),'warn'):box(done===total?'Iniciar viaje registra la salida del camión y abre el mapa. El cliente puede pagar después.':'Falta verificar',docs().filter((_,i)=>!x.docs[i]).map(d=>d[0]).join(' · ')||'Todas las áreas marcaron su revisión.',done===total?'':'warn')}
  ${docs().every((_,i)=>i===2||x.docs[i])?'':B('complete','Simular revisiones operativas','','list-checks')}
- ${flow('bill:'+x.id,x.bill?'Ver factura de prueba':'Revisar y facturar','receipt',x.bill?'':'primary')}
- ${primary('Confirmar salida','dispatch','truck')+B('preview','Ruta e historial','','route')}</div>${box('Solo para la demo','Una marca equivale a una confirmación simulada. Una demora en aduana mantiene el viaje pendiente hasta resolverla.')}</aside></div>`
+ ${flow('bill:'+x.id,x.bill?'Ver factura':'Preparar factura','receipt',x.bill?'':'primary')}
+ ${primary('Iniciar viaje','dispatch','truck')+B('preview','Ruta e historial','','route')}</div>${box('Solo para la demo','Una marca equivale a una confirmación simulada. Una demora en aduana mantiene el viaje pendiente hasta resolverla.')}</aside></div>`
 }
 function incident(){
  const ops=x.stage===2;
@@ -3431,8 +3572,8 @@ function endView(){
  <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total comercial antes de IVA',usd(priceFinal()))}</div>
  ${x.pass===-1?box('Cargo objetado y absorbido','Se retira el cargo de '+usd(x.extra)+' para el cliente. Se conserva la evidencia de la objeción.','warn'):''}
  <div>${x.type==='B'?pair('Compra más gastos comprobados',moneyMx(cost))+pair('Utilidad directa',moneyMx(outcome(x).profit)):pair('Saldo antes de otros costos del transportista',usd(priceFinal()-cost))}</div>
- ${financeLink(x)+flow('bill:'+x.id+':'+(x.pass===1&&x.extra?'extra':'base'),x.pass===1&&x.extra?'Revisar cargo aprobado':'Ver facturación','receipt')+B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
- <aside class="panel stack"><h2>Liquidación del operador</h2><div>${pair('Anticipo original',usd(advance()))+pair('Reserva consumida',usd(Math.min(reserve(),x.extra)))+pair('Exceso autorizado',usd(Math.max(0,x.extra-reserve())))+pair('Total comprobado',usd(advance()+x.extra))+pair('Reserva no utilizada',usd(Math.max(0,reserve()-x.extra)))}</div><small>Los montos simulan una liquidación sin saldo pendiente. No se transfirió dinero ni se emitió una factura.</small></aside></div>`
+ ${historyButton(x)+financeLink(x)+flow('bill:'+x.id+':'+(x.pass===1&&x.extra?'extra':'base'),x.pass===1&&x.extra?'Revisar cargo aprobado':'Ver facturación','receipt')+B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
+ <aside class="panel stack"><h2>Liquidación del operador</h2><div>${pair('Anticipo original',usd(advance()))+pair('Reserva consumida',usd(Math.min(reserve(),x.extra)))+pair('Exceso autorizado',usd(Math.max(0,x.extra-reserve())))+pair('Presupuesto con espera',usd(advance()+x.extra))+pair('Total comprobado con tickets revisados',moneyMx(sumMoney((x.tickets||[]).filter(i=>i.status===1),item=>item.cents/100)))+pair('Reserva no utilizada',usd(Math.max(0,reserve()-x.extra)))}</div><small>En Movimientos del viaje puedes comprobar cada ticket. La liquidación del transportista se simula por separado.</small></aside></div>`
 }
 function renderStep(top=true){
  view='steps';
@@ -3513,7 +3654,7 @@ function finish(proof){
  log(arrival()+delta()+29,'Evidencias registradas',proof.photos.length+(proof.photos.length===1?' evidencia':' evidencias')+' y firma de recepción · '+folio()+'-POD.','Conductor','Documentos',1,false,true);
  log(arrival()+delta()+30,'Entrega confirmada',(proof.observed?'Recibida con observaciones':'Recibida conforme')+' · '+folio()+'-POD.','Receptor','Documentos',1);
  if(x.pack===0)log(arrival()+delta()+32,'Retorno de vacío programado','Se abre un movimiento de retorno separado.','Tráfico','Ruta',null,false,true);
- log(arrival()+delta()+35,'Liquidación del operador',usd(advance()+x.extra)+' comprobados.','Transportista','Gastos',null,false,true);
+ log(arrival()+delta()+35,'Liquidación del operador',usd(advance()+x.extra)+' de presupuesto. Consulta los comprobantes por separado.','Transportista','Gastos',null,false,true);
  log(arrival()+delta()+40,'Viaje cerrado',usd(priceFinal())+' MXN antes de impuestos.','Administración','Gastos',null,true,false)
 }
 function seed(){
@@ -3587,9 +3728,9 @@ function timeline(keep=false){
  const scroll=side.scrollTop,{rows,name,code,end}=mapState;
  const all=rows.map((e,i)=>({...e,i})).filter(allowEvent).map(e=>displayNotice(e,persona));
  const shown=all.filter(e=>filterType==='Todos'||filterType===e.category).reverse();
- const next=['Simular avance','Simular espera de 24 h','Revisar viáticos','Decidir como cliente'];
+ const next=['Simular recorrido GPS','Simular espera de 24 h','Revisar viáticos','Decidir como cliente'];
  const progressActions=(modeMap==='preview'||originFleet)?'':(x.step===7||podReady(x)&&persona!==1)?podMapControls():persona===0?primary(next[x.stage],'nextStage')+(x.stage===1?B('noWait','Llegar sin retraso'):''):persona===1?B('sub',x.notify?'Desactivar avisos':'Recibir avisos de prueba','','bell'):'';
- const timelineFilter=['Todos','Ruta','Documentos','Gastos','Solicitud'];
+ const timelineFilter=['Todos','Ruta','Documentos','Gastos','Solicitud',...(persona===0&&!originFleet&&modeMap==='live'?['Cobros']:[])];
  const preview=modeMap==='preview';
  const tab=(k,t,active)=>`<button type="button" data-hub="${k}" aria-pressed="${active}" class="${active?'toggled':''}">${t}</button>`;
  el('tools').innerHTML=B('rapido','Inicio','','layout-dashboard')+B('home','Viajes','','route')+((preview||originFleet||persona===1&&x.step===6&&x.stage===3)?B('backJourney',originFleet?'Volver a unidad':preview?'Volver al plan':'Volver al cargo','','arrow-left'):'');
@@ -3602,8 +3743,10 @@ function timeline(keep=false){
  <div class="spread lineh"><span class="stateTag ${/Espera|demora|Detenida|Extra/.test(end)?'amber':preview?'blue':'mint'}">${end}</span><small>${code} · Demo</small></div>
  <h1 tabindex="-1">${name.replace(' → ',' '+ico('arrow-right')+' ')}</h1>
  <div class="rolesH" role="group" aria-label="Vista del viaje">${['Operaciones','Cliente','Conductor'].map((a,i)=>tab('see-'+i,a,i===persona)).join('')}</div>
+ ${!preview&&!originFleet&&persona===0?historyButton(x):''}
  ${!preview&&!originFleet&&persona===0&&x.step===6?flow('contact','Contactar chofer','message-square','privateChat')+shareTools(x):''}
  <div class="etaInfo">${etaText?'<b>'+ico('calendar-clock')+etaText+'</b>':''}<p>${info}</p></div>
+ ${!originFleet&&!preview&&persona===2?operatorShortcut(x):''}
  ${progressActions?'<div class="nextH">'+progressActions+'</div>':''}</div>
  <div class="pad mesh events">
  <div class="lineh spread"><h2>Historial de eventos</h2><small>${shown.length} de ${all.length}</small>
@@ -3657,6 +3800,7 @@ function controls(ev){
  if(k==='hist'){x.hist=!x.hist;return renderStep(false)}
  if(k==='publish')return submitReq();
  if(k==='preview')return journey('preview',x.step===4?1:0);
+ if(k==='driverRoute')return journey('live',2);
  if(k==='live'||k==='customerMap')return journey('live',k==='customerMap'?1:0);
  if(k==='newtruck')return x.type==='B'?editRecord('trucks',0,()=>renderStep(),{equipment:kind()}):regTruck();
  if(k==='newdriver')return x.type==='B'?editRecord('crew',0,()=>renderStep(),{provider:off().provider,lic:permit(kind())}):regDriver();
@@ -3708,7 +3852,7 @@ function controls(ev){
  if(k==='see'||k==='only'||k==='event'||k==='latest'){
   selectedEvent=k==='event'?n:-1;
   if(k==='see'){persona=n;filterType='Todos';el('notice').textContent=''}
-  if(k==='only')filterType=['Todos','Ruta','Documentos','Gastos','Solicitud'][n];
+  if(k==='only')filterType=['Todos','Ruta','Documentos','Gastos','Solicitud','Cobros'][n];
   const full=desk.classList.contains('tallSheet');
   if(k==='event'||k==='see'||k==='latest')desk.classList.remove('tallSheet');
   timeline(k==='event'||k==='only');singleLayer();if(k!=='event'||full)frame();
@@ -3893,14 +4037,22 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=['documentos','facturacion','finanzas','entrega','accesos'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
  const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
  if(editor.open)editor.close();
  dismissPod();
+ const detail=location.hash.match(/^#(factura|movimientos)-([0-9]+)$/);
+ if(detail){
+  const t=trips.find(v=>v.step>=5&&v.id===+detail[2]);
+  if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
+  return true
+ }
+ if(location.hash==='#operador'){operatorPage(trips.find(t=>t.id===84));return true}
+ if(location.hash==='#movimientos'){tripMoney(trips.find(t=>t.id===84));return true}
  if(location.hash==='#accesos'){accessPage();return true}
  if(location.hash==='#entrega'){startProof();directoryPath('entrega');return true}
  if(location.hash==='#documentos'){fileCenter();return true}
@@ -3984,6 +4136,7 @@ function displayRecord(key,id){
  <div class="netLabel"><h2 id="netHeading">${esc(r.name)}</h2>${statusPill(key,r)}</div>
  ${owners[key]?`<div class="netActions">${fileButton(key,id,'Documentos · '+rowsFor(key,r).filter(f=>f.ok&&!f.stop).length+' de '+rowsFor(key,r).length)}${key==='crew'?flow('driver:'+id,'Contactar chofer','message-square'):''}</div>`:''}
  ${key==='clients'||key==='providers'?accountLink(key,id):''}
+ ${key==='crew'&&links.some(t=>t.step>=6)?operatorShortcut(links.find(t=>t.step===6)||links.find(t=>t.step===7)):''}
  <div class="netInfo">${vals.slice(1).map((v,i)=>pair(headers[i+1],esc(v))).join('')+extra}</div>
  ${links.length?`<div class="linked"><h3>Viajes vinculados</h3>${links.map(t=>`<button type="button" data-trip="${t.id}">${codeFor(t)} · ${phaseName(t)} ${ico('chevron-right')}</button>`).join('')}</div>`:''}
  <div class="netActions"><button type="button" data-edit>${ico('square-pen')} Editar</button>${related}</div></div>`;
@@ -4375,9 +4528,9 @@ function billCenter(){
 function billNumbers(v){
  return pair('Subtotal',moneyMx(v.base))+pair('IVA · 16%',moneyMx(v.vat))+pair('Retención de IVA'+(v.withheld?' · 4%':''),'− '+moneyMx(v.withheld))+`<div class="totalBill">${pair('Total MXN',moneyMx(v.total))}</div>`
 }
-function billing(t,extra=false){
+function billing(t,extra=false,top=true){
  if(!t||t.step<5||extra&&!authorizedExtra(t))return billCenter();
- x=t;view='directory';directoryPath('facturacion');
+ x=t;view='directory';directoryPath(extra?'facturacion':'factura-'+t.id);
  const inv=invoiceOf(t,extra),v=inv||estimateBill(t,extra,0);
  const blocked=t.step===5?dispatchProblem():'';
  const waitAmount=t.extra||(t.step===6&&t.stage===2?sum(t.delay):0);
@@ -4389,13 +4542,14 @@ function billing(t,extra=false){
  t.type==='B'?'Este ejemplo supone que el intermediario contrata y presta el transporte al cliente. Conciliar por separado el CFDI del porteador. Si solo coordina, detener y revisar el contrato.':'El transportista presta y factura el servicio al cliente. Ejemplo de trayecto federal.';
  const confirmText=extra?'Confirmé el cargo, su tratamiento fiscal y la referencia al flete.':'Revisé emisor, receptor, impuestos y Carta Porte para este traslado.';
  showHub(`<div class="controlPage">${adminBar('bills')}
- <div class="billBack">${flow('bills','Todas las facturas','arrow-left','textLink')}${B('resume-'+t.id,t.step===5?'Volver a la salida':'Ver viaje','textLink','route')}</div>
+ <div class="billBack">${flow('bills','Todas las facturas','arrow-left','textLink')}${B('resume-'+t.id,t.step===5?'Volver al viaje':'Ver viaje',t.step===5&&inv?'primary':'textLink','route')}</div>
  <div class="hh lineh spread">${heading(codeFor(t)+'  /  '+(inv?inv.label:'Borrador'),extra?'Cargo adicional':inv?'Factura de prueba':'Revisar factura',caseName)}${billPill(inv)}</div>
+ ${inv?invoiceActions(t,inv)+payHistory(t,inv):''}
  <div class="grid ${inv?'issuedGrid':''}"><section class="panel stack billDetails"><h2>${extra?'Ingreso por servicio adicional':'Ingreso · Carta Porte 3.1'}</h2>
  ${contactInfo}
  ${t.type==='B'&&!extra&&!inv?sel('fiscalRole','Papel del intermediario en este contrato',['Presta el servicio de transporte','Solo coordina o está por confirmar'],t.reviewRole?1:0):''}
  <p id="fiscalScope">${details}</p>
- ${!extra&&t.type==='B'?box('Compra al transportista',esc(off().carrier)+' · '+moneyMx(off().price)+' antes de IVA. Se suma a cuentas por pagar al confirmar la salida.'):''}
+ ${!extra&&t.type==='B'?box('Compra al transportista',esc(off().carrier)+' · '+moneyMx(off().price)+' antes de IVA. Se suma a cuentas por pagar al iniciar el viaje.'):''}
  ${extra?flow('bill:'+t.id,'Ver flete original','receipt'):''}
  ${!extra&&msg?box('Espera · '+moneyMx(waitAmount),msg,t.pass===1?'sub':'warn')+(authorizedExtra(t)?flow('bill:'+t.id+':extra','Abrir cargo adicional','receipt'):''):''}
  <details class="taxDetails" ${inv?'':'open'}><summary>Perfil fiscal de prueba</summary>
@@ -4410,18 +4564,19 @@ function billing(t,extra=false){
  <div id="amountLines">${billNumbers(v)}</div>
  ${inv?`<div class="stampOk">${ico('circle-check')}<span><b>Emisión simulada${inv.seconds===null?'':' en '+inv.seconds+' s'}</b><small>${inv.seconds===null?'Ejemplo precargado':'Desde que abriste la revisión. No mide el tiempo del SAT ni del PAC.'}</small></span></div>
  ${pair('Saldo pendiente',moneyMx(inv.due))}
- ${inv.payments.map((a,i)=>box('Pago '+(i+1)+' · '+moneyMx(a.amount),'Transferencia · REP 2.0 simulado · saldo '+moneyMx(a.due))).join('')}
- ${paid?box('Cobro completo',inv.method?'PUE · Pago recibido en el ejemplo.':'Pagos conciliados con la factura de prueba.'):flow('pay:'+t.id+':'+(extra?'extra':'base'),'Registrar pago','wallet','primary')}
- ${t.step===5?B('resume-'+t.id,'Continuar a la salida','primary','truck')+flow('void:'+t.id,'Anular simulación','rotate-ccw','textLink'):''}`:
+ ${paid?box('Cobro completo',inv.method?'PUE · Pago recibido en el ejemplo.':'Pagos conciliados con la factura de prueba.'):''}
+ ${t.step===5?flow('void:'+t.id,'Anular simulación','rotate-ccw','textLink'):''}`:
  `<small id="payHint">PPD · Forma 99. Al recibir un abono se simulará el complemento de pagos.</small>
  ${blocked?box('Revisa la asignación',esc(blocked),'warn')+B('resume-'+t.id,'Revisar expediente','primary'):`
  ${check('taxConfirm',confirmText)}
  ${!extra&&(t.mode||!t.trade||t.load>=2)?check('specialConfirm','Confirmé los datos aplicables de consolidación, aduana o carga especial.'):''}
- ${flow('issue:'+t.id+':'+(extra?'extra':'base'),'Simular timbrado','zap','primary')}`}`}
+ <small>Emisión simulada. Genera un PDF y un XML de prueba. El camión se despacha por separado.</small>
+ ${flow('issue:'+t.id+':'+(extra?'extra':'base'),'Emitir factura','zap','primary')}`}`}
  ${t.pod?podAction('view','Ver comprobante de entrega','file-check-2'):''}
  ${financeLink(t)}
  <small>Sin valor fiscal. Sin conexión al SAT, al proveedor de certificación ni al banco.</small></section>
- </aside></div></div>`);
+ </aside></div></div>`,top);
+ if(inv)bindOutputs(el('invoiceActions'),invoiceData(t,inv));
  if(!inv){
   const start=performance.now();
   el('taxCase').onchange=e=>{el('amountLines').innerHTML=billNumbers(estimateBill(t,extra,+e.target.value));if(el('taxConfirm'))el('taxConfirm').checked=false};
@@ -4453,13 +4608,13 @@ function voidBill(t){
  form.onsubmit=e=>{
   e.preventDefault();
   tickLog(416,'Emisión anulada',t.bill.label,'Administración','Documentos',null,false,false);
-  t.bill=null;t.voids=(t.voids||0)+1;t.docs[2]=false;editor.close();renderStep()
+  revokeAccess(t.bill.link);t.bill=null;t.voids=(t.voids||0)+1;t.docs[2]=false;editor.close();renderStep()
  }
 }
 function driverChannel(d,t){
  if(!d||t&&(t.step!==6||persona!==0||originFleet||modeMap!=='live'))return;
  const inbox=t||d;
- const options=['Confirma tu estatus en la siguiente parada segura.','Reporta cualquier demora al llegar a un lugar seguro.','Confirma la cita cuando estés estacionado.'];
+ const options=trafficMessages;
  const form=openControl('Contactar chofer',d.name+(t?' · '+codeFor(t):' · Mi red'),
   `<p class="netWarning">Canal privado de operaciones · sin mostrar el teléfono. El cliente no ve estos mensajes. El chofer debe responder solo con la unidad estacionada.</p>
   ${sel('msgPick','Mensaje de prueba',options,0)}
@@ -4470,7 +4625,7 @@ function driverChannel(d,t){
  form.onsubmit=e=>{
   e.preventDefault();
   if(t&&(persona!==0||modeMap!=='live'||t!==x))return;
-  const s=options[+el('msgPick').value];(inbox.messages??=[]).unshift(s);
+  const s=options[+el('msgPick').value];(inbox.messages??=[]).unshift('Operaciones · '+s);
   if(t){
    tickLog(485,'Mensaje privado al chofer',s,'Operaciones','Ruta',null,false,true);
    timeline(true)
@@ -4490,6 +4645,8 @@ document.addEventListener('click',e=>{
   case 'file':return reviewFile(id,+arg,target);
   case 'filter':fileFilter=+id;fileCenter(false);root.querySelector('.controlStats .picked').focus({preventScroll:true});return;
   case 'bill':return billing(t,arg==='extra');
+  case 'collect':return collectLink(t,invoiceOf(t,arg==='extra'));
+  case 'deposit':return depositPlan(t,invoiceOf(t,arg==='extra'));
   case 'pay':return movementForm(t,arg==='extra'?'supplement':'bill',true);
   case 'void':return voidBill(t);
   case 'driver':return driverChannel(ref('crew',+id));
@@ -4520,11 +4677,13 @@ function supplierDocument(t,extra=false,days=0){
  const totals=extra?{base,vat:0,withheld:0,total:base}:billTotals(base,0);
  t[key]={...totals,due:totals.total,payments:[],label:(extra?'GTO-':'PROV-')+t.id,issued:inDays(days),deadline:inDays(days+15)}
 }
-function postMovement(d,amount,reference,date=inDays(0)){
+let moneySequence=0;
+function postMovement(d,amount,reference,date=inDays(0),kind=1,spei=false){
  const cents=cashUnits(amount),balance=cashUnits(d.due);
  if(!Number.isSafeInteger(cents)||cents<1||cents>balance)return false;
  d.due=(balance-cents)/100;
- d.payments.push({amount:cents/100,due:d.due,date,reference});
+ const type=paymentType(cents,balance,!d.payments.length,kind);
+ d.payments.push({amount:cents/100,due:d.due,date,reference,type,spei,seq:++moneySequence});
  return true
 }
 function outcome(t){
@@ -4551,11 +4710,15 @@ function seedFinances(){
   if(decision===1)recordBill(x,true,0,0,null,1-age);
   if(id===80){
    postMovement(x.bill,10000,'Abono de ejemplo',inDays(-25));
-   postMovement(x.purchase,12500,'Anticipo al transportista',inDays(-29))
+   postMovement(x.purchase,12500,'Anticipo al transportista',inDays(-29),0)
   }else if(id===79){
    postMovement(x.purchase,x.purchase.total,'Transferencia de ejemplo',inDays(-12))
   }else{
-   for(const d of [...incoming(x),...outgoing(x)])postMovement(d,d.total,'Liquidación de ejemplo',inDays(-3))
+   x.bill.deposit=600000;
+   postMovement(x.bill,6000,'Anticipo de reserva',inDays(-10),0,true);
+   postMovement(x.bill,10000,'Transferencia parcial',inDays(-8));
+   postMovement(x.bill,x.bill.due,'Finiquito de flete',inDays(-3),1,true);
+   for(const d of outgoing(x))postMovement(d,d.total,'Liquidación de ejemplo',inDays(-3))
   }
   trips.push(x)
  }
@@ -4648,16 +4811,16 @@ function financeRows(){
 }
 function paymentLine(entry,fromAccount=false){
  const {t,key,title,doc:d}=entry,client=key==='bill'||key==='supplement';
- const pay=client?'Registrar cobro':'Registrar pago';
+ const pay=client?'Registrar cobro':'Registrar pago al transportista';
  return `<article class="finDoc">
  <div class="lineh spread"><div><b>${fromAccount?ledgerButton('trip:'+t.id,codeFor(t),'arrow-up-right','textLink'):''}${title}</b><small>${d.label} · ${civil(d.issued)}</small></div>${balanceState(d)}</div>
  <div class="finAmounts"><div><small>Total</small><b>${moneyMx(d.total)}</b></div><div><small>${client?'Cobrado':'Pagado'}</small><b>${moneyMx(paidOn(d))}</b></div><div><small>Saldo</small><b>${moneyMx(d.due)}</b></div></div>
  <div class="lineh spread"><small class="${late(d)?'overdue':''}">${d.due?(late(d)?'Venció el ':'Vence el ')+civil(d.deadline):'Sin saldo pendiente'}</small>
+ ${client?flow('bill:'+t.id+':'+(key==='bill'?'base':'extra'),'Ver factura','receipt','textLink'):''}
  ${d.due?ledgerButton('move:'+t.id+':'+key,pay,'wallet','primary'):''}</div>
  <details><summary>Desglose y movimientos</summary>
  ${key==='reimbursement'?'<p>Reembolso por el importe comprobado en esta simulación.</p>':billNumbers(d)}
  ${d.method===1?pair(civil(d.issued)+' · Pago en una exhibición',moneyMx(d.total)):d.payments.length?d.payments.map(a=>pair(civil(a.date)+' · '+esc(a.reference),moneyMx(a.amount))).join(''):'<p>Sin abonos registrados.</p>'}
- ${client?flow('bill:'+t.id+':'+(key==='bill'?'base':'extra'),'Ver factura','receipt','textLink'):''}
  </details></article>`
 }
 let financePlace=null;
@@ -4684,7 +4847,7 @@ function ledgerPanel(t,side){
  const next=client?(!t.bill?flow('bill:'+t.id,'Preparar factura de flete','receipt','primary'):authorizedExtra(t)&&!t.supplement?flow('bill:'+t.id+':extra','Facturar espera · '+moneyMx(t.extra),'receipt','primary'):''):'';
  return `<section class="panel moneyPanel"><div class="moneyTop"><div><small>${client?'Cliente · por cobrar':'Transportista · por pagar'}</small><h2>${esc(partyName(t,side))}</h2></div><b>${moneyMx(due)}</b></div>
  ${entries.map(e=>paymentLine(e)).join('')}
- ${!client&&!t.purchase?'<p class="emptyFin">El flete se incorpora a cuentas por pagar al confirmar la salida.</p>':''}
+ ${!client&&!t.purchase?'<p class="emptyFin">El flete se incorpora a cuentas por pagar al iniciar el viaje.</p>':''}
  <div class="finActions">${next}${entries.length?ledgerButton('account:'+side+':'+partyId(t,side),'Estado de cuenta','arrow-right','textLink'):''}</div></section>`
 }
 function financeTrip(t,note=''){
@@ -4697,6 +4860,7 @@ function financeTrip(t,note=''){
  <div class="hh lineh spread">${heading('Finanzas  /  '+codeFor(t),'Manzanillo → '+namesD[t.dest],esc(partyName(t,'in'))+' · '+esc(partyName(t,'out')))}
  ${r.settled?smallTag('Liquidado','mint'):r.closed?smallTag(r.unbilled?'Cerrado · por facturar':'Cerrado · saldo pendiente','amber'):smallTag('Resultado estimado','blue')}</div>
  ${feedbackHtml(note)}
+ <div class="moneyLinks">${historyButton(t)}${t.bill?flow('bill:'+t.id+':base','Ver factura del cliente','receipt'):''}</div>
  <div class="finBreakdown">
  <section class="panel finWaterfall"><h2>${r.closed?'Resultado del viaje':'Proyección del viaje'}</h2>
  ${pair('Tarifa acordada',moneyMx(t.rate))}
@@ -4720,9 +4884,9 @@ function financeTrip(t,note=''){
  ${t.pod?podAction('view:'+t.id,'Ver comprobante de entrega','file-check-2'):''}
  <p>La utilidad directa excluye impuestos y gastos generales. El transportista cubre el anticipo al chofer dentro de su tarifa. Las esperas comprobadas se reembolsan por separado.</p>`)
 }
-function financeEvent(t,title,amount){
+function financeEvent(t,title,amount,income=false){
  const time=(t.events.at(-1)?.t??415)+1;
- t.events.push({t:time,title,body:moneyMx(amount)+' · Movimiento simulado',by:'Administración',category:'Gastos',at:null,share:false,visDriver:false})
+ t.events.push({t:time,title,body:moneyMx(amount)+' · Movimiento simulado',by:'Administración',category:income?'Cobros':'Gastos',at:null,share:false,visDriver:false})
 }
 function refreshLedger(note){
  if(financePlace.trip)return financeTrip(financePlace.trip,note);
@@ -4731,23 +4895,27 @@ function refreshLedger(note){
 function movementForm(t,key,fromBill=false){
  const d=t[key],client=key==='bill'||key==='supplement';
  if(!d?.due||(!fromBill&&!isManaged(t)))return;
- const title=client?'Registrar cobro':'Registrar pago',name=client?d.customer:partyName(t,'out');
+ const title=client?'Registrar cobro':'Registrar pago al transportista',name=client?d.customer:partyName(t,'out');
  const form=openControl(title,codeFor(t)+' / '+d.label,
   `<p class="netWarning">${esc(name)} · saldo de ${moneyMx(d.due)} MXN. ${client?'Se simulará un complemento de pagos 2.0 por este abono.':'Transferencia ficticia al transportista.'}</p>
-  ${num('amountPaid',client?'Importe recibido (MXN)':'Importe pagado (MXN)',d.due,.01,d.due,.01)}
+  ${!d.payments.length&&client?sel('payType','Si el primer pago es menor al saldo',['Anticipo del cliente','Abono parcial'],d.deposit||t.step===5?0:1):''}
+  ${num('amountPaid',client?'Importe recibido (MXN)':'Importe pagado (MXN)',depositRemaining(d)/100||d.due,.01,d.due,.01)}
   <div class="field"><label for="movementRef">Referencia de prueba (opcional)</label><input type="text" id="movementRef" maxlength="36" autocomplete="off" placeholder="Ej. Transferencia 014"></div>
   <div class="finRemainder" role="status" id="newBalance"></div>
   <div class="netActions"><button class="primary" type="submit">${client?'Simular cobro':'Simular pago'}</button></div>`);
  const input=el('amountPaid'),hint=el('newBalance');
- const preview=()=>{hint.textContent=input.validity.valid?'Saldo después del movimiento · '+moneyMx(pesos(d.due-input.valueAsNumber)):'Captura un importe de $0.01 a '+moneyMx(d.due)+' con un máximo de dos decimales.'};
- input.oninput=preview;preview();
+ const kind=()=>Number(el('payType')?.value??1);
+ const preview=()=>{hint.textContent=input.validity.valid?paymentLabels[paymentType(cashUnits(input.valueAsNumber),cashUnits(d.due),!d.payments.length,kind())]+' · Saldo después del movimiento · '+moneyMx(pesos(d.due-input.valueAsNumber)):'Captura un importe de $0.01 a '+moneyMx(d.due)+' con un máximo de dos decimales.'};
+ input.oninput=preview;if(el('payType'))el('payType').onchange=preview;preview();
  form.onsubmit=e=>{
   e.preventDefault();
   if(!editor.open||!form.isConnected||t[key]!==d)return;
   const amount=input.valueAsNumber,reference=el('movementRef').value.trim()||'Transferencia de prueba';
-  if(!postMovement(d,amount,reference))return preview();
-  financeEvent(t,(client?'Cobro':'Pago al transportista')+' · '+d.label,amount);
+  if(!postMovement(d,amount,reference,inDays(0),kind())){hint.textContent='Saldo actualizado · '+moneyMx(d.due)+'. Vuelve a abrir la factura.';return}
+  financeEvent(t,(client?'Cobro · '+paymentLabels[d.payments.at(-1).type]:'Pago al transportista')+' · '+d.label,amount,client);
+  if(client)syncCollection(t,d,'Cobro manual registrado.');
   editor.close();
+  if(el('tripLog')&&!root.hidden)return tripMoney(t,(client?'Cobro':'Pago')+' registrado · '+moneyMx(amount),false);
   if(fromBill)return billing(t,key==='supplement');
   refreshLedger((client?'Cobro':'Pago')+' de '+moneyMx(amount)+' aplicado a '+d.label+' · saldo '+moneyMx(d.due))
  }
@@ -4765,8 +4933,9 @@ function addDirectCost(t){
  form.onsubmit=e=>{
   e.preventDefault();if(!editor.open||!form.isConnected)return;
   const label=categories[+el('costCategory').value],amount=pesos(input.valueAsNumber);
-  (t.expenses??=[]).push({label,amount,date:inDays(0)});
-  financeEvent(t,label,amount);editor.close();financeTrip(t,'Costo de '+moneyMx(amount)+' registrado · '+label)
+  (t.expenses??=[]).push({label,amount,date:inDays(0),seq:++moneySequence});
+  financeEvent(t,label,amount);editor.close();if(el('tripLog')&&!root.hidden)return tripMoney(t,'Costo agregado · '+label,false);
+  financeTrip(t,'Costo de '+moneyMx(amount)+' registrado · '+label)
  }
 }
 document.addEventListener('click',event=>{
@@ -5090,11 +5259,13 @@ function shareHash(entry,snapshot){
 function parseShare(kind){
  try{
   const raw=location.hash.slice(1);
-  if(!/^[A-Za-z0-9_-]{30,480}$/.test(raw))return null;
+  if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
   const [scope,key,expires,snapshot]=arr;
-  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires)||!checkSnapshot(snapshot))return null;
+  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires))return null;
+  if(kind==='cobro')return validPay(snapshot)?{kind,key,expires,snapshot}:null;
+  if(!checkSnapshot(snapshot))return null;
   if(kind==='cliente'?snapshot[5]!==0:snapshot[3]!==0||snapshot[5]<=0)return null;
   return {kind,key,expires,snapshot}
  }catch{return null}
@@ -5173,7 +5344,7 @@ function accessUrl(t,a){
 function publishShare(t){
  for(const a of Object.values(t.access||{})){
   if(!linkAlive(a))continue;
-  a.channel?.postMessage({type:'state',snapshot:shareSnapshot(t,a.kind)})
+  a.channel?.postMessage({type:'state',snapshot:shareSnapshot(t,a.kind),...(a.kind==='chofer'?{driver:driverSummary(t)}:{})})
  }
 }
 function revokeAccess(a){
@@ -5190,6 +5361,9 @@ function issueAccess(t,kind,hours){
  if(a.channel)a.channel.onmessage=e=>{
   if(!linkAlive(a)||t.access[kind]!==a)return;
   if(e.data?.type==='ready')publishShare(t);
+  if(kind==='chofer'&&['ticket','contact'].includes(e.data?.type)){
+   if(!driverActivity(t,e.data))a.channel.postMessage({type:'refused'})
+  }
   if(e.data?.type==='delivery'&&kind==='chofer')receiveDelivery(t,a,e.data.evidence)
  }
 }
@@ -5213,7 +5387,9 @@ function receiveDelivery(t,a,d){
  if(x===t&&el('noticePreview')&&editor.open&&!desk.hidden)editor.close();
  if(!desk.hidden&&!originFleet&&x===t&&modeMap==='live'){
   journey('live',persona);toast('Entrega registrada por el chofer')
- }else if(!root.hidden&&el('shareTrip')&&managing===t){
+ }else if(!root.hidden&&el('myDriver')?.dataset.trip===String(t.id))operatorPage(t,false);
+ else if(!root.hidden&&el('tripLog')?.dataset.trip===String(t.id))tripMoney(t,'Entrega registrada',false);
+ else if(!root.hidden&&el('shareTrip')&&managing===t){
   if(editor.open)editor.close();
   accessPage(t,'Entrega registrada por el chofer. El comprobante ya está en el cierre.')
  }
@@ -5232,10 +5408,11 @@ function shareCard(t,kind){
  const state=ended?'Cerrada':active?'Activo':a?.revoked?'Desactivado':a?'Vencido':'Sin enlace';
  const name=accessScope[kind],canShare=typeof navigator.share==='function',id='url-'+kind;
  return `<section class="panel shareCard">
- <div class="accessHeader"><span class="accessIcon">${ico(client?'route':'file-check-2')}</span><div><small>${client?'Seguimiento':'Entrega'}</small><h2>${name}</h2></div>${smallTag(state,active&&!ended?'mint':'muted')}</div>
+ <div class="accessHeader"><span class="accessIcon">${ico(client?'route':'file-check-2')}</span><div><small>${client?'Seguimiento':t.assigned?.crewId?'Mi red · registrado':'Invitación por viaje'}</small><h2>${name}</h2></div>${smallTag(state,active&&!ended?'mint':'muted')}</div>
+ ${client?'':`<div class="driverIdentity"><b>${esc(t.assigned.name)}</b> · ${esc(t.chosen.unit)}${operatorShortcut(t)}</div>`}
  <ul class="grants">
  <li>${ico('check')}${client?'Mapa aproximado, estado y hora prevista':'Fotos, nombre de quien recibe y firma'}</li>
- <li>${ico('check')}${client?'Avisos para el cliente y suscripción de prueba':'Avisos para el chofer y acuse de su entrega'}</li>
+ <li>${ico('check')}${client?'Avisos para el cliente y suscripción de prueba':'Viáticos, comprobantes y contacto con Operaciones'}</li>
  <li>${ico('lock-keyhole')}${client?'Sin costos, contacto del chofer ni evidencias':'Sin tarifas, finanzas ni otros viajes'}</li></ul>
  ${!client&&!podReady(t)&&!ended?'<p class="shareNote">La captura se habilitará al llegar a destino y resolver las esperas.</p>':''}
  ${ended?'<p class="shareNote">La entrega ya se cerró. No se aceptan más comprobantes.</p>'+podAction('view:'+t.id,'Ver comprobante','file-check-2')+(active?shareBtn('revoke:'+kind,'Desactivar enlace de lectura','','textLink'):''):
@@ -5264,6 +5441,7 @@ function accessPage(t=shareable()[0],note=''){
  <small class="tripSummary">${fleet?esc(t.end||sts[t.st])+' · Para registrar entregas, usa Viajes.':stateTag(t)+'<span>'+esc(clientFor(t))+' · '+esc(t.chosen.unit)+'</span>'}</small></section>
  <div class="shareResult" role="status">${esc(note)}</div>
  <div class="shareGrid">${shareCard(t,'cliente')}${fleet?'':shareCard(t,'chofer')}</div>
+ ${!fleet&&t.bill?`<section class="panel payAccess"><div><h2>Facturación y pagos</h2><small>Para el área de pagos del cliente · Enlace separado</small></div><div class="payTools">${flow('bill:'+t.id+':base','Ver factura','receipt')+historyButton(t)}${t.bill.due?flow('collect:'+t.id+':base','Compartir enlace de cobro','send','primary'):''}</div></section>`:''}
  <aside class="accessHint">${ico('circle-help')}<div><b>Prueba con datos ficticios</b><p>Usa «Probar» y mantén esta pestaña abierta para sincronizar la demo en este navegador. En otro dispositivo se ve el estado al copiar el enlace y las entregas quedan en ese dispositivo. Para actualizarlo, vuelve a compartir el enlace. Desactivarlo solo funciona en este navegador.</p></div></aside>
  </div>`,!note||root.hidden);
  el('shareTrip').onchange=e=>{accessPage(list[e.target.selectedIndex]);el('shareTrip').focus({preventScroll:true})};
@@ -5313,8 +5491,470 @@ document.addEventListener('click',e=>{
  }
 });
 
+// Representación de ejemplo compartida por Facturación y el portal de cobro.
+// El XML usa un esquema propio, sin sellos, RFC, UUID ni espacios de nombres del SAT.
+const invoiceCash=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const exampleTax=d=>d.withheld?'Retención de IVA · 4%':'Retención de IVA';
+const docMethod=d=>d.method?'PUE · Pago en una exhibición':'PPD · Pago diferido o en parcialidades';
+const showLabels={xml:'Descargar XML',pdf:'Descargar PDF',view:'Ver factura'};
+function fileActions(show=true){
+ return `<div class="fileActions">${Object.keys(showLabels).filter(k=>show||k!=='view').reverse().map(k=>`<button type="button" data-output="${k}">${ico(k==='view'?'receipt':k==='pdf'?'file-text':'sheet')}${showLabels[k]}</button>`).join('')}</div>`
+}
+function xmlExample(d){
+ const rows={Viaje:d.trip,Fecha:d.issued,Emisor:d.issuedBy,Receptor:d.customer,Concepto:d.concepto,Origen:d.from,Destino:d.to,Moneda:'MXN',Subtotal:d.base.toFixed(2),IVA:d.vat.toFixed(2),RetencionIVA:d.withheld.toFixed(2),Total:d.total.toFixed(2),MetodoPago:d.method?'PUE':'PPD'};
+ return ['<?xml version="1.0" encoding="UTF-8"?>',`<FacturaDePrueba folio="${esc(d.label)}" valorFiscal="false">`,
+ ...Object.entries(rows).map(([key,val])=>`  <${key}>${esc(val).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')}</${key}>`),
+ '  <Aviso>Ejemplo de ShippiHub. No es un CFDI ni acredita el traslado.</Aviso>','</FacturaDePrueba>'].join('\n')
+}
+// PDF de una hoja con fuentes estándar. Todo el flujo se escribe en ASCII
+// (WinAnsi se escapa en octal) para que los offsets de xref sean exactos en bytes.
+function examplePdf(d){
+ const ink='.07 .18 .26',teal='0 .39 .32',muted='.28 .38 .46',white='1 1 1';
+ const ops=[];
+ const rect=(x,y,w,h,color)=>ops.push(`${color} rg ${x} ${792-y-h} ${w} ${h} re f`);
+ const literal=s=>Array.from(String(s).normalize('NFC')).map(ch=>{
+  const n=ch.codePointAt(0);if(n<32)return ' ';
+  if(n>255)return '?';
+  return n>=127||'()\\'.includes(ch)?'\\'+n.toString(8).padStart(3,'0'):ch
+ }).join('');
+ function put(x,y,s,size=11,bold=false,color=ink){
+  ops.push(`BT /${bold?'B':'R'} ${size} Tf ${color} rg ${x} ${792-y} Td (${literal(s)}) Tj ET`)
+ }
+ function party(x,title,name){
+  put(x,165,title,10,true,teal);
+  const lines=[];let line='',width=0;
+  for(const word of String(name).split(/\s+/u)){
+   const chars=Array.from(word),w=chars.reduce((s,c)=>s+(/[MWÁÉÍÓÚA-Z]/u.test(c)?9:6.5),0);
+   if(width+w>226&&line){lines.push(line);line='';width=0}
+   for(const c of chars){
+    const size=/[MWÁÉÍÓÚA-Z]/u.test(c)?9:6.5;
+    if(width+size>226){lines.push(line);width=0;line=''}
+    line+=c;width+=size
+   }
+   line+=' ';width+=4
+  }
+  if(line.trim())lines.push(line.trim());
+  lines.slice(0,4).forEach((s,i)=>put(x,188+i*14,s,11,true))
+ }
+ rect(0,0,612,7,teal);put(40,48,'ShippiHub',19,true,teal);
+ put(354,46,'DEMOSTRACIÓN  /  SIN VALOR FISCAL',10,true,'.48 .25 .03');
+ put(40,96,'Factura de servicio',26,true);
+ put(40,120,d.trip+'   /   '+d.label,12,true,muted);put(422,120,d.issued+'    ·    MXN',11,false,muted);
+ rect(40,137,532,1,'.83 .89 .9');
+ party(40,'EMISOR',d.issuedBy);party(316,'RECEPTOR',d.customer);
+ rect(40,252,532,30,ink);put(51,272,'Concepto',11,true,white);put(441,272,'Importe',11,true,white);
+ put(51,310,d.concepto,12,true);put(51,331,d.from+' a '+d.to,11,false,muted);put(441,310,invoiceCash(d.base),11,true);
+ rect(40,358,532,1,'.83 .89 .9');
+ put(40,391,'MÉTODO DE PAGO',10,true,teal);put(40,416,docMethod(d),11,true);put(40,436,d.method?'03 · Transferencia':'99 · Por definir',10,false,muted);
+ ['Subtotal','IVA · 16%',exampleTax(d)].forEach((label,i)=>{
+  put(306,390+26*i,label,11,false,muted);
+  put(441,390+26*i,invoiceCash([d.base,d.vat,-d.withheld||0][i]),11,true)
+ });
+ rect(40,481,532,62,'.89 .97 .94');put(56,519,'Total de la factura',16,true,teal);
+ put(327,519,invoiceCash(d.total)+' MXN',18,true,teal);
+ put(40,596,'DATOS DEL SERVICIO',10,true,teal);
+ put(40,620,d.extra?'Tiempo de espera autorizado por el cliente.':'Servicio de carga nacional. Los cargos adicionales se documentan por separado.');
+ put(40,645,'El total original se conserva al recibir abonos. Consulta el saldo en el historial de cobros.',10,false,muted);
+ rect(40,698,532,1,'.83 .89 .9');
+ put(40,721,'Documento ilustrativo. Sin timbre, folio fiscal ni efectos de cobro.',10,true,muted);
+ put(40,741,'No acredita el traslado de mercancías. Datos e impuestos de prueba.',10,false,muted);
+ put(540,741,'1 / 1',10,true,muted);
+ const stream=ops.join('\n')+'\n';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+ '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>',
+ ...['Helvetica','Helvetica-Bold'].map(name=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+name+' /Encoding /WinAnsiEncoding >>'),
+ `<< /Length ${stream.length} >>\nstream\n${stream}endstream`];
+ let pdf='%PDF-1.4\n',xref='xref\n0 7\n0000000000 65535 f \n';
+ objects.forEach((obj,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ return pdf+xref+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF\n'
+}
+function invoicePreview(d){
+ const modal=document.createElement('dialog');
+ modal.className='previewBill';modal.setAttribute('aria-label','Vista previa de factura');
+ modal.innerHTML=`<form method="dialog"><strong>ShippiHub</strong><button autofocus>Cerrar</button></form>
+ <div class="paper"><small>DEMOSTRACIÓN · SIN VALOR FISCAL</small>
+ <h2>Factura de servicio</h2><p>${d.trip} · ${esc(d.label)} · ${d.issued}</p>
+ <div class="docParties"><div>Emisor<b>${esc(d.issuedBy)}</b></div><div>Receptor<b>${esc(d.customer)}</b></div></div>
+ <b>${esc(d.concepto)}</b><p>${esc(d.from)} → ${esc(d.to)}</p>
+ <dl>${[['Subtotal',d.base],['IVA · 16%',d.vat],[exampleTax(d),-d.withheld||0],['Total MXN',d.total]].map(([k,v])=>`<div><dt>${k}</dt><dd>${invoiceCash(v)}</dd></div>`).join('')}</dl>
+ <p>${docMethod(d)}</p><small>Sin timbre ni validez fiscal. No acredita el traslado.</small>
+ <details><summary>Ver XML de prueba</summary><pre></pre></details>${fileActions(false)}</div>`;
+ modal.querySelector('pre').textContent=xmlExample(d);
+ bindOutputs(modal,d);document.body.append(modal);
+ modal.onclose=()=>modal.remove();modal.showModal()
+}
+function bindOutputs(container,d){
+ for(const button of container.querySelectorAll('[data-output]'))button.onclick=()=>{
+  const kind=button.dataset.output;
+  if(kind==='view')return invoicePreview(d);
+  const pdf=kind==='pdf',a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([pdf?examplePdf(d):xmlExample(d)],{type:pdf?'application/pdf':'application/xml;charset=utf-8'}));
+  a.download='ShippiHub-'+d.label+'.'+kind;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }
+}
+const paymentLabels=['Anticipo','Abono parcial','Liquidación','Pago total'];
+const paymentType=(amount,balance,first,kind)=>amount===balance?(first?3:2):first&&kind===0?0:1;
+const paySummary=(d)=>d.method?[{type:3,amount:d.total,date:d.issued,due:0,reference:'Transferencia al emitir'}]:d.payments;
+function paymentRows(d){
+ const rows=paySummary(d);
+ return rows.length?`<ol class="payList">${rows.slice().reverse().map((p,i)=>`<li><div><b>${paymentLabels[p.type??(p.due?1:2)]}</b><strong>${invoiceCash(p.amount)}</strong></div><span>${esc(p.date)} · ${esc(p.reference)}</span><span>Saldo ${invoiceCash(p.due)}${!d.method?' · REP 2.0 de prueba #'+(rows.length-i):''}</span></li>`).join('')}</ol>`:'<p>Aún no hay cobros registrados.</p>'
+}
 
-seed();seedBills();seedFinances();
+// No incluir texto de cuentas, referencias libres, costos, contactos o evidencias en la liga.
+const demoIssuers=['Operadora Pacífico · demo','Fletes Bajío','Logística Central','Ruta del Norte'];
+const demoClients=['Alimentos Estero','Comercial Loma','Pacífico Industrial','Distribuidora Atlas'];
+const depositRemaining=d=>Math.max(0,(d.deposit||0)-Math.round((d.total-d.due)*100));
+function payView(a){
+ const [id,extra,rev,issuer,buyer,base,vat,ret,due,date,trade,dest,deposit,history]=a;
+ const total=base+vat-ret;
+ return {extra,label:'DEMO-'+id+(extra?'-A':'-F')+(rev?'-R'+rev:''),trip:accessCode(id),
+ issuedBy:demoIssuers[issuer]||'Emisor del viaje '+accessCode(id),customer:demoClients[buyer]||'Cliente del viaje '+accessCode(id),
+ concepto:extra?'Espera autorizada':'Transporte nacional de carga',
+ from:(trade?'Patio':'Puerto')+' de Manzanillo',to:dest?'Ciudad de México':'Guadalajara',
+ base:base/100,vat:vat/100,withheld:ret/100,total:total/100,due:due/100,method:0,issued:date,deposit,
+ payments:history.map(([type,cents,rest,day,isSpei])=>({type,amount:cents/100,due:rest/100,date:day,reference:isSpei?'SPEI de prueba':'Registro manual'}))}
+}
+function validPay(a){
+ const uint=(n,max=1e11)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+ const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+ if(!Array.isArray(a)||a.length!==14)return false;
+ const [id,extra,rev,issuer,buyer,base,vat,ret,due,date,trade,dest,deposit,history]=a,total=base+vat-ret;
+ return uint(id,999999)&&id>0&&uint(extra,1)&&uint(rev,9999)&&uint(issuer,4)&&uint(buyer,4)&&uint(base)&&base>0&&uint(vat)&&uint(ret)&&
+ uint(due,total)&&day(date)&&uint(trade,1)&&uint(dest,1)&&uint(deposit,total)&&Array.isArray(history)&&history.length<=20&&
+ history.every(v=>Array.isArray(v)&&v.length===5&&uint(v[0],3)&&uint(v[1],total)&&uint(v[2],total)&&day(v[3])&&uint(v[4],1))
+}
+function paySnapshot(t,d){
+ const index=(items,name)=>items.includes(name)?items.indexOf(name):items.length;
+ return [t.id,Number(d===t.supplement),t.voids||0,index(demoIssuers,d.issuedBy),index(demoClients,d.customer),cashUnits(d.base),cashUnits(d.vat),
+ cashUnits(d.withheld),cashUnits(d.due),d.issued,t.trade===1?1:0,t.dest===1?1:0,d.deposit||0,
+ d.payments.slice(-20).map(p=>[p.type??(p.due?1:2),cashUnits(p.amount),cashUnits(p.due),p.date,Number(!!p.spei)])]
+}
+
+function invoiceData(t,d){
+ return {...payView(paySnapshot(t,d)),...d}
+}
+function planLine(d){
+ if(!d.deposit)return '';
+ const remaining=depositRemaining(d);
+ return box('Anticipo de '+moneyMx(d.deposit/100),remaining?'Faltan '+moneyMx(remaining/100)+' del anticipo. Saldo después del anticipo · '+moneyMx(pesos(d.total-d.deposit/100)):d.due?'Anticipo cubierto · faltan '+moneyMx(d.due):'Anticipo y saldo cubiertos.')
+}
+const payHref=(t,d)=>{
+ const url=new URL('cobro.html',location.href);
+ url.hash=shareHash(d.link,paySnapshot(t,d));return url.href
+};
+function syncCollection(t,d,notice=''){
+ if(linkAlive(d.link))d.link.channel?.postMessage({type:'balance',snapshot:paySnapshot(t,d),notice});
+}
+function remoteRefresh(t,d,message){
+ if(!root.hidden){
+  if(el('invoiceActions')?.dataset.bill===d.label){
+   billing(t,d===t.supplement,false);el('invoiceFeedback').textContent=message
+  }else if(el('tripLog')?.dataset.trip===String(t.id))tripMoney(t,message,false);
+  else if(root.querySelector('.finBreakdown')&&financePlace?.trip===t)financeTrip(t,message);
+  else if(root.querySelector('.accountLines')&&financePlace?.side==='in')refreshLedger(message);
+  else if(root.querySelector('.profitTable'))financeHome(false);
+  else if(root.querySelector('.billBanner'))billCenter()
+ }else if(!desk.hidden&&!originFleet&&modeMap==='live'&&x===t&&persona===0)timeline(true);
+ if(el('payURL')&&editor.open&&el('payURL').dataset.bill===d.label){
+  el('payURL').value=payHref(t,d);el('tryPay').href=el('payURL').value;
+  el('payResult').textContent=message+' · Saldo '+moneyMx(d.due)
+ }
+}
+function newCollection(t,d){
+ if(linkAlive(d.link))return;
+ revokeAccess(d.link);
+ const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+ const link=d.link={kind:'cobro',key,expires:Date.now()+72*3600000,channel:openChannel(key,'cobro')};
+ if(link.channel)link.channel.onmessage=({data:m})=>{
+  if(!linkAlive(link)||link!==d.link||!incoming(t).includes(d))return;
+  if(m?.type==='ready')return syncCollection(t,d);
+  if(m?.type!=='pay'||!Number.isSafeInteger(m.amount)||!Number.isSafeInteger(m.balance))return;
+  if(cashUnits(d.due)!==m.balance||m.amount<=0||m.amount>m.balance)return syncCollection(t,d,'El saldo cambió. Revisa los movimientos antes de continuar.');
+  const kind=depositRemaining(d)>0?0:1;
+  const ref='SPEI · '+d.label+'-'+(d.payments.length+1);
+  if(!postMovement(d,m.amount/100,ref,inDays(0),kind,true))return;
+  const msg='SPEI confirmado · '+moneyMx(m.amount/100);
+  financeEvent(t,'Cobro SPEI · '+d.label,m.amount/100,true);syncCollection(t,d,msg);remoteRefresh(t,d,msg)
+ }
+}
+window.addEventListener('pagehide',()=>trips.forEach(t=>incoming(t).forEach(d=>d.link?.channel?.postMessage({type:'left'}))));
+function collectLink(t,d){
+ if(!d?.due)return billing(t,d===t.supplement);
+ newCollection(t,d);
+ const form=openControl('Compartir enlace de cobro',codeFor(t)+' / '+d.label,`
+ <div class="collectSaldo">${esc(d.customer)}<strong>${moneyMx(d.due)} MXN</strong>Saldo pendiente</div>
+ <p class="netWarning">Solo para quien paga esta factura. El enlace de seguimiento permanece separado. Usa datos ficticios.</p>
+ <div class="field"><label for="payURL">Enlace de pago · vence el ${accessDate(d.link.expires)}</label>
+ <input type="text" readonly id="payURL" data-bill="${d.label}" value="${esc(payHref(t,d))}"></div>
+ <div class="payTools"><button type="button" id="copyPay" class="primary">${ico('sheet')} Copiar enlace</button>
+ ${navigator.share?'<button type="button" id="sharePay">Compartir</button>':''}
+ <a id="tryPay" href="${esc(payHref(t,d))}" target="_blank" rel="noopener noreferrer">Probar SPEI ${ico('arrow-up-right')}</a></div>
+ <div id="payResult" role="status"></div>
+ <small>Para sincronizar, abre «Probar SPEI» en este navegador y deja Operaciones abierto. En otro dispositivo se simula por separado con el saldo al copiar. Los nombres personalizados se ocultan en el enlace.</small>
+ <button type="button" id="endPay">Desactivar en este navegador</button>`);
+ form.onsubmit=e=>e.preventDefault();
+ const field=el('payURL'),result=el('payResult');field.onclick=()=>field.select();
+ const copy=async share=>{
+  if(!linkAlive(d.link)){result.textContent='Enlace vencido.';return}
+  try{
+   if(share)await navigator.share({title:'Cobro de prueba · '+d.label,url:field.value});
+   else await navigator.clipboard.writeText(field.value);
+   result.textContent=share?'Se abrió el menú de compartir.':'Enlace de cobro copiado.'
+  }catch(e){if(e.name!=='AbortError'){field.focus();field.select();result.textContent='Copia el enlace seleccionado desde el menú de tu dispositivo.'}}
+ };
+ el('copyPay').onclick=()=>copy(false);if(el('sharePay'))el('sharePay').onclick=()=>copy(true);
+ el('endPay').onclick=()=>{revokeAccess(d.link);editor.close()}
+}
+function depositPlan(t,d){
+ if(!d.due||d.payments.length||d.method)return;
+ const form=openControl('Solicitar anticipo',d.label,`<p>Divide el cobro del total acordado de ${moneyMx(d.total)}. El saldo se liquida al final del viaje.</p>
+ ${num('deposit','Anticipo solicitado (MXN)',(d.deposit||Math.floor(cashUnits(d.total)*.3))/100,.01,pesos(d.total-.01),.01)}
+ <div class="finRemainder" id="afterDeposit" role="status"></div>
+ <small>Es un acuerdo de cobro sobre esta factura de prueba. No calcula el tratamiento fiscal de anticipos.</small>
+ <div class="netActions">${d.deposit?'<button type="button" id="clearDeposit">Quitar anticipo</button>':''}<button class="primary" type="submit">Guardar plan</button></div>`);
+ const input=el('deposit');
+ input.oninput=()=>el('afterDeposit').textContent=input.validity.valid?'Pago al final · '+moneyMx(pesos(d.total-input.valueAsNumber)):'Indica un importe menor al total.';
+ input.oninput();
+ function apply(n){
+  if(d.payments.length){editor.close();return}
+  if(d.deposit!==n)revokeAccess(d.link);
+  d.deposit=n;editor.close();billing(t,d===t.supplement);
+  el('invoiceFeedback').textContent='Plan actualizado. Comparte un enlace nuevo para usar el saldo actualizado.'
+ }
+ if(el('clearDeposit'))el('clearDeposit').onclick=()=>apply(0);
+ form.onsubmit=e=>{e.preventDefault();if(input.validity.valid)apply(cashUnits(input.valueAsNumber))}
+}
+function invoiceActions(t,d){
+ const key=t.id+':'+(d===t.supplement?'extra':'base');
+ return `<section id="invoiceActions" data-bill="${d.label}" class="panel">
+ <div class="invoiceTitle"><div><small>Saldo pendiente · MXN</small><strong>${moneyMx(d.due)}</strong></div>
+ <div class="payTools">${d.due?flow('collect:'+key,'Compartir enlace de cobro','send','primary')+flow('pay:'+key,'Registrar cobro','wallet'):''}
+ ${d.due>.01&&!d.payments.length?flow('deposit:'+key,d.deposit?'Editar anticipo':'Solicitar anticipo','calculator'):''}</div></div>
+ ${planLine(d)}<div id="invoiceFeedback" role="status"></div>${fileActions()}
+ <small>PDF y XML ilustrativos · Sin valor fiscal</small></section>`
+}
+function payHistory(t,d){
+ return `<section id="payHistory" class="panel"><div class="lineh spread"><h2>Historial de cobros</h2>${historyButton(t)}</div>
+ <div class="lineh spread"><span>Recibido del cliente</span><b>${moneyMx(paidOn(d))}</b></div>${paymentRows(d)}</section>`
+}
+
+// Comprobación de gastos incluidos en la tarifa. Nunca son cargos al cliente.
+const receiptKinds=['Combustible','Casetas','Alimentos','Estacionamiento','Hospedaje','Otro gasto'];
+const operatorMessages=['Estoy en destino.','Tengo una demora. Solicito apoyo.','Comprobante de gasto enviado.','Listo para descargar.'];
+const trafficMessages=['Confirma tu estatus en la siguiente parada segura.','Reporta cualquier demora al llegar a un lugar seguro.','Confirma la cita cuando estés estacionado.'];
+const receiptMoney=v=>v.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const receiptState=['Por revisar','Revisado','Requiere aclaración'];
+const chargeId=()=>Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+const docExtensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','text/xml':'xml','application/xml':'xml'};
+function checkReceipt(v){
+ const b=v?.blob;
+ return v&&typeof v.id==='string'&&/^[\d-]{3,38}$/.test(v.id)&&Number.isInteger(v.kind)&&v.kind>=0&&v.kind<receiptKinds.length&&
+ Number.isInteger(v.cents)&&v.cents>0&&v.cents<=5000000&&typeof v.note==='string'&&v.note.length<=120&&
+ (v.sample===true||b instanceof Blob&&b.size>0&&b.size<=10*1024*1024&&Object.hasOwn(docExtensions,b.type))
+}
+function transportReceipt(v){
+ return {id:v.id,kind:v.kind,cents:v.cents,note:v.note,...(v.sample?{sample:true}:{blob:v.blob})}
+}
+function inspectTicket(item){
+ const preview=document.createElement('dialog');
+ preview.className='fuelModal';
+ const url=item.sample?null:URL.createObjectURL(item.blob);
+ const ext=url?docExtensions[item.blob.type]:'';
+ const title=receiptKinds[item.kind];
+ preview.innerHTML=`<form method="dialog"><b>Comprobante del chofer</b><button autofocus>Cerrar</button></form>
+ <div class="receiptDetail"><h2>${title} · ${receiptMoney(item.cents/100)}</h2>
+ <p>${esc(item.note)}</p>
+ ${item.sample?`<div class="sampleReceipt"><b>RECIBO DE PRUEBA</b><hr>${title}<br>Total MXN · ${receiptMoney(item.cents/100)}<hr>Sin valor fiscal</div>`:
+ `${item.blob.type.startsWith('image/')?`<img src="${url}" alt="Comprobante de ${title}">`:''}
+ <a href="${url}" download="Comprobante-${item.id}.${ext}">Descargar comprobante · ${ext.toUpperCase()}</a>`}</div>`;
+ document.body.append(preview);preview.onclose=()=>{if(url)URL.revokeObjectURL(url);preview.remove()};preview.showModal()
+}
+function operatorTools(items=[],messages=[],open=true){
+ return `<div class="driverCosts"><div class="driverHeading"><h2>Mis viáticos</h2><b>${receiptMoney(items.reduce((v,c)=>v+c.cents,0)/100)}</b></div>
+ <p>Gastos reportados de este viaje · Incluidos en la tarifa.</p>
+ ${open?'<button type="button" data-driver-cost="new">'+ico('receipt')+' Registrar gasto</button>':''}
+ <div class="ticketList">${items.slice().reverse().map(v=>`<button type="button" data-driver-cost="${v.id}"><span>${receiptKinds[v.kind]}<small>${receiptState[v.status||0]}${v.sample?' · Ejemplo':''}</small></span><b>${receiptMoney(v.cents/100)}</b></button>`).join('')}</div>
+ ${open?`<details class="contactOps"><summary>Contactar a Operaciones</summary>
+ <label for="driverMsg">Mensaje de prueba</label><select id="driverMsg">${operatorMessages.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
+ <button type="button" data-driver-cost="msg">${ico('send')} Simular mensaje</button></details>`:''}
+ <div class="messagesOps">${messages.slice(0,4).map(s=>`<p>${esc(s)}</p>`).join('')}</div>
+ <small role="status" class="receiptNote">Usa la pantalla con el camión estacionado.</small></div>`
+}
+function wireOperator(container,items,save,send,active=()=>true){
+ const node=container.querySelector('.driverCosts');if(!node)return;
+ node.onclick=e=>{
+  const action=e.target.closest('[data-driver-cost]')?.dataset.driverCost;
+  if(!action||!active())return;
+  if(action==='msg')return send(+node.querySelector('select').value);
+  if(action!=='new'){const item=items.find(v=>v.id===action);if(item)inspectTicket(item);return}
+  newReceipt(save,active)
+ }
+}
+function newReceipt(save,active){
+ const dialog=document.createElement('dialog');dialog.className='fuelModal';dialog.id='receiptDialog';
+ dialog.setAttribute('aria-labelledby','ticketHeading');
+ dialog.innerHTML=`<form><div class="driverHeading"><h2 id="ticketHeading">Registrar gasto</h2><button type="button" data-exit>Cerrar</button></div>
+ <p>Adjunta un ticket o factura de prueba. Operaciones revisa el gasto antes de conciliarlo.</p>
+ <label>Concepto<select name="kind" autofocus>${receiptKinds.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>
+ <label>Importe (MXN)<input type="number" min=".01" max="50000" step=".01" inputmode="decimal" name="amount" required></label>
+ <label>Comentario (opcional)<input maxlength="120" name="note" placeholder="Ej. Caseta de Colima"></label>
+ <label>Comprobante<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,.pdf,.xml"></label>
+ <small>Foto, PDF o XML · Hasta 10 MB · Solo datos ficticios</small>
+ <label class="sampleFlag"><input type="checkbox" name="sample"> Usar recibo de ejemplo</label>
+ <span role="alert"></span><button type="submit" class="saveFuel">Enviar a revisión</button></form>`;
+ const form=dialog.querySelector('form'),{kind,amount,note,receipt,sample}=form.elements;
+ dialog.querySelector('[data-exit]').onclick=()=>dialog.close();
+ sample.onchange=()=>{receipt.disabled=sample.checked;if(sample.checked&&!amount.value)amount.value='350'};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const file=receipt.files[0],warn=msg=>dialog.querySelector('[role=alert]').textContent=msg;
+  if(!file&&!sample.checked)return warn('Adjunta un comprobante o selecciona el recibo de ejemplo.');
+  const item={id:chargeId(),kind:+kind.value,cents:Math.round(amount.valueAsNumber*100),note:note.value.trim(),sample:sample.checked};
+  if(!item.sample)item.blob=file.slice(0,file.size,file.type||(/\.xml$/i.test(file.name)?'application/xml':''));
+  if(!checkReceipt(item))return warn('Revisa el importe y el tipo o tamaño del archivo.');
+  if(item.blob){
+   try{
+    if(item.blob.type.startsWith('image/')){
+     const img=new Image();img.src=URL.createObjectURL(item.blob);
+     try{await img.decode()}finally{URL.revokeObjectURL(img.src)}
+    }else if(item.blob.type==='application/pdf'){
+     if(await item.blob.slice(0,5).text()!=='%PDF-')throw Error()
+    }else{
+     const text=await item.blob.text();
+     if(/<!DOCTYPE/i.test(text)||new DOMParser().parseFromString(text,'application/xml').querySelector('parsererror'))throw Error()
+    }
+   }catch{return warn('No se pudo leer el comprobante. Prueba con otro archivo.')}
+  }
+  if(!dialog.open||!active())return;
+  dialog.close();save(item)
+ };
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal()
+}
+
+const historyButton=t=>`<button type="button" data-money="${t.id}">${ico('history')} Movimientos del viaje</button>`;
+const operatorShortcut=t=>`<button type="button" data-operator="${t.id}">${ico('user-round')} ${t.assigned?.crewId?'Portal del chofer':'Mi viaje y viáticos'}</button>`;
+const logLabels=['Todo','Cobros del cliente','Pagos al transportista','Viáticos del chofer','Otros costos'];
+function sampleCosts(){
+ for(const t of trips.filter(t=>t.step>=6)){
+  t.tickets=t.costs.slice(0,t.step===7?4:2).map((n,kind)=>({
+   id:chargeId(),kind,cents:cashUnits(n),sample:true,status:1,note:'Recibo de ejemplo',date:t.bill.issued,seq:0
+  })).filter(a=>a.cents)
+ }
+}
+function tripEntries(t){
+ const rows=[];
+ for(const side of ['in','out'])for(const {title,doc} of ledgerEntries(t,side)){
+  for(const p of paySummary(doc))rows.push({date:p.date,seq:p.seq||0,cat:side==='in'?1:2,amount:p.amount,
+   title:paymentLabels[p.type??(p.due?1:2)]+' · '+title,description:doc.label+' · '+p.reference+' · Saldo '+moneyMx(p.due)})
+ }
+ for(const item of t.tickets||[])rows.push({cat:3,amount:item.cents/100,title:receiptKinds[item.kind]+' · '+receiptState[item.status||0],
+  date:item.date,seq:item.seq,ticket:item,description:(item.note||'Comprobante')+' · Incluido en la tarifa'});
+ if(t.extra)for(const [i,label] of ['Hospedaje','Alimentos','Estacionamiento'].entries()){
+  if(t.delay[i])rows.push({cat:3,amount:t.delay[i],title:label+' · Espera autorizada',date:t.reimbursement?.issued||t.bill.issued,seq:0,description:'Desglose del reembolso de espera · Sin cargo duplicado'})
+ }
+ for(const v of t.expenses||[])rows.push({...v,cat:4,title:v.label,description:'Costo pagado por el intermediario'});
+ return rows.sort((a,b)=>b.date.localeCompare(a.date)||(b.seq||0)-(a.seq||0))
+}
+function logTable(t){
+ const filter=+el('moneyFilter').value,term=fold(el('moneyQuery').value);
+ const rows=tripEntries(t).filter(r=>(!filter||r.cat===filter)&&fold([r.title,r.description,logLabels[r.cat],r.date].join(' ')).includes(term));
+ el('moneyCount').textContent=rows.length+(rows.length===1?' movimiento':' movimientos');
+ el('moneyRows').innerHTML=rows.map(r=>`<article>
+ <div><small>${civil(r.date)} · ${logLabels[r.cat]}</small><h3>${esc(r.title)}</h3><span>${esc(r.description)}</span>
+ ${r.ticket?`<div class="ticketActions"><button data-ticket="${r.ticket.id}" type="button">Ver comprobante</button>
+ ${!r.ticket.status?`<button data-review="1" data-ticket="${r.ticket.id}" type="button">Marcar revisado</button><button data-review="2" data-ticket="${r.ticket.id}" type="button">Pedir aclaración</button>`:''}</div>`:''}</div>
+ <strong class="color${r.cat}">${r.cat===1?'+ ':r.cat===3?'':'− '}${moneyMx(r.amount)}</strong></article>`).join('')||'<p class="emptyFin">Sin movimientos para este filtro.</p>'
+}
+function tripMoney(t,note='',top=true){
+ if(!t||t.step<5)return showHome();
+ const managed=isManaged(t),report=outcome(t),tabs=trips.filter(a=>a.step>=5).sort((a,b)=>b.id-a.id);
+ view='directory';directoryPath('movimientos-'+t.id);
+ const keep=!top&&el('tripLog')?.dataset.trip===String(t.id),query=keep?el('moneyQuery').value:'',category=keep?+el('moneyFilter').value:0;
+ const receipts=sumMoney(t.tickets||[],v=>v.cents/100),budget=sum(t.costs.slice(0,4));
+ showHub(`<div class="moneyPage controlPage" id="tripLog" data-trip="${t.id}">${adminBar('finance')}
+ <div class="billBack">${B('resume-'+t.id,'Volver al viaje','textLink','arrow-left')}${financeLink(t)}</div>
+ <div class="hh lineh spread">${heading('Administración  /  '+codeFor(t),'Movimientos del viaje',esc(clientFor(t))+' · Manzanillo → '+namesD[t.dest])}
+ ${sel('ledgerTrip','Viaje',tabs.map(z=>codeFor(z)+' · '+phaseName(z)),tabs.indexOf(t))}</div>
+ ${feedbackHtml(note)}
+ <div class="finMetrics">
+ ${topMoney('wallet','Cobrado al cliente',linePaid(incoming(t)),t.bill?'Por cobrar · '+moneyMx(report.collect):'Factura pendiente','mainMetric')}
+ ${managed?topMoney('truck','Pagado al transportista',linePaid(outgoing(t)),'Por pagar · '+moneyMx(report.pay)):topMoney('truck','Venta directa',report.sales,'El transportista factura al cliente')}
+ ${topMoney('receipt','Viáticos reportados',pesos(receipts+t.extra),'Anticipo al chofer · '+moneyMx(t.step>=6?budget:0))}</div>
+ <div class="moneyLinks">${flow('bill:'+t.id+':base',t.bill?'Ver factura':'Preparar factura','receipt','primary')}
+ ${t.bill?.due?flow('pay:'+t.id+':base','Registrar cobro','wallet')+flow('collect:'+t.id+':base','Compartir enlace de cobro','send'):''}
+ ${t.supplement?flow('bill:'+t.id+':extra','Ver factura de espera','receipt'):''}
+ ${t.step===6?operatorShortcut(t):''}
+ ${managed&&t.purchase?.due?ledgerButton('move:'+t.id+':purchase','Registrar pago al transportista','truck'):''}
+ ${managed&&t.step>=6?ledgerButton('expense:'+t.id,'Agregar costo','plus'):''}</div>
+ <section class="panel moneyPanel">
+ <div class="logHead"><h2>Historial</h2><small role="status" id="moneyCount"></small></div>
+ <div class="logFilters">${sel('moneyFilter','Tipo de movimiento',logLabels,category)}
+ <div class="field"><label for="moneyQuery">Buscar</label><input type="search" id="moneyQuery" value="${esc(query)}" placeholder="Casetas, anticipo, referencia…"></div></div>
+ <div id="moneyRows"></div></section>
+ <p class="logGuide">${managed?'El efectivo neto del viaje es '+moneyMx(report.netCash)+'. Los tickets del chofer comprueban el presupuesto del transportista y no se restan otra vez. Las esperas autorizadas se pagan aparte.':'Mercado abierto · Los cobros pertenecen al transportista y se excluyen del saldo del intermediario.'}</p></div>`,top);
+ el('ledgerTrip').onchange=e=>tripMoney(tabs[+e.target.value]);
+ el('moneyQuery').oninput=el('moneyFilter').onchange=()=>logTable(t);
+ el('moneyRows').onclick=e=>{
+  const b=e.target.closest('[data-ticket]');if(!b)return;
+  const item=t.tickets.find(a=>a.id===b.dataset.ticket);if(!item)return;
+  if(!b.dataset.review)return inspectTicket(item);
+  item.status=+b.dataset.review;logTable(t);publishShare(t)
+ };
+ logTable(t)
+}
+function driverSummary(t){
+ return {profile:t.assigned?.crewId||0,notes:(t.messages||[]).slice(0,4),receipts:(t.tickets||[]).map(v=>({...transportReceipt(v),status:v.status||0}))}
+}
+function driverActivity(t,m){
+ if(t.step!==6)return false;
+ const stamp=(title,body,cat)=>t.events.push({t:(t.events.at(-1)?.t||480)+1,title,body,by:'Conductor',category:cat,at:null,share:false,visDriver:true});
+ if(m.type==='ticket'){
+  const v=m.ticket;
+  if(!checkReceipt(v)||(t.tickets||[]).some(a=>a.id===v.id))return false;
+  (t.tickets??=[]).push({...transportReceipt(v),date:inDays(0),seq:++moneySequence,status:0});
+  stamp('Comprobante · '+receiptKinds[v.kind],moneyMx(v.cents/100)+' · Pendiente de revisión','Gastos')
+ }else if(m.type==='contact'&&Number.isInteger(m.code)&&operatorMessages[m.code]){
+  const msg=operatorMessages[m.code];
+  (t.messages??=[]).unshift('Chofer · '+msg);stamp('Mensaje a Operaciones',msg,'Ruta');
+  if(el('contactLog')&&x===t&&editor.open)el('contactLog').insertAdjacentHTML('afterbegin','<p>'+esc(msg)+'</p>')
+ }else return false;
+ publishShare(t);
+ if(!root.hidden&&el('tripLog')?.dataset.trip===String(t.id))tripMoney(t,'Actualización del chofer recibida.',false);
+ if(!desk.hidden&&!originFleet&&modeMap==='live'&&x===t)timeline(true);
+ if(!root.hidden&&el('myDriver')?.dataset.trip===String(t.id))operatorPage(t,false);
+ return true
+}
+function operatorPage(t,top=true){
+ if(!t||t.step<6)return showHome();
+ const id=t.assigned?.crewId,active=t.step===6;
+ const tripsByDriver=id?trips.filter(v=>v.step>=6&&v.assigned?.crewId===id):[t];
+ x=t;view='directory';directoryPath('operador');
+ showHub(`<div class="driverPanel" id="myDriver" data-trip="${t.id}">
+ <div class="billBack">${B('resume-'+t.id,'Volver a Operaciones','textLink','arrow-left')}<small>Vista de prueba</small></div>
+ <div class="hh">${heading(id?'Chofer registrado  /  Mi red':'Operador invitado  /  Un viaje',esc(t.assigned?.name||'Conductor'),esc(t.chosen.carrier)+' · '+esc(t.chosen.unit))}</div>
+ <section class="panel driverStop">
+ ${tripsByDriver.length>1?sel('myAssignment','Mis viajes',tripsByDriver.map(v=>codeFor(v)+' · '+phaseName(v)),tripsByDriver.indexOf(t)):''}
+ <div class="driverHeading"><b>${codeFor(t)}</b>${stateTag(t)}</div><h2>Manzanillo → ${namesD[t.dest]}</h2>
+ <p>${t.weight} t · ${active&&podReady(t)?'Listo para entregar':active?'Entrega pendiente':'Entrega registrada'}</p>
+ <div class="moneyLinks">${B('driverRoute','Ver ruta','', 'route')}
+ ${t.pod?podAction('view:'+t.id,'Ver comprobante','file-check-2'):podReady(t)?podAction('start:'+t.id,'Registrar entrega','file-check-2','primary'):''}</div>
+ </section>
+ ${operatorTools(t.tickets,t.messages,active)}
+ <p class="logGuide">Simulación del perfil asignado. Solo incluye sus viajes y comprobantes. Para invitarlo desde el celular, usa Compartir viaje.</p></div>`,top);
+ if(el('myAssignment'))el('myAssignment').onchange=e=>operatorPage(tripsByDriver[+e.target.value]);
+ wireOperator(root,t.tickets,v=>driverActivity(t,{type:'ticket',ticket:v}),code=>driverActivity(t,{type:'contact',code}),()=>t.step===6&&x===t)
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-money],[data-operator]');if(!a)return;
+ if(expanded)expand();if(editor.open)editor.close();stopRecord();
+ const t=trips.find(v=>v.id===+(a.dataset.money||a.dataset.operator));
+ if(a.dataset.money)return tripMoney(t);
+ operatorPage(t)
+})
+
+
+seed();seedBills();seedFinances();sampleCosts();
 let sourceMode=0, pendingPlan=null, recog=null;
 const modeLabels=['Mensaje','Correo','Voz'];
 const samples=[
