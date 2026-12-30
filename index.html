@@ -2906,6 +2906,69 @@ body:has(.fuelModal[open]){overflow:hidden}
 #qForm #qTitle:focus{outline:none}
 #hub .manualPricing{padding-top:16px;border-top:1px solid var(--stroke)}
 #hub .aiIntro summary{font-weight:700}
+
+/* Comparación del cierre, exclusiva del intermediario */
+.closeReview{container:close / inline-size;margin:18px 0 22px;background:#fff;border:1px solid var(--stroke);border-radius:18px;padding:clamp(15px,2vw,25px);box-shadow:var(--lift);font-size:1rem;font-variant-numeric:tabular-nums}
+.reviewHeading,.latestReview,.reviewActions,.learnEyebrow{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.closeReview h2,.closeReview h3,.closeReview p,.latestReview b{margin:0;overflow-wrap:anywhere}
+#hub .closeReview h2{font-size:clamp(21px,2.5vw,27px);letter-spacing:-.7px;margin-top:4px}
+.closeReview .eyebrow,.learnEyebrow{color:#006755;font-size:13px;font-weight:750}
+.reviewScore{display:grid;gap:2px;color:#00604e;background:#e3f6ef;padding:12px 17px;border-radius:13px}
+.reviewScore strong{font-size:24px;line-height:1.2}
+.reviewScore small{font-size:14px;color:inherit;font-weight:600}
+.reviewScore.shortfall{background:#fff0e5;color:#953f10}
+.closeReview .reviewIntro,.closeReview .reviewFine,.latestReview small,.closeReview details p{font-size:14px;color:#4b6472;line-height:1.5}
+.closeReview .reviewIntro{margin:9px 0 20px}
+.reviewGrid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:start;gap:24px}
+.reviewSummary{min-width:0}
+.reviewTableWrap{overflow:auto;margin-bottom:10px}
+.closeReview table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;font-size:15px}
+.closeReview td,.closeReview th{padding:13px 10px;border-bottom:1px solid #e2ebed;white-space:nowrap}
+.closeReview th{font-weight:650}
+.closeReview tr>*:first-child{text-align:left;padding-left:10px;background-color:#fff;position:sticky;left:0}
+.closeReview thead tr>th{font-size:14px;color:#486175;background:#eff4f7}
+.closeReview tr[data-value=profit]>*{background:#f3faf8;font-weight:750}
+.reviewGood{color:#006554}.reviewBad{color:#a13e19}
+.reviewLearn{padding:20px;border-radius:15px;background:#eef7f5;min-width:0}
+.learnEyebrow{justify-content:flex-start;gap:7px;margin-bottom:10px;font-size:14px}
+.reviewLearn h3,.reviewCause h3{font-size:18px;letter-spacing:-.2px}
+.reviewNext{background:#123e3c;color:#fff;padding:15px 18px;border-radius:12px;display:grid;gap:4px;margin-top:15px;overflow-wrap:anywhere}
+.reviewNext strong{font-size:29px;letter-spacing:-1px;line-height:1.25}
+.reviewNext small,.reviewNext p{color:#bcf5e3;font-size:14px}
+.reviewLearn .cost{font-size:15px;display:flex;flex-wrap:wrap;gap:5px}
+.reviewLearn details{margin-top:9px}
+.reviewLearn summary{cursor:pointer;color:#005f53;font-size:15px;padding:10px 0}
+.reviewLearn details p{margin-top:10px}
+.reviewCause{border-top:1px solid #d9e3e6;margin-top:17px;padding-top:15px}
+.reviewCause p{font-size:15px;line-height:1.55;margin-top:8px}
+.reviewActions{margin-top:20px;justify-content:flex-end;gap:10px}
+.latestReview{background:#edf7f4;border-radius:11px;margin:16px 0;padding:14px}
+.latestReview small{display:block;margin-top:4px}
+#hub .learnNote{font-size:14px;line-height:1.5;color:#13574e;background:#eaf6f1;padding:11px 13px;border-radius:10px;margin:10px 0}
+@container close (max-width:930px){
+ .reviewGrid{grid-template-columns:1fr;gap:16px}
+ .reviewLearn{padding:16px}
+ .reviewActions{justify-content:flex-start}
+}
+@container close (max-width:550px){
+ .reviewScore{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:11px}
+ .reviewScore strong{font-size:20px}
+ .closeReview table,.closeReview tbody{display:block}
+ .closeReview thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .closeReview tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #dce5e7;border-radius:12px;margin-bottom:8px;overflow:hidden}
+ .closeReview tbody tr>*{padding:9px 11px;background:transparent;white-space:normal;overflow-wrap:anywhere;text-align:left;border:0}
+ .closeReview tbody tr[data-value=profit]{background:#eff9f6}
+ .closeReview tbody tr th{grid-column:1/-1;background:#f0f5f8}
+ .closeReview tbody td::before{display:block;font-size:13px;font-weight:500;color:#465e72}
+ .closeReview tbody td:nth-child(2)::before{content:'Previsto'}
+ .closeReview tbody td:nth-child(3)::before{content:'Real'}
+ .closeReview tbody td:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e5ecee;flex-wrap:wrap}
+ .closeReview tbody td:last-child::before{content:'Diferencia'}
+ .reviewActions button{width:100%}
+ .reviewNext strong{font-size:24px}
+}
+.reviewNext+.reviewFine{margin:10px 0 4px}
+.closeReview thead th{position:sticky;top:0}
 </style>
 </head>
 <body>
@@ -3900,7 +3963,7 @@ function funding(){
 }
 function endView(){
  const cost=x.type==='B'?outcome(x).cost:advance()+x.extra;
- return `<div class="grid"><section class="panel stack"><h2>Conciliación del viaje</h2>
+ return `${closeReview(x)}<div class="grid"><section class="panel stack"><h2>Conciliación del viaje</h2>
  ${box(x.pod.observed?'Entrega con observaciones':'Entrega y evidencia recibidas',path()+' · '+timeText(arrival()+delta()+30)+' · '+folio()+'-POD',x.pod.observed?'warn':'')}
  ${podAction('view','Ver comprobante de entrega','file-check-2')}
  <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total comercial antes de IVA',usd(priceFinal()))}</div>
@@ -3940,10 +4003,12 @@ function choose(i){
 function selectedOp(){return x.assigned||people()[x.driver]}
 function driver(i){x.driver=i;x.assigned={...people()[i]};x.step=3;tickLog(380,'Operador asignado',esc(people()[i].name)+' · '+drivers[people()[i].lic],'Transportista','Solicitud',null,false,true)}
 function send(){
+ submitProjection(x);
  x.step=4;tickLog(390,'Presupuesto preparado',usd(advance())+' de anticipo y '+usd(reserve())+' de reserva.','Transportista','Gastos',null,false,true);
  tickLog(395,'Cotización presentada',usd(x.rate)+' MXN antes de IVA, salvo desglose fiscal.',x.type==='A'?'Transportista':'Intermediario','Solicitud',null,true,false);
 }
 function approve(){
+ x.prediction=x.proposal||null;
  x.step=5;tickLog(400,'Precio aceptado',usd(x.rate)+' MXN. Salida sujeta a revisión.','Cliente','Solicitud',null,true,false)
 }
 function mark(i,on){
@@ -3986,6 +4051,7 @@ function finish(proof){
  if(!podReady(x)||x.pod||proof.pending||!requirements(proof).every(Boolean))return;
  x.pod=proof;x.podDraft=null;x.step=7;
  x.closedOn=x.daysAgo?inDays((delta()?1:0)-x.daysAgo):inDays(0);
+ observeClose(x);
  if(delta())log(arrival()+delta(),'Andén disponible','La bodega autorizó la descarga tras 24 h.','Bodega','Ruta',1);
  log(arrival()+delta()+29,'Evidencias registradas',proof.photos.length+(proof.photos.length===1?' evidencia':' evidencias')+' y firma de recepción · '+folio()+'-POD.','Conductor','Documentos',1,false,true);
  log(arrival()+delta()+30,'Entrega confirmada',(proof.observed?'Recibida con observaciones':'Recibida conforme')+' · '+folio()+'-POD.','Receptor','Documentos',1);
@@ -4284,7 +4350,7 @@ for(const [name,provider,equipment,cap,state=0] of [
  ['SIE-19',1,6,21],['CED-42',2,6,21],['VAL-08',3,6,14],
  ['SIE-14',1,0,24],['CED-08',2,0,23],['SIE-26',1,1,25],['SIE-32',1,2,12],
  ['SIE-06',1,3,22],['SIE-45',1,4,32],['SIE-09',1,5,20],['VAL-21',3,1,22,1],
- ['CED-36',2,6,21],['VAL-39',3,6,20],['CED-20',2,0,23],['VAL-54',3,0,24],['VAL-12',3,2,12]]){
+ ['CED-36',2,6,21],['VAL-39',3,6,20],['CED-20',2,0,23],['VAL-54',3,0,24],['VAL-12',3,2,12],['SIE-53',1,0,24]]){
  const [l,w,h]=sizes[equipment];
  book.trucks.push({id:book.trucks.length+1,name,provider,equipment,cap,l,w,h,state,plates:'DEMO-'+name,boxId:equipment===2?'':'REM-'+name,gps:['Wialon','Samsara','Geotab'][provider-1],price:'',mins:[45,15,90][provider-1],cold:-22})
 }
@@ -4391,8 +4457,8 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
@@ -4405,6 +4471,7 @@ function openFromLink(){
   if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
   return true
  }
+ if(location.hash==='#cierre'){financeTrip(trips.find(t=>t.id===80));directoryPath('cierre');return true}
  if(location.hash==='#cotizar'||location.hash==='#recomendacion'){
   const preview=location.hash==='#recomendacion';
   entrada(!preview);
@@ -5215,7 +5282,7 @@ function ledgerPanel(t,side){
 function financeTrip(t,note=''){
  if(!t||!isManaged(t))return financeHome(false);
  financePlace={trip:t};
- const r=outcome(t),price=pesos(t.rate-t.chosen.price),gain=r.profit>=0;
+ const r=outcome(t),price=pesos(t.rate-(t.prediction?.cost??t.chosen.price)),gain=r.profit>=0;
  const back=finReturn?ledgerButton(finReturn,'Estado de cuenta','arrow-left','textLink'):returnFin();
  const wait=t.pass===-1?'El cliente rechazó la espera. La empresa absorbe '+moneyMx(t.extra)+'.':t.pass===1?'El cliente aceptó la espera. El ingreso compensa el reembolso al transportista.':t.extra?'El gasto ya se autorizó internamente. Hasta que el cliente lo acepte, solo suma al costo.':held(t)?'La solicitud de viáticos sigue en revisión y aún no cambia el resultado.':'';
  moneyPage(`<div class="billBack">${back}${B('resume-'+t.id,'Ver viaje','textLink','route')}</div>
@@ -5223,6 +5290,7 @@ function financeTrip(t,note=''){
  ${r.settled?smallTag('Liquidado','mint'):r.closed?smallTag(r.unbilled?'Cerrado · por facturar':'Cerrado · saldo pendiente','amber'):smallTag('Resultado estimado','blue')}</div>
  ${feedbackHtml(note)}
  <div class="moneyLinks">${historyButton(t)}${t.bill?flow('bill:'+t.id+':base','Ver factura del cliente','receipt'):''}</div>
+ ${r.closed?closeReview(t,true):''}
  <div class="finBreakdown">
  <section class="panel finWaterfall"><h2>${r.closed?'Resultado del viaje':'Proyección del viaje'}</h2>
  ${pair('Tarifa acordada',moneyMx(t.rate))}
@@ -5296,7 +5364,7 @@ function addDirectCost(t){
   e.preventDefault();if(!editor.open||!form.isConnected)return;
   const label=categories[+el('costCategory').value],amount=pesos(input.valueAsNumber);
   (t.expenses??=[]).push({label,amount,date:inDays(0),seq:++moneySequence});
-  financeEvent(t,label,amount);editor.close();if(el('tripLog')&&!root.hidden)return tripMoney(t,'Costo agregado · '+label,false);
+  observeClose(t);financeEvent(t,label,amount);editor.close();if(el('tripLog')&&!root.hidden)return tripMoney(t,'Costo agregado · '+label,false);
   financeTrip(t,'Costo de '+moneyMx(amount)+' registrado · '+label)
  }
 }
@@ -5754,6 +5822,8 @@ function receiveDelivery(t,a,d){
   journey('live',persona);toast('Entrega registrada por el chofer')
  }else if(!root.hidden&&el('myDriver')?.dataset.trip===String(t.id))operatorPage(t,false);
  else if(!root.hidden&&el('tripLog')?.dataset.trip===String(t.id))tripMoney(t,'Entrega registrada',false);
+ else if(!root.hidden&&root.querySelector('.finBreakdown')&&financePlace?.trip===t)financeTrip(t,'Entrega registrada por el chofer');
+ else if(!root.hidden&&el('finResults'))financeHome(false);
  else if(!root.hidden&&el('shareTrip')&&managing===t){
   if(editor.open)editor.close();
   accessPage(t,'Entrega registrada por el chofer. El comprobante ya está en el cierre.')
@@ -6405,6 +6475,7 @@ function refreshDashboard(note=''){
  ${fleet.filter(v=>v.st!==0).map(v=>`<button class="dashUnit" data-unit="${vehicles.indexOf(v)}" type="button"><span>${ico('truck')} ${esc(v.id)}<small>${esc(title(v))}</small></span><em style="color:${fg[v.st]};background:${bg[v.st]}">${sts[v.st]}</em>${ico('chevron-right')}</button>`).join('')||'<small>Sin incidencias abiertas</small>'}
  </section></div>
  <section class="dashCard resultsDash"><div class="dashHeading"><div><h2>Utilidad directa por viaje</h2><small>Viajes cerrados de la red privada · MXN antes de impuestos</small></div>${flow('finance','Finanzas','wallet','textLink')}</div>
+ ${recentReview(closed)}
  ${closed.map((t,i)=>{const {profit:p,sales:s}=results[i];return `<button class="profitRow" type="button" data-ledger="trip:${t.id}"><b>${codeFor(t)}</b><span>${esc(clientFor(t))}</span><i><i style="width:${100*Math.abs(p)/max}%;background:${p<0?'#b84439':'#14806d'}"></i></i><b>${amountText(p)}</b><small>${marginPct(p,s)}</small>${ico('chevron-right')}</button>`}).join('')||'<p>Los resultados aparecerán al cerrar viajes.</p>'}
  </section>`;
  target.innerHTML=summary;
@@ -6779,13 +6850,14 @@ function quoteOptions(t){
   if(problem||driverIndex<0){
    excluded.push({i,offer,reason:problem||'Sin chofer habilitado y disponible'});continue
   }
-  if(!memo.has(offer.provider))memo.set(offer.provider,predictQuote(rows,t.clientId,offer.provider));
-  candidates.push({...evaluateOffer(offer,memo.get(offer.provider)),i,driverIndex,op:crew[driverIndex]})
+  const key=offer.provider+'-'+offer.price;
+  if(!memo.has(key))memo.set(key,learnForecast(t,offer,rows));
+  candidates.push({...evaluateOffer(offer,memo.get(key)),i,driverIndex,op:crew[driverIndex]})
  }
  return {ranked:rankOffers(candidates,t.priority||0),excluded,routeCount:rows.length}
 }
 function assignedForecast(t){
- return evaluateOffer(t.chosen,predictQuote(quoteTraining(t),t.clientId,t.chosen.provider))
+ return evaluateOffer(t.chosen,learnForecast(t,t.chosen,quoteTraining(t)))
 }
 
 // Vista interna del intermediario. Al cliente solo le llega el precio revisado.
@@ -6810,8 +6882,8 @@ function modelExplanation(t,c){
  <p>${intro} Solo se recomiendan unidades con capacidad, disponibilidad, expediente y chofer compatibles.</p>
  <p>El modelo local de vecinos más cercanos (k-NN) busca hasta 25 viajes de la ruta en los últimos 180 días. Da prioridad al mismo cliente, equivalente a 60 días de cercanía. Si hay menos de 10 viajes del transportista, usa la ruta completa. Con menos de 10 en la ruta se omite la predicción.</p>
  ${f.known?`<p>Usamos ${f.n} de ${f.available} viajes de ${f.pooled?'esta ruta':'esta ruta y transportista'}. ${f.same} corresponden a este cliente. El histórico agrupa tipos de carga y usa datos ficticios. Los filtros de la pantalla Histórico no cambian esta muestra.</p>
- <p>Los imprevistos son el costo extra promedio sin recuperar, incluidos los viajes sin extras. El precio divide el costo previsto entre 1 menos el margen objetivo y redondea hacia arriba a centenas de pesos. No incluye gastos generales, ISR ni IVA.</p>
- <details><summary>Folios de referencia</summary><p>${f.codes.map(esc).join(' · ')}</p></details>`:''}
+ <p>El modelo estima los imprevistos con los viajes H de muestra, incluidos los viajes sin extras. Los cierres MX corrigen ese promedio según la diferencia de costo que absorbió el intermediario. Cada cierre cuenta una vez. Limitamos cada diferencia al 10 % de la compra y usamos cinco casos de referencia sin diferencia para moderar el ajuste. El precio divide el costo previsto entre 1 menos el margen objetivo y redondea hacia arriba a centenas de pesos. No incluye gastos generales, ISR ni IVA.</p>
+ <details><summary>Folios de referencia</summary><p>Riesgos · ${f.codes.map(esc).join(' · ')}</p><p>Base de costos · ${(f.costCodes||f.codes).map(esc).join(' · ')}</p></details>`:''}
  </details>`
 }
 function riskBlock(f){
@@ -6831,6 +6903,7 @@ function advicePrice(t,c,quick){
  <div class="aiMath">${pair('Compra de transporte',amountText(c.offer.price))+
  pair('Imprevistos estimados',f.known?amountText(f.allowance):'Sin estimación')+
  pair('Costo previsto',f.known?amountText(c.cost):'Por confirmar')}</div>
+ ${calibrationLine(f)}
  ${num(field,'Precio al cliente en MXN',t.rate,Math.ceil(c.offer.price),500000)}
  <div id="aiResult" role="status"><span id="aiMarginTitle"></span><b id="qProfit"></b></div>
  <div id="aiWait"></div>
@@ -6844,6 +6917,7 @@ function bindPrice(t,c){
  let suggested;
  function show(){
   const good=goal.validity.valid,rate=price.valueAsNumber,valid=price.validity.valid;
+  t.draftProjection=good?captureProjection(t,c):null;
   suggested=good&&f.known?priceFor(c.cost,goal.valueAsNumber):null;
   const above=suggested>Number(price.max);
   el('aiAmount').textContent=suggested?amountText(suggested):'Por revisar';
@@ -6947,8 +7021,207 @@ function showPlanProposal(t,choice){
  }finally{x=prev}
 }
 
+// La serie H es la referencia de costos. Los cierres MX corrigen esa
+// referencia una sola vez, aun si más tarde se concilian nuevos gastos.
+const adjustmentStore='shippi.demo.variaciones.v1';
+const learning={observations:new Map(),persistent:true,prior:5,limit:120};
+function validObservation(v){
+ return v&&typeof v.id==='string'&&/^[a-z0-9-]{1,64}$/.test(v.id)&&
+  Number.isInteger(v.provider)&&v.provider>0&&[0,1].includes(v.dest)&&
+  Number.isFinite(v.delta)&&Math.abs(v.delta)<=40000&&
+  typeof v.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&v.date<=inDays(0)&&v.date>=inDays(1-historyDays)
+}
+function savedObservations(){
+ try{
+  const list=JSON.parse(localStorage.getItem(adjustmentStore)||'[]');
+  return Array.isArray(list)?list.filter(v=>validObservation(v)&&v.provider<=3).slice(-learning.limit):[]
+ }catch{learning.persistent=false;return []}
+}
+function loadVariations(){
+ const saved=savedObservations();
+ for(const [id,v] of learning.observations){
+  if(!validObservation(v)||learning.persistent&&!v.sample&&v.provider<=3)learning.observations.delete(id)
+ }
+ for(const item of saved){
+  if(!item.id.startsWith('example-'))learning.observations.set(item.id,item)
+ }
+}
+function persistObservation(v){
+ if(!learning.persistent||v.sample||v.provider>3)return;
+ try{
+  const prior=savedObservations().filter(row=>row.id!==v.id);
+  if(!learning.persistent)return;
+  localStorage.setItem(adjustmentStore,JSON.stringify([...prior,v].slice(-learning.limit)));
+  loadVariations()
+ }catch{learning.persistent=false}
+}
+window.addEventListener('storage',event=>{
+ if(event.key===adjustmentStore||event.key===null)loadVariations()
+});
+function learnedAllowance(raw,purchase,events){
+ const cap=Math.floor(purchase*.1);
+ const correction=Math.round(sum(events.map(v=>Math.max(-cap,Math.min(cap,v.delta))))/(learning.prior+events.length));
+ return Math.max(0,raw+correction)
+}
+function learnForecast(t,offer,rows){
+ const f=predictQuote(rows,t.clientId,offer.provider);
+ if(!f.known)return f;
+ const costModel=predictQuote(rows.filter(r=>r.code.startsWith('H-')),t.clientId,offer.provider);
+ if(!costModel.known)return {...f,known:false};
+ const cases=[...learning.observations.values()].filter(v=>validObservation(v)&&v.provider===offer.provider&&v.dest===t.dest);
+ const raw=costModel.allowance,allowance=learnedAllowance(raw,offer.price,cases);
+ const withoutTrip=t.observationId?learnedAllowance(raw,offer.price,cases.filter(v=>v.id!==t.observationId)):allowance;
+ return {...f,raw,allowance,withoutTrip,correction:allowance-raw,learned:cases.length,costCodes:costModel.codes}
+}
+function captureProjection(t,c,example=false){
+ if(!c?.forecast.known)return null;
+ const {forecast:f,offer}=c,goal=quoteTarget(t);
+ return Object.freeze({dest:t.dest,provider:offer.provider,truck:offer.truckId,purchase:offer.price,
+  raw:f.raw??f.allowance,allowance:f.allowance,cost:c.cost,target:goal,
+  suggested:priceFor(c.cost,goal),sampleSize:f.n,example})
+}
+function submitProjection(t){
+ if(t.type!=='B')return;
+ const p=t.draftProjection;
+ t.proposal=p&&p.truck===t.chosen.truckId&&p.provider===t.chosen.provider&&p.dest===t.dest?
+  Object.freeze({...p,sales:t.rate}):null
+}
+function actualDeviation(t){
+ const actual=outcome(t),p=t.prediction;
+ const extraSales=pesos(actual.sales-t.rate);
+ const absorbed=pesos(actual.cost-p.purchase-extraSales);
+ return {actual,absorbed,extraSales,error:pesos(absorbed-p.allowance),
+  expected:pesos(p.sales-p.cost),profitDelta:pesos(actual.profit-(p.sales-p.cost))}
+}
+function observeClose(t,sample=false){
+ const p=t.prediction;
+ if(t.step!==7||t.type!=='B'||!p||!t.closedOn)return;
+ const {absorbed}=actualDeviation(t);
+ // Centrar en la predicción sin corregir evita acumular ajustes previos.
+ const cap=Math.floor(p.purchase*.10),delta=Math.max(-cap,Math.min(cap,pesos(absorbed-p.raw)));
+ t.observationId??=sample?'example-'+t.id:'trip-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+ sample=sample||t.observationId.startsWith('example-');
+ const v={id:t.observationId,date:t.closedOn,dest:p.dest,provider:p.provider,delta,sample};
+ if(!validObservation(v))return;
+ learning.observations.set(v.id,v);
+ persistObservation(v)
+}
+function initializeLearning(){
+ // Los folios precargados no tuvieron una oferta capturada en esta sesión.
+ // Reconstruir con fechas estrictamente anteriores, sin conocer el resultado.
+ for(const t of privateTrips().filter(t=>t.step>=6)){
+  const before=inDays(-(t.daysAgo||0));
+  const training=demoHistory().filter(r=>r.date<before&&r.route===historyRouteName(['Manzanillo',namesD[t.dest]]))
+   .map(r=>({...r,age:dayGap(r.date,before)}));
+  const f=predictQuote(training,t.clientId,t.chosen.provider);
+  const p=captureProjection(t,evaluateOffer(t.chosen,f),true);
+  if(!p)continue;
+  t.prediction=Object.freeze({...p,sales:t.rate});
+  if(t.step===7)observeClose(t,true)
+ }
+ loadVariations()
+}
 
-seed();seedBills();seedFinances();sampleCosts();
+// Solo visible en Operaciones y Finanzas. No se serializa en enlaces.
+const signedMoney=n=>(n>0?'+':'')+amountText(n);
+const closeCount=n=>n===1?'1 cierre':n+' cierres';
+function calibrationLine(f){
+ if(!f.known||!f.learned)return '';
+ return `<p class="learnNote"><b>${signedMoney(f.correction)} de ajuste</b> por ${closeCount(f.learned)} en esta ruta con el transportista. Ya está incluido en imprevistos. Base de la muestra · ${amountText(f.raw)}.</p>`
+}
+function recentReview(closed){
+ const ids=[...learning.observations.keys()].reverse();
+ const t=ids.map(id=>closed.find(v=>v.observationId===id&&!v.daysAgo)).find(Boolean)||closed.find(t=>t.id===80);
+ if(!t?.prediction)return '';
+ return `<div class="latestReview"><div><b>${t.daysAgo?'Cierre de ejemplo':'Último cierre'} · ${codeFor(t)}</b>
+ <small>${esc(historyRouteName(['Manzanillo',namesD[t.dest]]))} · ${signedMoney(actualDeviation(t).profitDelta)} de diferencia en utilidad</small></div>
+ ${ledgerButton('trip:'+t.id,'Comparar estimación','history')}</div>`
+}
+function closeReview(t,inFinance=false){
+ if(t.type!=='B'||t.step!==7)return '';
+ const p=t.prediction;
+ if(!p)return '<div class="learnNote">Sin estimación disponible al cotizar. No se atribuye una diferencia al modelo.</div>';
+ const {actual:r,absorbed,extraSales,error,expected,profitDelta}=actualDeviation(t);
+ const commercial=pesos(p.sales-p.suggested);
+ const estimatedPct=expected/p.sales*100,actualPct=r.profit/r.sales*100;
+ const pctChange=Math.round((actualPct-estimatedPct)*10)/10;
+ const fresh=assignedForecast(t),f=fresh.forecast;
+ const fmtDelta=(value,positive)=>`<span class="${!value?'':positive?'reviewGood':'reviewBad'}">${signedMoney(value)}</span>`;
+ const line=(key,label,estimated,real,reverse=false)=>{
+  const change=pesos(real-estimated);
+  return `<tr data-value="${key}"><th scope="row">${label}</th><td>${amountText(estimated)}</td><td>${amountText(real)}</td><td>${fmtDelta(change,reverse?change<0:change>0)}</td></tr>`
+ };
+ const next=f.known?priceFor(fresh.cost,p.target):null;
+ const withoutTrip=next?priceFor(p.purchase+f.withoutTrip,p.target):null;
+ const impact=next?pesos(next-withoutTrip):0;
+ const keep=learning.persistent&&p.provider<=3&&!t.daysAgo;
+ return `<section class="closeReview" data-close="${t.id}" aria-labelledby="closeTitle">
+ <div class="reviewHeading"><div><div class="eyebrow">Cierre · ${codeFor(t)} · MXN sin IVA</div><h2 id="closeTitle">Estimación de IA y resultado real</h2></div>
+ <div class="reviewScore ${profitDelta<0?'shortfall':''}"><small>Utilidad frente a lo previsto</small><strong>${signedMoney(profitDelta)}</strong></div></div>
+ <p class="reviewIntro">${p.example?'Estimación reconstruida con datos de prueba anteriores al viaje.':'Estimación guardada al aceptar la cotización.'} El resultado usa los costos registrados, aunque todavía haya saldos pendientes.</p>
+ <div class="reviewGrid">
+ <div class="reviewSummary">
+ <div class="reviewTableWrap"><table><caption class="vh">Comparación del viaje ${codeFor(t)} con la tarifa aceptada</caption>
+ <thead><tr><th scope="col">Concepto</th><th scope="col">Previsto</th><th scope="col">Real</th><th scope="col">Diferencia</th></tr></thead>
+ <tbody>${line('sales','Ingresos',p.sales,r.sales)}${line('cost','Costos',p.cost,r.cost,true)}
+ ${line('profit','Utilidad directa',expected,r.profit)}
+ <tr data-value="margin"><th scope="row">Margen</th><td>${marginPct(expected,p.sales)}</td><td>${marginPct(r.profit,r.sales)}</td>
+ <td><span class="${pctChange<0?'reviewBad':pctChange>0?'reviewGood':''}">${pctChange>0?'+':''}${pctChange.toLocaleString('es-MX')} pp</span></td></tr></tbody></table></div>
+ <p class="reviewFine">pp = puntos porcentuales. Los anticipos y viáticos incluidos en el flete se cuentan una sola vez.</p>
+ <div class="reviewCause"><h3>Qué cambió</h3>
+ <p>La IA contempló <b>${amountText(p.allowance)}</b> para imprevistos. Absorbiste <b>${amountText(absorbed)}</b>${error?', '+amountText(Math.abs(error))+(error>0?' más':' menos')+' de lo previsto.':', justo lo previsto.'}</p>
+ ${t.extra?`<p>Espera de 24 h · ${amountText(t.extra)} de costo. ${extraSales?`El cliente aprobó ${amountText(extraSales)} y compensó ese gasto.`:'El intermediario absorbió la espera.'}</p>`:''}
+ ${(t.expenses||[]).map(v=>`<p>${esc(v.label)} · ${amountText(v.amount)}</p>`).join('')}
+ <p>La IA sugirió ${amountText(p.suggested)} para un margen del ${p.target} %. ${commercial?`Al cerrar la venta en ${amountText(p.sales)}, el cambio comercial fue de ${signedMoney(commercial)}. Ya se refleja en la columna «Previsto».`:'El cliente aceptó ese precio.'}</p></div>
+ </div>
+ <div class="reviewLearn">
+ <div class="learnEyebrow">${ico('history')} Aprendizaje de la ruta</div>
+ <h3>${esc(t.chosen.carrier)}</h3><p>Manzanillo → ${esc(namesD[t.dest])}</p>
+ ${next?`<div class="reviewNext"><small>Próximo precio sugerido</small><strong id="learnedPrice">${amountText(next)}</strong>
+ <p id="tripImpact">${impact?signedMoney(impact)+' por este cierre':'Este cierre no cambia el precio redondeado'}</p></div>
+ <p class="reviewFine">Con el histórico de hoy, sin contar este viaje, sugeriríamos ${amountText(withoutTrip)}.</p>
+ ${pair('Imprevistos al cotizar',amountText(p.allowance))+pair('Imprevistos ahora',amountText(f.allowance))}
+ <p class="reviewFine">Con el mismo flete de ${amountText(p.purchase)} y margen objetivo del ${p.target} %. La disponibilidad se valida al volver a cotizar.</p>
+ <details><summary>Cómo se calculó · ${closeCount(f.learned)}</summary>
+ <p>Base actual de la muestra · ${amountText(f.raw)}. Ajuste por cierres · ${signedMoney(f.correction)}. Este viaje aporta ${signedMoney(f.allowance-f.withoutTrip)} a los imprevistos de hoy. Usamos el costo que quedó a tu cargo frente a la base de cada viaje, sin incluir cambios de precio ni pagos.</p>
+ <p>Limitamos cada diferencia al 10 % del flete. Dividimos la suma entre el número de cierres más cinco para suavizar el efecto de una muestra pequeña. El ajuste puede ser menor que el redondeo de la tarifa.</p>
+ <p>${keep?'El ajuste se conserva en este navegador hasta 180 días, con un máximo de 120 cierres de prueba.':'Los cambios a este ejemplo se conservan solo durante la sesión actual.'} Solo aplica a la misma ruta y transportista.</p></details>`:'<p>Sin muestra suficiente para emitir otra recomendación.</p>'}
+ </div></div>
+ <div class="reviewActions">${ledgerButton('expense:'+t.id,'Agregar costo directo','plus')}
+ ${!inFinance?financeLink(t,'Ver finanzas'):''}
+ <button type="button" class="primary" data-repeat-quote="${t.id}">Cotizar otro viaje similar</button></div></section>`
+}
+
+function quoteAgain(t){
+ if(!t?.prediction||t.step!==7)return;
+ const former=x;
+ const planCopy=x=fresh('B');seq--;
+ for(const key of ['clientId','clientLabel','leadId','preset','msg','mode','pack','weight','load','temp','dest','trade','pallets','volume','length','width','height','danger','piece','pL','pW','pH','priority']){
+  if(t[key]!==undefined)x[key]=t[key]
+ }
+ x.parsed=true;x.hasOrigin=true;x.goal=t.prediction.target;
+ const manual=x.load>=2||unavailable('clients',ref('clients',x.clientId))||x.leadId&&unavailable('team',ref('team',x.leadId));
+ const choices=manual?[]:quoteOptions(x).ranked;
+ if(!choices.length){
+  x.id=++seq;trips.push(x);renderStep();
+  return err('Revisa la carga, la disponibilidad y los expedientes antes de asignar otro viaje.')
+ }
+ const same=choices.find(c=>c.offer.provider===t.chosen.provider);
+ x=former;sourceMode=0;memory[0]=planCopy.msg;entrada();pendingPlan=planCopy;
+ showPlanProposal(planCopy,same?.i);
+ const note=document.createElement('p');
+ note.className='learnNote';
+ note.textContent='Basado en '+codeFor(t)+' · '+(same?'Conservamos el transportista para que compares las cifras.':'El transportista anterior no está disponible. Revisa la alternativa propuesta.');
+ el('qForm').querySelector('.qOverview').after(note);
+ focusPlan();directoryPath('cotizar')
+}
+root.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-repeat-quote]');if(!btn)return;
+ quoteAgain(trips.find(t=>t.id===Number(btn.dataset.repeatQuote)))
+});
+
+
+seed();seedBills();seedFinances();sampleCosts();initializeLearning();
 let sourceMode=0, pendingPlan=null, recog=null;
 const modeLabels=['Mensaje','Correo','Voz'];
 const samples=[
