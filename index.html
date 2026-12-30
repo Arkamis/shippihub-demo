@@ -2,6 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShippiHub · Operaciones</title>
 <style>
@@ -881,7 +882,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -976,7 +977,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -2361,6 +2362,77 @@ body:has(#podModal[open]){overflow:hidden}
 @media(max-width:720px) and (min-height:480px){
  #desk.solo #floatbar button{max-width:132px}
 }
+
+/* Permisos de un viaje y avisos por audiencia */
+.accessBack,.accessTrip,.accessHeader,.grants li,.shareIssue,.shareButtons,.accessBottom,.accessHint,.shareTools,.alertChoice{display:flex;align-items:center;gap:10px}
+.accessBack,.accessBottom,.accessTrip{justify-content:space-between}
+.accessBack{margin:14px 0 12px}
+.accessTrip,.shareCard{padding:22px}
+#hub .accessTrip .field{flex:1;max-width:560px;min-width:0}
+#hub .accessPage .field,#hub .accessLink label{display:block;font-size:13px;font-weight:650;color:#355368}
+#hub .accessPage select,#hub .accessPage input{display:block;margin-top:6px;width:100%;height:46px;border-radius:10px;border:1px solid #c8d9db;background:white;color:var(--deep);padding:0 10px;font:500 15px var(--ui)}
+#hub .accessPage input{font-size:14px;color:#425e75}
+.shareGrid,.alertGroup>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+#hub .shareCard{display:flex;flex-direction:column;min-width:0;gap:16px}
+.accessIcon{display:grid;place-items:center;border-radius:12px;width:46px;height:46px;background:#ddf7ef;color:var(--green)}
+#hub .accessIcon .ic{width:24px;height:24px}
+#hub .accessHeader h2{font-size:21px}
+.accessHeader .stateTag{margin-left:auto}
+.grants{margin:0;list-style:none;padding:0;display:grid;gap:9px;color:#324f64;font-size:14px}
+.grants .ic,.accessHint .ic{color:var(--green);flex:none}
+.grants li:last-child,.shareNote{color:#576c7c}
+.shareNote{font-size:14px;margin:0}
+.shareIssue,.accessLink{margin-top:auto;border-top:1px solid var(--stroke);padding-top:16px}
+.shareIssue{align-items:end}
+.shareIssue .field{flex:1}
+#hub .shareIssue button,.shareButtons a,#hub .shareButtons button{min-height:46px}
+.shareButtons{margin-top:10px;flex-wrap:wrap}
+.shareButtons a{color:var(--green);display:flex;align-items:center;justify-content:center;gap:4px;font-weight:650;padding:0 6px}
+.accessFeedback,.shareResult{font-size:14px;color:var(--green);font-weight:600}
+.accessFeedback:not(:empty),.shareResult:not(:empty){margin-top:12px}
+.accessBottom{margin-top:8px}
+.accessHint{align-items:start;background:#e6f0f6;padding:16px 18px;border-radius:12px;font-size:14px;margin-top:18px;color:#284763}
+.accessHint p{margin:4px 0 0}
+#hub .podActions{flex-wrap:wrap}
+.shareTools{margin-top:8px}
+#desk .shareTools button{flex:1;min-height:42px;padding:7px}
+#netEditor .alertGroup{border:0;min-width:0;padding:0;margin:0}
+.alertGroup legend{font-weight:750;font-size:16px;padding:0}
+.alertGroup>p{color:#4e6670;margin:2px 0;font-size:13px}
+.alertGroup>div{gap:8px;margin-top:9px}
+#netEditor .alertChoice{cursor:pointer;border:1px solid #d2dfe2;border-radius:10px;padding:9px;font-weight:550;min-height:46px;font-size:14px;line-height:1.3}
+#netEditor .alertChoice:has(:checked){border-color:#2a8a7a;background:#edf9f5;color:#005a49}
+#netEditor .alertChoice:has(:disabled){cursor:default;background:#f4f6f7;border-color:#d2dfe2;color:#435e70}
+#netEditor .alertChoice input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--green)}
+#netEditor .alertChoice small{font-size:12px;display:block;font-weight:450}
+#noticeError:empty{display:none}
+#noticeError{color:#a42920;font-size:14px}
+@media(max-width:740px){
+ .shareGrid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+ .accessTrip,.shareCard{padding:16px}
+ .accessTrip{flex-direction:column;align-items:stretch}
+ #hub .accessTrip .field{max-width:none}
+ .accessHeader{gap:8px}
+ .shareButtons{gap:5px}
+ #hub .shareButtons button{font-size:13px;padding:8px}
+ .shareButtons a{font-size:13px}
+ #hub .podActions{width:100%;gap:8px}
+ #hub .podActions button{flex:1;justify-content:center}
+}
+@media(max-width:480px){
+ #netEditor .alertChoice{gap:8px;padding:8px;font-size:13px}
+ .alertGroup>div{gap:6px}
+ #hub .accessPage select{font-size:16px}
+ #hub .accessBottom button{padding:4px}
+}
+@media(max-width:365px){
+ .alertGroup>div{grid-template-columns:1fr}
+ .accessIcon{display:none}
+}
+.accessTrip .tripSummary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;overflow-wrap:anywhere}
+@media(max-width:380px){
+ #hub .accessPage .accessTrip select{padding-inline:5px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -2732,6 +2804,8 @@ const clamp=n=>Math.max(0,Math.min(n,1));
 function ix(r,p){let lo=0,hi=r.lens.length-1;while(lo+1<hi){let mid=(lo+hi)>>1;if(r.lens[mid]<=p)lo=mid;else hi=mid}return lo}
 function pos(r,p){p=clamp(p);let i=ix(r,p),k=(p-r.lens[i])/(r.lens[i+1]-r.lens[i]||1);return r.pts[i].map((n,j)=>n+k*(r.pts[i+1][j]-n))}
 function cut(r,start,end){return [pos(r,start),...r.pts.slice(ix(r,start)+1,ix(r,end)+1),pos(r,end)]}
+
+let fleetAlert, fleetAccess, fleetSync;
 const strokes=G.layerGroup().addTo(map),markers=G.layerGroup().addTo(map);
 map.createPane('glow');map.getPane('glow').style.zIndex='350';map.getPane('glow').style.pointerEvents='none';
 const legs=[['Manzanillo','Guadalajara'],['Manzanillo','Patio local'],['Guadalajara','Querétaro'],['Guadalajara','Manzanillo'],['Guadalajara','Aguascalientes'],['Guadalajara','Morelia']];
@@ -2894,13 +2968,13 @@ function detail(){
  if(v.orderETA&&v.st===1)note[1]='El horario de llegada cambió. Consulta el pedido para revisar la nueva cita.';
  if(v.st===2&&v.reason)note[1]=customer?'Parada confirmada. El equipo de tráfico revisa el efecto en tu horario.':'Motivo confirmado por el conductor. '+v.reason+'.';
  const events=stops(v).map((s,i)=>'<li>'+action('stop'+i,'',s.time+' · '+s.desc+ico('locate-fixed'))+'<small><span '+(s.at===v.start?'id="waited"':'')+'>'+s.wait+'</span> · '+s.who+'</small></li>').join('');
- const alerts=v.log.filter(x=>role===0||(customer?x.visible:x.carrier)).map(x=>'<li><b>'+x.time+' · '+x.text+'</b><small>'+x.target+' · Simulado</small></li>').join('');
+ const alerts=v.log.filter(x=>role===0||(customer?x.visible:x.driver)).map(x=>'<li><b>'+x.time+' · '+(customer?x.publicText:x.text)+'</b><small>'+(role===0?x.target:customer?'Aviso al cliente':'Aviso al chofer')+' · Simulado</small></li>').join('');
  side.innerHTML='<div class="pad mesh slab">'+(!role?action('fleet','arrow-left','Ver toda la flota','back flat'):'')+
  '<div class="hgroup"><h1>'+who+'</h1>'+chip(v)+'</div><b class="sline">'+title(v)+'</b><p>'+v.code+' · '+(customer?'Posición aproximada':v.provider+' · GPS simulado')+'</p>'+
  '<div class="period"><div><small>Llegada prevista</small><b>'+eta(v)+'</b></div><div><small>Restante'+(customer?' aprox.':'')+'</small><b id="remaining"></b></div></div>'+
  '<div class="meter"><i id="trav" style="--fg:'+fg[v.st]+'"></i></div>'+info(...note)+
  '<div class="buttons">'+action('fit','route','Ruta','flexbtn')+action('track','crosshair',isFollowing?'Siguiendo':'Centrar','flexbtn '+(isFollowing?'toggled':''))+'</div>'+
- (customer?action('subscribe','bell',v.sub?'Editar avisos':'Recibir avisos','green fit'):driver()?(v.end||v.st===3?'':action('explain','message-square','Reportar parada','green fit')):action('send','bell-ring','Crear alerta','green fit'))+'</div>'+
+ (customer?action('subscribe','bell',v.sub?'Editar avisos':'Recibir avisos','green fit'):driver()?(v.end||v.st===3?'':action('explain','message-square','Reportar parada','green fit')):action('send','bell-ring','Crear alerta','green fit')+action('access','send','Compartir seguimiento','fit'))+'</div>'+
  (!customer?'<div class="pad mesh slab"><button type="button" data-hub="existing">Historial completo del viaje</button><h2>Explorar el recorrido</h2><label class="hist">Trazo simulado <b id="pastLabel">Actual</b><input type="range" aria-label="Explorar el trazo recorrido" id="past" min="0" max="100" value="100"></label><h2>Historial de paradas</h2><ul class="events">'+events+'</ul>'+
  (v.st===2&&!v.end&&!driver()?action('explain','notebook-pen','Registrar motivo confirmado'):'')+'</div>':'<div class="pad mesh slab">'+info('Seguimiento privado','Vista aproximada por tramos de 5% del viaje. Se omiten paradas internas, datos del operador y costos.','flag')+'</div>')+
  (alerts?'<div class="pad mesh slab"><h2>Bitácora de avisos</h2><ul class="events">'+alerts+'</ul></div>':'')+
@@ -3001,15 +3075,12 @@ desk.addEventListener('click',e=>{
   case 'track':isFollowing=!isFollowing;if(isFollowing)map.setView(pos(norm[v.lane],prog(v)),v.lane===1?12.6:10.8,{animate:false});saveDetail(isFollowing?'Centrado en la unidad':'Seguimiento de cámara en pausa');break;
   case 'pause':if(paused&&sec>=1800){sec=0;vehicles.forEach(v=>{if(v.stoppedAt)v.stoppedAt=790})}paused=!paused;bars();toast(paused?'Simulación pausada':'Simulación a 12×');break;
   case 'client':setRole(1);break;
-  case 'send':{
-   const options=['Demora en carretera','Retención documental','Unidad sin señal','Parada en revisión','Llegada confirmada'];
-   dialog('Crear alerta de viaje',input('kind','Motivo',options,[0,0,3,2][v.st])+input('to','Destinatario',['Tráfico interno','Cliente y tráfico','Transportista y tráfico'],0)+'<p class="small">Se guardará un aviso de prueba en la bitácora de este viaje. No se enviarán mensajes reales.</p>','Registrar aviso',()=>{
-    const dest=el('to');v.log.unshift({time:tm(now()),text:options[el('kind').selectedIndex],target:dest.selectedOptions[0].textContent,visible:dest.selectedIndex===1,carrier:dest.selectedIndex===2});saveDetail('Aviso registrado en la bitácora de prueba.')
-   });break}
+  case 'send':if(!role)fleetAlert(v);break;
+  case 'access':if(!role)fleetAccess(v);break;
   case 'explain':dialog('Confirmar motivo de parada',input('why','Motivo comunicado',['Descanso programado','Espera en caseta','Revisión de documentos','Atención mecánica','Espera en bodega'],0)+'<p class="small">Registrar con la unidad detenida. La causa requiere confirmación humana.</p>','Registrar',()=>{
     v.reason=el('why').value===undefined?'':el('why').selectedOptions[0].textContent;
     if(v.st!==2){v.start=baseProgress(v);v.st=2;v.speed=0;v.stoppedAt=now()}
-    drawLayer();saveDetail('Motivo registrado en la simulación.')
+    drawLayer();fleetSync();saveDetail('Motivo registrado en la simulación.')
   });break;
   case 'subscribe':dialog('Avisos del viaje '+v.code,'<label class="check"><input id="prob" type="checkbox" '+(!v.sub||v.sub[0]?'checked':'')+'>Incidencias y cambios de horario</label><label class="check"><input id="arr" type="checkbox" '+(!v.sub||v.sub[1]?'checked':'')+'>Llegada y entrega</label>'+input('channel','Canal simulado',['WhatsApp','Correo'],v.sub?v.sub[2]:0)+'<p class="small">Desmarca ambas opciones para cancelar. Esta demo no solicita datos de contacto.</p>','Guardar',()=>{v.sub=el('prob').checked||el('arr').checked?[el('prob').checked,el('arr').checked,el('channel').selectedIndex]:false;saveDetail(v.sub?'Avisos simulados activados':'Suscripción cancelada')});break
  }
@@ -3040,6 +3111,7 @@ let clock=0;
 setInterval(()=>{
  if(document.hidden||desk.hidden||pilotFit||paused||el('prompt').open)return;
  sec+=12;
+ if(clock%5===0)fleetSync();
  if(sec>=1800){paused=true;bars();toast('Fin de los 30 min simulados. Reanuda para comenzar el ciclo.')}
  tick();if(++clock%5===0&&isDetail()&&curr().st===2&&el('waited'))el('waited').textContent=stops(curr()).at(-1).wait; if(clock%5===0&&page==='fleet'&&!el('results').contains(document.activeElement))list()
 },1000);
@@ -3147,6 +3219,7 @@ function docs(){
 const folio=()=>`MX-${String(x.id).padStart(3,'0')}`;
 function log(t,title,body,by,category,at=null,share=true,visDriver=share){
  x.events.push({t,title,body,by,category,at,share,visDriver});
+ if(x.access){const trip=x;queueMicrotask(()=>publishShare(trip))}
 }
 const timeText=t=>`Día ${Math.floor(t/1440)+1} · ${tm(t)}`;
 function initialBudget(){
@@ -3176,7 +3249,7 @@ function leaveMap(){
  modeMap='';pilotFit=null;originFleet=false;desk.hidden=true;desk.classList.remove('solo','tallSheet');stopMenu.hidden=false;el('orders').hidden=true;root.hidden=false;el('notice').textContent='';map.closePopup();clearHistory()
 }
 function showHub(content,top=true){
- if(view!=='directory')directoryPath(null);
+ if(view!=='directory'&&view!=='access')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
  root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
@@ -3184,7 +3257,7 @@ function showHub(content,top=true){
 }
 function err(t){el('oops').textContent=t;el('oops').scrollIntoView({block:'nearest'})}
 const showHome=()=>{
- view='home';showHub(`<div class="hh lineh spread">${heading('Operaciones','Viajes','Busca una carga o retoma el último paso guardado en esta sesión.')}<div class="lineh actions">${B('newA','Publicar carga','','megaphone')+B('newB','Crear plan','primary','plus')}</div></div>
+ view='home';showHub(`<div class="hh lineh spread">${heading('Operaciones','Viajes','Busca una carga o retoma el último paso guardado en esta sesión.')}<div class="lineh actions">${shareBtn('open','Compartir viaje','send')+B('newA','Publicar carga','','megaphone')+B('newB','Crear plan','primary','plus')}</div></div>
  <div class="searchBox"><label class="findTrip">${ico('search')}<input type="search" autocomplete="off" id="searchTrip" aria-label="Buscar viajes" placeholder="Buscar folio, cliente o destino"></label>
  <div class="choiceBar" role="group" aria-label="Mostrar viajes">${['Todos','En curso','Por preparar','Cerrados'].map((s,i)=>`<button type="button" data-state="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
  <div id="resultsList">${recent()}</div><div id="numFound" class="vh" role="status"></div>`);
@@ -3463,7 +3536,8 @@ function previousTrip(){
  }
  for(let e of v.log.slice().reverse()){
  const [h,m]=e.time.split(':').map(Number);
- log(h*60+m,e.text,'Aviso de prueba · '+e.target,'Tráfico','Ruta',null,!!e.visible,!!e.carrier)
+ log(h*60+m,'Alerta de viaje',e.text+' · Para '+e.target,'Tráfico','Ruta',null,!!e.visible,!!e.driver);
+ x.events.at(-1).alert=e.alert
  }
  if(v.st===3)log(v.fix?825:745,'Última lectura GPS','Sin nuevos reportes.','GPS','Ruta',baseProgress(v));
  log(now(),v.end||sts[v.st],v.st===3?'Llegada sin confirmar.':'Estado actual del viaje de demostración.','Tráfico','Ruta',baseProgress(v));
@@ -3511,7 +3585,7 @@ function singleLayer(){
 
 function timeline(keep=false){
  const scroll=side.scrollTop,{rows,name,code,end}=mapState;
- const all=rows.map((e,i)=>({...e,i})).filter(allowEvent);
+ const all=rows.map((e,i)=>({...e,i})).filter(allowEvent).map(e=>displayNotice(e,persona));
  const shown=all.filter(e=>filterType==='Todos'||filterType===e.category).reverse();
  const next=['Simular avance','Simular espera de 24 h','Revisar viáticos','Decidir como cliente'];
  const progressActions=(modeMap==='preview'||originFleet)?'':(x.step===7||podReady(x)&&persona!==1)?podMapControls():persona===0?primary(next[x.stage],'nextStage')+(x.stage===1?B('noWait','Llegar sin retraso'):''):persona===1?B('sub',x.notify?'Desactivar avisos':'Recibir avisos de prueba','','bell'):'';
@@ -3528,7 +3602,7 @@ function timeline(keep=false){
  <div class="spread lineh"><span class="stateTag ${/Espera|demora|Detenida|Extra/.test(end)?'amber':preview?'blue':'mint'}">${end}</span><small>${code} · Demo</small></div>
  <h1 tabindex="-1">${name.replace(' → ',' '+ico('arrow-right')+' ')}</h1>
  <div class="rolesH" role="group" aria-label="Vista del viaje">${['Operaciones','Cliente','Conductor'].map((a,i)=>tab('see-'+i,a,i===persona)).join('')}</div>
- ${!preview&&!originFleet&&persona===0&&x.step===6?flow('contact','Contactar chofer','message-square','privateChat'):''}
+ ${!preview&&!originFleet&&persona===0&&x.step===6?flow('contact','Contactar chofer','message-square','privateChat')+shareTools(x):''}
  <div class="etaInfo">${etaText?'<b>'+ico('calendar-clock')+etaText+'</b>':''}<p>${info}</p></div>
  ${progressActions?'<div class="nextH">'+progressActions+'</div>':''}</div>
  <div class="pad mesh events">
@@ -3819,14 +3893,15 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=['documentos','facturacion','finanzas','entrega'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas','entrega'].includes(location.hash.slice(1)))return;
+ const slug=['documentos','facturacion','finanzas','entrega','accesos'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
  const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
  if(editor.open)editor.close();
  dismissPod();
+ if(location.hash==='#accesos'){accessPage();return true}
  if(location.hash==='#entrega'){startProof();directoryPath('entrega');return true}
  if(location.hash==='#documentos'){fileCenter();return true}
  if(location.hash==='#finanzas'){financeHome();return true}
@@ -4713,7 +4788,7 @@ function accountLink(key,id){
  return group?ledgerButton('account:'+side+':'+id,(side==='in'?'Por cobrar':'Por pagar')+' · '+moneyMx(group.debt),'wallet'):''
 }
 
-// Evidencias privadas por viaje. Las fotos se leen localmente y nunca se envían.
+// Evidencias de prueba. Solo se transfieren entre pestañas locales al confirmar la entrega.
 const podModal=document.createElement('dialog'),podPreview=document.createElement('dialog');
 podModal.id='podModal';podModal.setAttribute('aria-labelledby','podTitle');
 podPreview.id='podPreview';podPreview.setAttribute('aria-label','Vista ampliada de la evidencia');
@@ -4724,23 +4799,6 @@ const podReady=t=>t?.step===6&&[4,5].includes(t.stage);
 const podDraft=()=>({photos:[],recipient:'',note:'',observed:false,strokes:[],signedName:'',typed:false,pending:0,error:''});
 function exampleProof(){
  return {...podDraft(),sample:true,photos:[{demo:true}],recipient:'Andrea Rivera',note:'Tarimas recibidas con sellos intactos.',typed:true,signedName:'Andrea Rivera'}
-}
-function podShortcut(){
- const t=trips.find(podReady)||trips.find(t=>t.id===85);
- if(!t)return '';
- return `<section class="panel podQuick"><div>${ico('file-check-2')}<div><h2>${t.pod?'Comprobante de entrega':'Entrega del conductor'}</h2><small>${codeFor(t)} · ${namesD[t.dest]} · ${t.pod?'Entregada':'En destino'}</small></div></div>
- ${podAction('start:'+t.id,t.pod?'Ver acuse':t.podDraft?'Continuar entrega':'Registrar entrega','arrow-right')}</section>`
-}
-function startProof(id=85){
- const t=trips.find(a=>a.id===id);if(!t)return;
- x=t;journey('live',2);
- if(t.pod||podReady(t))openProof(t,true)
-}
-function podMapControls(){
- if(persona===1||originFleet||modeMap!=='live')return '';
- if(x.pod)return podAction('view','Ver comprobante','file-check-2','primary')+(persona===0?B('backJourney','Ver cierre'):'');
- if(podReady(x))return podAction('new',x.podDraft?'Continuar entrega':'Registrar entrega','square-pen','primary');
- return ''
 }
 const cameraIcon=`<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6.8h4L9 4h6l2 2.8h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>`;
 const demoBox=`<svg role="img" aria-label="Ilustración de carga de ejemplo" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#dce8ec"/><path d="M0 100h240v60H0z" fill="#b4cbce"/><path d="m12 120 69-27 152 32-77 26Z" fill="#94b4b7"/><path d="m58 115 67 18 61-21v12l-61 20-67-18z" fill="#8a5b40"/><path d="m58 51 67 21v61l-67-18z" fill="#d5a26b"/><path d="m125 72 61-21v61l-61 21z" fill="#b98052"/><path d="m58 51 61-22 67 22-61 21z" fill="#f2ca91"/><path d="m84 42 67 22v17l11-4V59L95 38Z" fill="#ffeac6"/><path d="m68 67 28 8v17l-28-8Z" fill="white"/><path d="m73 75 15 4m-15 1 10 3" stroke="#607782" stroke-width="2"/><rect x="10" y="10" width="55" height="21" rx="5" fill="#18374e"/><text x="19" y="25" font-size="12" fill="#fff" font-family="sans-serif">DEMO</text></svg>`;
@@ -4836,7 +4894,7 @@ async function readShots(input,t,d){
    if(t.podDraft!==d){URL.revokeObjectURL(url);break}
    if(openPod?.draft===d&&podModal.open)resetSignature(d);
    else{d.strokes=[];d.signedName=''}
-   d.photos.push({url})
+   d.photos.push({url,blob:file.slice(0,file.size,file.type)})
   }catch{URL.revokeObjectURL(url);errors.push('No se pudo leer la imagen. Prueba con JPG o PNG.')}
  }
  d.pending=false;d.error=[...new Set(errors)].join(' ');
@@ -4855,8 +4913,8 @@ function podForm(t,d){
  return `${podHeader(t,'Registrar entrega')}
  <form id="podCapture" autocomplete="off" novalidate>
  <div class="podScroll">
- <div class="podMeta"><span>${ico('package')} ${esc(clientFor(t))} · ${t.weight} t</span><b>${esc(t.chosen.unit)}</b></div>
- <div class="podIntro"><p>Solo datos ficticios. Las evidencias quedan en esta pestaña hasta recargar.</p><button type="button" id="podExample" data-pod="example">Usar ejemplo</button></div>
+ <div class="podMeta"><span>${ico('package')} ${t.guest?'Carga de prueba':esc(clientFor(t))} · ${t.weight} t</span><b>${t.guest?'Desde '+esc(t.origin):esc(t.chosen.unit)}</b></div>
+ <div class="podIntro"><p>Solo datos ficticios. Las evidencias son locales y se borran al recargar.</p><button type="button" id="podExample" data-pod="example">Usar ejemplo</button></div>
  <section class="podStep"><div class="podLabel"><b class="podNum">1</b><h3>Fotos de la entrega</h3><small id="photoStatus" role="status"></small></div>
  <div class="podSources">${photoInput('podCamera',true)+photoInput('podGallery',false)}</div>
  <div id="podPhotos" class="podPhotos">${proofPhotos(d,true)}</div>
@@ -4878,7 +4936,7 @@ function podForm(t,d){
 function podReceipt(t,d,justSaved){
  return `${podHeader(t,'Comprobante de entrega')}<div class="podScroll">
  <div class="podSuccess" role="status">${ico('circle-check')}<div><b>${d.observed?'Recibida con observaciones':'Entrega confirmada'}</b><small>${codeFor(t)}-POD · ${timeText(t.events.find(e=>e.title==='Entrega confirmada').t)}</small></div></div>
- <section class="podStep podSummary">${pair('Cliente',esc(clientFor(t)))+pair('Unidad',esc(t.chosen.unit))+pair('Recibió',esc(d.recipient))}
+ <section class="podStep podSummary">${(t.guest?pair('Origen',esc(t.origin))+pair('Destino',esc(namesD[t.dest])):pair('Cliente',esc(clientFor(t)))+pair('Unidad',esc(t.chosen.unit)))+pair('Recibió',esc(d.recipient))}
  ${d.note?`<p><b>Observaciones</b><br>${esc(d.note)}</p>`:''}</section>
  <section class="podStep"><h3>Evidencias · ${d.photos.length}</h3><div class="podPhotos">${proofPhotos(d,false)}</div></section>
  <section class="podStep"><h3>Firma de recepción</h3>
@@ -4889,7 +4947,7 @@ function podReceipt(t,d,justSaved){
 }
 function openProof(t,asDriver=false,justSaved=false){
  if(!t||!podReady(t)&&!t.pod)return;
- if(!desk.hidden&&(persona===1||originFleet||modeMap!=='live'))return;
+ if(!canOpenProof(t))return;
  const d=t.pod||(t.podDraft??=podDraft());
  openPod={t,draft:d,asDriver};
  podModal.innerHTML=t.pod?podReceipt(t,d,justSaved):podForm(t,d);
@@ -4918,12 +4976,7 @@ function openProof(t,asDriver=false,justSaved=false){
   if(d.observed&&!d.note.trim())return warn('Describe la observación de la entrega.','podNote');
   if(!signed(d))return d.typed?warn('El nombre de la firma debe coincidir con quien recibió.','podSigned'):warn('Falta la firma de recepción.','podSignature');
   d.recipient=d.recipient.trim();d.note=d.note.trim();d.signedName=d.signedName.trim();
-  finish(d);
-  if(asDriver){
-   journey('live',2);openProof(t,true,true)
-  }else{
-   podModal.close();renderStep()
-  }
+  submitProof(t,d,asDriver)
  }
 }
 function bindTyped(d){
@@ -4936,14 +4989,12 @@ function dismissPod(){
 podModal.addEventListener('close',()=>{
  if(podModal.open)return;
  podModal.replaceChildren();openPod=null;
- if(location.hash==='#entrega')directoryPath(null)
+ afterProofClosed()
 });
 podPreview.onclose=()=>{if(!podPreview.open)podPreview.replaceChildren()};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-pod]');if(!btn)return;
  const [action,id]=btn.dataset.pod.split(':');
- if(action==='start'){stopRecord();return startProof(+id)}
- if(action==='view'||action==='new')return openProof(id&&desk.hidden?trips.find(t=>t.id===+id):x,!desk.hidden&&persona===2);
  if(action==='close')return dismissPod();
  if(action==='shrink')return podPreview.close();
  if(!openPod||!podModal.open)return;
@@ -4970,6 +5021,296 @@ document.addEventListener('click',e=>{
   break
  }
  updatePod(d)
+});
+
+function canOpenProof(){
+ return desk.hidden||persona!==1&&!originFleet&&modeMap==='live'
+}
+function afterProofClosed(){
+ if(location.hash==='#entrega')directoryPath(null)
+}
+function submitProof(t,d,asDriver){
+  finish(d);
+  if(asDriver){
+   journey('live',2);openProof(t,true,true)
+  }else{
+   podModal.close();renderStep()
+  }
+}
+function podShortcut(){
+ const t=trips.find(podReady)||trips.find(t=>t.id===85);
+ if(!t)return '';
+ return `<section class="panel podQuick"><div>${ico('file-check-2')}<div><h2>${t.pod?'Comprobante de entrega':'Entrega del conductor'}</h2><small>${codeFor(t)} · ${namesD[t.dest]} · ${t.pod?'Entregada':'En destino'}</small></div></div>
+ <div class="podActions">${shareBtn('open:'+t.id,'Compartir viaje','send')}${podAction('start:'+t.id,t.pod?'Ver acuse':t.podDraft?'Continuar entrega':'Registrar entrega','arrow-right')}</div></section>`
+}
+function startProof(id=85){
+ const t=trips.find(a=>a.id===id);if(!t)return;
+ x=t;journey('live',2);
+ if(t.pod||podReady(t))openProof(t,true)
+}
+function podMapControls(){
+ if(persona===1||originFleet||modeMap!=='live')return '';
+ if(x.pod)return podAction('view','Ver comprobante','file-check-2','primary')+(persona===0?B('backJourney','Ver cierre'):'');
+ if(podReady(x))return podAction('new',x.podDraft?'Continuar entrega':'Registrar entrega','square-pen','primary');
+ return ''
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-pod]');if(!btn)return;
+ const [action,id]=btn.dataset.pod.split(':');
+ if(action==='start'){stopRecord();return startProof(+id)}
+ if(action==='view'||action==='new')return openProof(id&&desk.hidden?trips.find(t=>t.id===+id):x,!desk.hidden&&persona===2);
+});
+
+// Datos de demostración admitidos en un enlace. No se serializan viajes completos.
+const alertReasons=['Demora en carretera','Retención documental','Unidad sin señal','Parada en revisión','Llegada confirmada'];
+const sharedLanes=[['Manzanillo','Guadalajara'],['Manzanillo','Patio local'],['Guadalajara','Querétaro'],['Guadalajara','Manzanillo'],['Guadalajara','Aguascalientes'],['Guadalajara','Morelia'],['Manzanillo','Ciudad de México']];
+const sharedStates=['En salida','En tránsito','En espera','En espera','En destino','En destino','Entregada','Con demora','Detenida','Seguimiento en revisión'];
+const clientReasons=['Demora en carretera','Revisión documental','Actualización de ubicación pendiente','Parada en revisión','Llegada confirmada'];
+const accessCode=id=>'MX-'+String(id).padStart(3,'0');
+const guestTime=n=>n==null?'Por confirmar':(n>=1440?'Día '+(Math.floor(n/1440)+1)+' · ':'')+String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const accessDate=n=>new Date(n).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const endedKey=id=>'shippi-demo-ended:'+id;
+function isEnded(id){
+ try{return Number(localStorage.getItem(endedKey(id)))>Date.now()}catch{return false}
+}
+function endHere(entry){
+ try{localStorage.setItem(endedKey(entry.key),String(entry.expires))}catch{}
+}
+function openChannel(id,kind){
+ try{return new BroadcastChannel('shippi-demo-'+kind+'-'+id)}catch{return null}
+}
+function checkSnapshot(a){
+ const bounded=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
+ return Array.isArray(a)&&a.length===7&&bounded(a[0],999999)&&a[0]>0&&bounded(a[1],6)&&bounded(a[2],9)&&bounded(a[3],100)&&
+ (a[4]===null||bounded(a[4],4320))&&Number.isFinite(a[5])&&a[5]>=0&&a[5]<=100&&Array.isArray(a[6])&&a[6].length<=10&&a[6].every(m=>bounded(m,16)&&m>0)
+}
+function shareHash(entry,snapshot){
+ return btoa(JSON.stringify([entry.kind,entry.key,entry.expires,snapshot])).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')
+}
+function parseShare(kind){
+ try{
+  const raw=location.hash.slice(1);
+  if(!/^[A-Za-z0-9_-]{30,480}$/.test(raw))return null;
+  const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
+  if(!Array.isArray(arr)||arr.length!==4)return null;
+  const [scope,key,expires,snapshot]=arr;
+  if(scope!==kind||typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key)||!Number.isSafeInteger(expires)||!checkSnapshot(snapshot))return null;
+  if(kind==='cliente'?snapshot[5]!==0:snapshot[3]!==0||snapshot[5]<=0)return null;
+  return {kind,key,expires,snapshot}
+ }catch{return null}
+}
+
+const recipients=['Tráfico interno','Cliente','Transportista','Chofer'];
+const causes=(bits,external=false)=>(external?clientReasons:alertReasons).filter((_,i)=>bits&(1<<i)).join(' · ');
+function displayNotice(event,as){
+ if(!event.alert||!as)return event;
+ return {...event,body:as===1?causes(event.alert,true):causes(event.alert)}
+}
+function noticeForm(t,fleet=false){
+ const id=fleet?t.code:codeFor(t);
+ const suggested=fleet?[0,0,3,2][t.st]:t.stage>=4?4:t.stage>=2?3:0;
+ const checks=(options,prefix,chosen)=>options.map((s,i)=>`<label class="alertChoice"><input type="checkbox" name="${prefix}" value="${i}" ${i===chosen?'checked':''} ${!i&&prefix==='audience'?'disabled':''}><span>${s}${!i&&prefix==='audience'?'<small>Se registra siempre en la bitácora</small>':''}</span></label>`).join('');
+ const form=openControl('Crear alerta',id+' / Operaciones',`
+ <fieldset class="alertGroup"><legend>Motivos</legend><p>Elige uno o varios. Registra la llegada en un aviso separado.</p>
+ <div>${checks(alertReasons,'cause',suggested)}</div></fieldset>
+ <fieldset class="alertGroup"><legend>Destinatarios</legend><div>${checks(recipients,'audience',0)}</div></fieldset>
+ <div class="netWarning" id="noticePreview" role="status"></div>
+ <div id="noticeError" role="alert"></div>
+ <div class="netActions"><button type="submit" class="primary">${ico('bell-ring')} Registrar aviso</button></div>`);
+ const boxes=[...form.elements.cause],people=[...form.elements.audience];
+ const mask=()=>boxes.reduce((bits,item,i)=>item.checked?bits|(1<<i):bits,0);
+ function preview(e){
+  if(e?.target.checked&&boxes.includes(e.target)){
+   if(e.target===boxes[4])boxes.slice(0,4).forEach(b=>b.checked=false);
+   else boxes[4].checked=false
+  }
+  el('noticeError').textContent='';
+  const details=people[1].checked&&mask()?'<br><b>El cliente verá</b><br>'+causes(mask(),true):'';
+  el('noticePreview').innerHTML='Aviso de prueba · '+people.filter(b=>b.checked).map(b=>recipients[b.value]).join(', ')+'. Sin envíos reales.'+details
+ }
+ form.onchange=preview;preview();
+ form.onsubmit=e=>{
+  e.preventDefault();const bits=mask();
+  if(!bits||bits>16){el('noticeError').textContent='Selecciona al menos un motivo. La llegada se registra por separado.';boxes[0].focus();return}
+  const names=people.filter(b=>b.checked).map(b=>recipients[b.value]);
+  const target=names.join(', '),visible=people[1].checked,carrier=people[2].checked,operator=people[3].checked;
+  const item={time:tm(now()),alert:bits,text:causes(bits),publicText:causes(bits,true),target,visible,carrier,driver:operator};
+  editor.close();
+  if(fleet){
+   t.log.unshift(item);saveDetail('Aviso registrado en la bitácora de prueba.')
+  }else{
+   t.events.push({t:t.events.at(-1).t+1,title:'Alerta de viaje',body:item.text+' · Para '+target,alert:bits,by:'Tráfico',category:'Ruta',at:null,share:visible,carrier,visDriver:operator});
+   if(!desk.hidden&&x===t){selectedEvent=-1;filterType='Todos';timeline();singleLayer();toast('Alerta registrada en este viaje.')}
+   else if(!root.hidden&&el('shareTrip'))accessPage(t,'Alerta registrada · '+target)
+  }
+  publishShare(t)
+ }
+}
+fleetAlert=v=>noticeForm(v,true);
+
+// Los accesos de la demo caducan y se desactivan localmente. No hay servicio de identidad.
+const fleetTrip=t=>!Array.isArray(t.events);
+const sharedId=t=>fleetTrip(t)?Number(t.code.split('-').at(-1)):t.id;
+const shareable=()=>trips.filter(t=>t.step>=6).sort((a,b)=>Number(podReady(b))-Number(podReady(a))||b.id-a.id);
+const linkAlive=a=>!!a&&!a.revoked&&a.expires>Date.now()&&!isEnded(a.key);
+const shareBtn=(id,label,icon='',cls='')=>`<button type="button" class="${cls}" data-access="${id}">${ico(icon)}${label}</button>`;
+const shareTools=t=>`<div class="shareTools">${shareBtn('open:'+t.id,'Compartir','send')+shareBtn('alert:'+t.id,'Crear alerta','bell-ring')}</div>`;
+const accessScope={cliente:'Cliente',chofer:'Chofer'};
+function shareSnapshot(t,kind){
+ const external=fleetTrip(t),client=kind==='cliente';
+ const lane=external?t.lane:t.dest===1?6:0;
+ const stage=external?(t.end?(t.end==='Entregado'?6:5):[1,7,8,9][t.st]):t.step===7?6:t.stage;
+ const p=external?baseProgress(t):t.events.filter(e=>e.share&&e.at!==null).at(-1)?.at||0;
+ let arrival=external?(t.st>=2?null:790+t.mins):480+(t.dest?780:345)+([2,3,4].includes(t.stage)?1440:0);
+ if(stage===6&&!external)arrival=t.events.find(e=>e.title==='Entrega confirmada').t;
+ const alerts=(external?t.log.slice().reverse():t.events).filter(e=>e.alert&&(client?(external?e.visible:e.share):e.visDriver)).slice(-10).map(e=>e.alert);
+ return [sharedId(t),lane,stage,client?Math.floor(p*20)*5:0,arrival,client?0:Number(t.weight)||0,alerts]
+}
+function accessUrl(t,a){
+ const url=new URL(a.kind+'.html',location.href);
+ url.hash=shareHash(a,shareSnapshot(t,a.kind));return url.href
+}
+function publishShare(t){
+ for(const a of Object.values(t.access||{})){
+  if(!linkAlive(a))continue;
+  a.channel?.postMessage({type:'state',snapshot:shareSnapshot(t,a.kind)})
+ }
+}
+function revokeAccess(a){
+ if(!a||a.revoked)return;
+ a.revoked=true;endHere(a);
+ a.channel?.postMessage({type:'off'});a.channel?.close();a.channel=null
+}
+function issueAccess(t,kind,hours){
+ t.access??={};
+ revokeAccess(t.access[kind]);
+ const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+ const a={kind,key,expires:Date.now()+hours*3600000,channel:openChannel(key,kind)};
+ t.access[kind]=a;
+ if(a.channel)a.channel.onmessage=e=>{
+  if(!linkAlive(a)||t.access[kind]!==a)return;
+  if(e.data?.type==='ready')publishShare(t);
+  if(e.data?.type==='delivery'&&kind==='chofer')receiveDelivery(t,a,e.data.evidence)
+ }
+}
+function validEvidence(d){
+ const text=(s,n)=>typeof s==='string'&&s.length<=n;
+ return d&&text(d.recipient,75)&&text(d.signedName,75)&&text(d.note,360)&&typeof d.observed==='boolean'&&typeof d.typed==='boolean'&&
+  Array.isArray(d.photos)&&d.photos.length<=podLimit&&d.photos.every(p=>p?.demo===true||
+   p?.blob instanceof Blob&&p.blob.size>0&&p.blob.size<=podSize&&/^image\/(jpeg|png|webp|heif|heic|avif)$/i.test(p.blob.type))&&
+  Array.isArray(d.strokes)&&d.strokes.length<=256&&d.strokes.every(line=>Array.isArray(line)&&line.length<=16000&&line.every(point=>typeof point==='string'&&/^\d{1,3} \d{1,3}$/.test(point)))&&requirements(d).every(Boolean)
+}
+function receiveDelivery(t,a,d){
+ if(!podReady(t)||t.pod||!validEvidence(d)){
+  a.channel.postMessage({type:'denied'});return
+ }
+ const proof={...podDraft(),recipient:d.recipient,signedName:d.signedName,note:d.note,observed:d.observed,typed:d.typed,strokes:d.strokes,
+  photos:d.photos.map(p=>p.demo?{demo:true}:{blob:p.blob,url:URL.createObjectURL(p.blob)})};
+ const prior=x;x=t;
+ try{finish(proof)}finally{x=prior}
+ a.channel.postMessage({type:'received'});publishShare(t);
+ if(openPod?.t===t)dismissPod();
+ if(x===t&&el('noticePreview')&&editor.open&&!desk.hidden)editor.close();
+ if(!desk.hidden&&!originFleet&&x===t&&modeMap==='live'){
+  journey('live',persona);toast('Entrega registrada por el chofer')
+ }else if(!root.hidden&&el('shareTrip')&&managing===t){
+  if(editor.open)editor.close();
+  accessPage(t,'Entrega registrada por el chofer. El comprobante ya está en el cierre.')
+ }
+ else if(!root.hidden&&el('spotlight')&&view==='rapido'&&!pendingPlan&&!root.classList.contains('composing'))spotlightCard();
+ else if(view==='home'&&el('searchTrip'))el('searchTrip').dispatchEvent(new Event('input'))
+}
+window.addEventListener('pagehide',()=>{
+ for(const t of [...trips,...vehicles]){
+  for(const a of Object.values(t.access||{}))a.channel?.postMessage({type:'left'})
+ }
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)[...trips,...vehicles].filter(t=>t.access).forEach(publishShare)});
+let managing=null;
+function shareCard(t,kind){
+ const client=kind==='cliente',a=t.access?.[kind],active=linkAlive(a),ended=!client&&t.step===7;
+ const state=ended?'Cerrada':active?'Activo':a?.revoked?'Desactivado':a?'Vencido':'Sin enlace';
+ const name=accessScope[kind],canShare=typeof navigator.share==='function',id='url-'+kind;
+ return `<section class="panel shareCard">
+ <div class="accessHeader"><span class="accessIcon">${ico(client?'route':'file-check-2')}</span><div><small>${client?'Seguimiento':'Entrega'}</small><h2>${name}</h2></div>${smallTag(state,active&&!ended?'mint':'muted')}</div>
+ <ul class="grants">
+ <li>${ico('check')}${client?'Mapa aproximado, estado y hora prevista':'Fotos, nombre de quien recibe y firma'}</li>
+ <li>${ico('check')}${client?'Avisos para el cliente y suscripción de prueba':'Avisos para el chofer y acuse de su entrega'}</li>
+ <li>${ico('lock-keyhole')}${client?'Sin costos, contacto del chofer ni evidencias':'Sin tarifas, finanzas ni otros viajes'}</li></ul>
+ ${!client&&!podReady(t)&&!ended?'<p class="shareNote">La captura se habilitará al llegar a destino y resolver las esperas.</p>':''}
+ ${ended?'<p class="shareNote">La entrega ya se cerró. No se aceptan más comprobantes.</p>'+podAction('view:'+t.id,'Ver comprobante','file-check-2')+(active?shareBtn('revoke:'+kind,'Desactivar enlace de lectura','','textLink'):''):
+ active?`<div class="accessLink">
+ <label for="${id}">Enlace para ${client?'el cliente':'el chofer'}</label>
+ <input type="text" id="${id}" value="${esc(accessUrl(t,a))}" readonly spellcheck="false">
+ <div class="shareButtons"><button type="button" class="primary" data-copy="${kind}" command="--copy" commandfor="${id}" aria-label="Copiar enlace para ${kind}">${ico('sheet')} Copiar</button>
+ ${canShare?shareBtn('share:'+kind,'Compartir','send'):''}<a target="_blank" rel="noopener noreferrer" data-open="${kind}" href="${esc(accessUrl(t,a))}">Probar ${ico('arrow-up-right')}</a></div>
+ <div class="accessFeedback" role="status" id="copied-${kind}"></div>
+ <div class="accessBottom"><small>Vence el ${accessDate(a.expires)}</small>${shareBtn('revoke:'+kind,'Desactivar','','textLink')}</div>
+ </div>`:
+ `<div class="shareIssue">${sel('period-'+kind,'Vigencia',['24 horas','3 días','7 días'],1)}${shareBtn('issue:'+kind,'Crear enlace','plus','primary')}</div>`}
+ </section>`
+}
+function accessPage(t=shareable()[0],note=''){
+ if(!t||!fleetTrip(t)&&t.step<6)return showHome();
+ if(expanded)expand();
+ stopRecord();managing=t;view='access';directoryPath('accesos');
+ const fleet=fleetTrip(t),list=fleet?vehicles:shareable();
+ const option=v=>accessCode(sharedId(v))+' · '+(fleet?title(v):'Manzanillo → '+(v.dest?'CDMX':'Guadalajara'));
+ showHub(`<div class="accessPage">
+ <div class="accessBack">${fleet?shareBtn('fleet','Volver al mapa','arrow-left','textLink'):B('resume-'+t.id,'Ver viaje','textLink','arrow-left')}
+ ${!fleet&&t.step===6?shareBtn('alert:'+t.id,'Crear alerta','bell-ring'):''}</div>
+ <div class="hh">${heading('Operaciones  /  Permisos','Compartir viaje','Cada enlace abre un solo viaje con las acciones de su destinatario.')}</div>
+ <section class="panel accessTrip"><div class="field"><label for="shareTrip">Viaje de prueba</label><select id="shareTrip">${list.map((v,i)=>`<option value="${i}" ${t===v?'selected':''}>${esc(option(v))}</option>`).join('')}</select></div>
+ <small class="tripSummary">${fleet?esc(t.end||sts[t.st])+' · Para registrar entregas, usa Viajes.':stateTag(t)+'<span>'+esc(clientFor(t))+' · '+esc(t.chosen.unit)+'</span>'}</small></section>
+ <div class="shareResult" role="status">${esc(note)}</div>
+ <div class="shareGrid">${shareCard(t,'cliente')}${fleet?'':shareCard(t,'chofer')}</div>
+ <aside class="accessHint">${ico('circle-help')}<div><b>Prueba con datos ficticios</b><p>Usa «Probar» y mantén esta pestaña abierta para sincronizar la demo en este navegador. En otro dispositivo se ve el estado al copiar el enlace y las entregas quedan en ese dispositivo. Para actualizarlo, vuelve a compartir el enlace. Desactivarlo solo funciona en este navegador.</p></div></aside>
+ </div>`,!note||root.hidden);
+ el('shareTrip').onchange=e=>{accessPage(list[e.target.selectedIndex]);el('shareTrip').focus({preventScroll:true})};
+ for(const field of root.querySelectorAll('.accessLink input')){
+  field.onclick=()=>field.select();
+  field.addEventListener('command',e=>{if(e.command==='--copy')sendAccess(field.id.slice(4),false)})
+ }
+}
+async function sendAccess(kind,share){
+ const t=managing,a=t.access[kind];if(!linkAlive(a))return accessPage(t,'Crea otro enlace para continuar.');
+ const url=accessUrl(t,a),field=el('url-'+kind),status=el('copied-'+kind);
+ field.value=url;
+ try{
+  if(share)await navigator.share({title:'ShippiHub · '+accessCode(sharedId(t)),url});
+  else await navigator.clipboard.writeText(url);
+  status.textContent=share?'Se abrió el menú para compartir.':'Enlace para '+kind+' copiado.'
+ }catch(e){
+  if(e.name==='AbortError')return;
+  field.focus();field.select();status.textContent='Copia el enlace seleccionado desde el menú de tu dispositivo.'
+ }
+}
+fleetAccess=t=>accessPage(t);
+fleetSync=()=>vehicles.filter(t=>t.access).forEach(publishShare);
+document.addEventListener('click',e=>{
+ const copy=e.target.closest('[data-copy]');
+ if(copy&&!('commandForElement' in copy))return sendAccess(copy.dataset.copy,false);
+ const test=e.target.closest('[data-open]');
+ if(test){
+  const a=managing.access[test.dataset.open];
+  if(!linkAlive(a)){e.preventDefault();return accessPage(managing,'Este enlace venció.')}
+  test.href=accessUrl(managing,a)
+ }
+ const b=e.target.closest('[data-access]');if(!b)return;
+ const [act,arg]=b.dataset.access.split(':'),t=trips.find(v=>v.id===+arg);
+ if(act==='open')return accessPage(t);
+ if(act==='alert')return noticeForm(t);
+ if(act==='fleet'){pick=vehicles.indexOf(managing);page='unit';role=0;directoryPath(null);return fleetBack(true)}
+ if(act==='share')return sendAccess(arg,true);
+ if(act==='issue'){
+  const other=el('period-'+(arg==='cliente'?'chofer':'cliente'));
+  issueAccess(managing,arg,[24,72,168][+el('period-'+arg).value]);accessPage(managing,'Enlace de '+arg+' listo para compartir.');
+  if(other&&el(other.id))el(other.id).value=other.value;
+  const field=el('url-'+arg);field.focus({preventScroll:true});field.closest('section').scrollIntoView({block:'nearest'})
+ }
+ if(act==='revoke'){
+  revokeAccess(managing.access[arg]);accessPage(managing,'Enlace de '+arg+' desactivado en este navegador.')
+ }
 });
 
 
