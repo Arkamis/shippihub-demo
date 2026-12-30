@@ -2111,6 +2111,148 @@ body:has(#netEditor[open]){overflow-y:hidden}
 #netEditor .controlForm .netActions{position:sticky;bottom:0;background:white;padding:12px 0;box-shadow:0 12px 0 white}
 #netEditor .controlForm{scroll-padding-bottom:80px}
 #netEditor .controlForm input{scroll-margin-bottom:85px}
+
+/* Saldos de la red privada */
+.moneyPage{font-variant-numeric:tabular-nums;min-inline-size:0}
+.moneyPage .billBack,.moneyPage .moneyTop,.finDoc .spread,.finActions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#hub .moneyPage .hh{margin-block:16px 22px}
+.moneyPage .hh h1,.moneyPage b,.moneyPage strong,.moneyPage h2,.moneyPage .cost,.moneyPage .finDoc{overflow-wrap:anywhere}
+#hub .moneyPage .savedFile{display:flex;align-items:center;gap:10px;margin-bottom:14px;border-radius:10px}
+.finMetrics,.partyGrid,.finBreakdown{display:grid;gap:18px;margin-bottom:20px}
+.finMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partyGrid,.finBreakdown{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#hub .metricFin{padding:21px 23px;display:grid;gap:7px}
+.metricFin span{display:flex;gap:8px;align-items:center;color:#405e78;font-size:14px;font-weight:650}
+#hub .metricFin span .ic{color:#007664;width:19px;height:19px}
+#hub .metricFin strong{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.04em;line-height:1.28}
+#hub .metricFin small,#hub .moneyPage .moneyTop span{font-size:13px;color:#53677c}
+#hub .metricFin.mainMetric{background:#142c44;color:white;border-color:transparent}
+#hub .mainMetric span,#hub .mainMetric span .ic{color:#93ecd7}
+#hub .mainMetric small{color:#d2e0ed}
+#hub .moneyPanel{padding:0;--pad:22px;min-width:0}
+#hub .moneyPage .moneyTop{padding:18px var(--pad);border-bottom:1px solid #e6ecf1}
+#hub .moneyPage .moneyTop h2,#hub .finWaterfall h2{font-size:18px;line-height:1.35;margin:0}
+#hub .partyLine{display:grid;width:100%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:14px var(--pad);color:var(--deep);border:0;background:none;font-size:15px;line-height:1.35;border-radius:0}
+#hub .partyLine:hover{background:#f1faf8}
+#hub .partyLine+.partyLine{border-top:1px solid #e8eef3}
+#hub .partyLine:last-child{border-end-start-radius:16px;border-end-end-radius:16px}
+#hub .partyLine span:nth-child(2){text-align:end}
+#hub .partyLine small,#hub .finDoc small,#hub .profitTable small{display:block;font-weight:500;font-size:13px;margin-top:3px;color:#52687e}
+#hub .partyLine .ic{width:16px;height:16px;color:#7791a7}
+#hub .moneyPage .overdue,#hub .moneyPage .overdue b{color:#aa303a}
+#hub .moneyPage .positive,#hub .moneyPage .positive b{color:#006f61}
+#hub .profitPanel{margin-block:8px 22px}
+.moneyFilters,.moneyFilters label:first-child{display:flex;align-items:center;gap:10px;min-width:0}
+#hub .moneyFilters .field{margin:0;gap:0;min-width:0}
+#hub .moneyFilters .field label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#hub .moneyFilters>label{border:1px solid #b8cad9;border-radius:10px;padding:0 10px}
+#hub .moneyFilters>label:focus-within{outline:2px solid var(--green)}
+#hub .moneyFilters input{border:0;outline:0;min-width:0;width:150px;padding:0}
+#hub .moneyFilters input,#hub .moneyFilters select{font-size:14px;min-height:44px}
+.profitWrap{container-type:inline-size;overflow:auto;max-inline-size:100%;max-block-size:min(620px,80vh);border-radius:0 0 15px 15px}
+.profitTable{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;line-height:1.4;text-align:end;color:var(--deep)}
+.profitTable thead{position:sticky;inset-block-start:0;z-index:1;background:#f2f6fa;font-size:13px;color:#48617a}
+.profitTable tbody th{position:sticky;inset-inline-start:0;background:white}
+.profitTable td,.profitTable th{padding:12px 14px;vertical-align:middle;text-align:end}
+.profitTable tr>:first-child,.profitTable tr>:nth-child(2){text-align:start}
+.profitTable tr>:first-child{padding-inline-start:var(--pad)}
+.profitTable tr>:last-child{padding-inline-end:var(--pad)}
+.profitTable tr+tr>*{border-top:1px solid #e6ecf2}
+.profitTable td:nth-child(n+5){font-weight:bold}
+.profitTable td span{overflow-wrap:anywhere}
+.profitTable tbody tr:hover>*{background:#f3f9f8}
+#hub .profitTable .textLink,#hub .finDoc .textLink,.finActions .textLink{padding:4px 0;gap:4px}
+#hub .profitTable .textLink{margin-inline-end:10px;white-space:nowrap}
+#hub .profitTable .textLink .ic,#hub .finDoc .textLink .ic{height:15px;width:15px}
+#hub .profitTable .stateTag{font-size:11px}
+#hub .moneyPage .emptyFin{padding:20px var(--pad);font-size:14px}
+.accountLines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.accountLines .finDoc:nth-child(even){border-inline-start:1px solid var(--stroke)}
+#hub .finDoc{display:grid;padding:19px var(--pad);gap:13px}
+#hub .finDoc+.finDoc{border-top:1px solid var(--stroke)}
+#hub .accountLines .finDoc:nth-child(2){border-top:0}
+#hub .finDoc .lineh>div b{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.finAmounts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 15px;background:#f3f7fa;border-radius:10px}
+#hub .finAmounts small{margin:0 0 3px}
+.finAmounts>div:last-child{text-align:right}
+.finDoc details,.finWaterfall details{border-top:1px solid #e7edf3;padding-top:12px}
+#hub .moneyPage summary{font-size:14px;color:var(--green);font-weight:650;cursor:pointer}
+#hub .moneyPage details p{font-size:14px;margin-block:10px 4px}
+#hub .moneyPage .finDoc button.primary{font-size:14px;padding:8px 13px;min-height:44px}
+.finActions{padding:3px var(--pad) 12px}
+.finWaterfall{min-width:0}
+#hub .finWaterfall h2{margin-bottom:14px}
+#hub .finWaterfall .cost,#hub .moneyPage details .cost{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 12px;min-width:0}
+#hub .finWaterfall .cost b,#hub .moneyPage details .cost b{margin-inline-start:auto}
+.finDelta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px}
+.finDelta strong{font-size:32px;letter-spacing:-1px}
+#hub .finWaterfall p{margin-block:14px;line-height:1.55}
+#netEditor .finRemainder{font-weight:650;color:#075e53;font-size:14px}
+@container (width < 860px){
+ #hub .profitTable,#hub .profitTable tbody{display:block}
+ .profitTable thead{display:none}
+ #hub .profitTable tr{display:grid;padding:0 var(--pad) 13px;font-size:14px}
+ #hub .profitTable tr+tr{border-top:1px solid #cad8e3}
+ #hub .profitTable tbody th{display:flex;gap:12px;inset-block-start:0;z-index:2;align-items:center;justify-content:space-between;padding:6px 0;border:0}
+ #hub .profitTable td{display:flex;justify-content:space-between;gap:14px;text-align:end;padding:5px 0;border:0}
+ #hub .profitTable td::before{content:attr(data-col);color:#53667b;text-align:start;font-weight:500}
+ #hub .profitTable td:nth-child(2){border-block:1px solid #f1f4f6;margin-bottom:4px}
+ #hub .profitTable td:nth-child(2)::before{max-width:42%}
+}
+@media(max-width:950px){
+ #hub .metricFin{padding:17px}
+ #hub .moneyPanel{--pad:16px}
+ .finMetrics,.partyGrid,.finBreakdown{gap:12px}
+ .finAmounts{font-size:14px}
+}
+@media(max-width:800px){
+ .partyGrid,.finBreakdown,.accountLines{grid-template-columns:minmax(0,1fr)}
+ #hub .accountLines .finDoc:nth-child(even){border-inline:0;border-top:1px solid var(--stroke)}
+ #hub .moneyPage .moneyTop{padding-block:14px}
+ .profitWrap{max-block-size:none}
+}
+@media(max-width:650px){
+ .finMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+ #hub .metricFin{padding:13px;gap:5px}
+ #hub .metricFin strong{font-size:clamp(17px,4.8vw,23px)}
+ #hub .metricFin span{font-size:13px;gap:5px}
+ #hub .metricFin span .ic{width:16px;height:16px}
+ #hub .metricFin small{font-size:12px;line-height:1.3}
+ #hub .metricFin.mainMetric{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center}
+ #hub .mainMetric small{grid-column:1/-1}
+ #hub .moneyPage .hh>button{display:none}
+ #hub .moneyPage .hh{margin-block:10px 16px}
+ #hub .partyLine{font-size:14px;gap:5px;padding-block:12px}
+ #hub .partyLine small{font-size:12px}
+ #hub .moneyFilters{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #hub .moneyFilters input,#hub .moneyFilters select{width:100%;font-size:16px}
+ #hub .moneyFilters select{padding-inline-start:8px}
+ #hub .finAmounts{padding:10px 0;gap:7px;display:grid;background:none}
+ #hub .finAmounts>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ #hub .finAmounts>div:last-child{font-size:16px;color:var(--green)}
+ #hub .finDoc{gap:9px}
+ #hub .moneyPage .billBack button{font-size:13px}
+ #hub .adminBar{gap:6px}
+ #hub .adminBar button{font-size:clamp(11px,3.3vw,13px)}
+ #hub .adminBar .ic{display:none}
+ #hub .flowHome{gap:clamp(6px,3.5vw,18px);justify-content:space-between}
+ #hub .flowHome button{font-size:clamp(12px,3.26vw,14px);gap:5px}
+}
+@media(max-width:369px){
+ #hub .flowHome button .ic{display:none}
+ #hub .metricFin{padding:11px 8px}
+ #hub .metricFin span .ic{display:none}
+ #hub .partyLine{font-size:13px}
+ #hub .moneyFilters{grid-template-columns:minmax(0,1fr)}
+ #hub .metricFin strong{font-size:16px}
+}
+
+#hub .unbilled{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:16px 20px;margin-bottom:18px;background:#fff6e7;border-color:#f1d8b3;color:#75450a}
+#hub .unbilled small{display:block;color:#75450a;margin-top:4px}
+#hub .unbilled>div{margin-inline-end:auto}
+#hub .finAmounts{grid-template-columns:minmax(0,1fr)}
+#hub .moneyPage .finDelta+.cost{font-size:14px}
+#hub .moneyPage .finWaterfall .totalBill .cost{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2893,7 +3035,7 @@ function leaveMap(){
 function showHub(content,top=true){
  if(view!=='directory')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
- root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN antes de IVA, salvo desglose fiscal · Los cambios duran hasta recargar la página.</footer></main>';
+ root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
  if(top){window.scrollTo(0,0);el('htitle')?.focus({preventScroll:true})}
 }
@@ -3066,13 +3208,13 @@ function funding(){
  return pair('Anticipo inicial',usd(advance()))+pair('Reserva autorizada',usd(reserve()))+pair('Gasto adicional',usd(sum(x.delay)))+pair('Reserva aplicada',usd(Math.min(reserve(),sum(x.delay))))+pair('Exceso del presupuesto',usd(newNeed()))+pair('Transferencia por la espera',usd(sum(x.delay)))+pair('Total al conductor',usd(advance()+sum(x.delay)))
 }
 function endView(){
- const cost=x.type==='B'?off().price+x.extra:advance()+x.extra;
+ const cost=x.type==='B'?outcome(x).cost:advance()+x.extra;
  return `<div class="grid"><section class="panel stack"><h2>Conciliación del viaje</h2>
  ${box('Entrega y evidencia recibidas',path()+' · '+timeText(arrival()+delta()+30)+'. Acuse de entrega de ejemplo.','')}
  <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total comercial antes de IVA',usd(priceFinal()))}</div>
  ${x.pass===-1?box('Cargo objetado y absorbido','Se retira el cargo de '+usd(x.extra)+' para el cliente. Se conserva la evidencia de la objeción.','warn'):''}
- <div>${x.type==='B'?pair('Compra más gastos comprobados',usd(cost))+pair('Margen bruto final',usd(priceFinal()-cost)):pair('Saldo antes de otros costos del transportista',usd(priceFinal()-cost))}</div>
- ${flow('bill:'+x.id+':'+(x.pass===1&&x.extra?'extra':'base'),x.pass===1&&x.extra?'Revisar cargo aprobado':'Ver facturación','receipt')+B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
+ <div>${x.type==='B'?pair('Compra más gastos comprobados',moneyMx(cost))+pair('Utilidad directa',moneyMx(outcome(x).profit)):pair('Saldo antes de otros costos del transportista',usd(priceFinal()-cost))}</div>
+ ${financeLink(x)+flow('bill:'+x.id+':'+(x.pass===1&&x.extra?'extra':'base'),x.pass===1&&x.extra?'Revisar cargo aprobado':'Ver facturación','receipt')+B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
  <aside class="panel stack"><h2>Liquidación del operador</h2><div>${pair('Anticipo original',usd(advance()))+pair('Reserva consumida',usd(Math.min(reserve(),x.extra)))+pair('Exceso autorizado',usd(Math.max(0,x.extra-reserve())))+pair('Total comprobado',usd(advance()+x.extra))+pair('Reserva no utilizada',usd(Math.max(0,reserve()-x.extra)))}</div><small>Los montos simulan una liquidación sin saldo pendiente. No se transfirió dinero ni se emitió una factura.</small></aside></div>`
 }
 function renderStep(top=true){
@@ -3115,7 +3257,7 @@ function mark(i,on){
  x.docs[i]=on;let [name,body,owner]=docs()[i];tickLog(410+i,(on?'Revisión lista · ':'Revisión reabierta · ')+name,body,owner,'Documentos',null,name==='Liberación',true)
 }
 function depart(){
- x.step=6;x.stage=0;
+ x.step=6;x.stage=0;supplierDocument(x,false,-(x.daysAgo||0));
  tickLog(460,'Anticipo entregado',usd(advance())+' MXN · movimiento de prueba.','Transportista','Gastos',null,false,true);
  tickLog(480,'Salida confirmada',origin()+' · llegada estimada '+timeText(arrival()),'Tráfico','Ruta',0)
 }
@@ -3138,7 +3280,7 @@ function reach(wait){
  }
 }
 function fund(){
- x.extra=sum(x.delay);x.stage=3;
+ x.extra=sum(x.delay);x.stage=3;supplierDocument(x,true,x.daysAgo?1-x.daysAgo:0);
  log(arrival()+60,'Gasto interno autorizado',usd(x.extra)+' al conductor. '+usd(newNeed())+' sobre el fondo. Evidencia de prueba revisada.','Transportista','Gastos',1,false,true);
  log(arrival()+65,'Extra presentado al cliente',usd(x.extra)+' por la espera de un día. Pendiente de consentimiento.','Tráfico','Gastos',1,true,false)
 }
@@ -3523,14 +3665,15 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=['documentos','facturacion'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&![...directoryPaths,'documentos','facturacion'].includes(location.hash.slice(1)))return;
+ const slug=['documentos','facturacion','finanzas'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
  const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
  if(editor.open)editor.close();
  if(location.hash==='#documentos'){fileCenter();return true}
+ if(location.hash==='#finanzas'){financeHome();return true}
  if(location.hash==='#facturacion'){billCenter();return true}
  if(!key)return false;
  directory(key);return true
@@ -3609,6 +3752,7 @@ function displayRecord(key,id){
  editor.innerHTML=`<div class="netModal"><div class="netModalTitle"><span class="eyebrow">${title}</span><button type="button" data-close>Cerrar</button></div>
  <div class="netLabel"><h2 id="netHeading">${esc(r.name)}</h2>${statusPill(key,r)}</div>
  ${owners[key]?`<div class="netActions">${fileButton(key,id,'Documentos · '+rowsFor(key,r).filter(f=>f.ok&&!f.stop).length+' de '+rowsFor(key,r).length)}${key==='crew'?flow('driver:'+id,'Contactar chofer','message-square'):''}</div>`:''}
+ ${key==='clients'||key==='providers'?accountLink(key,id):''}
  <div class="netInfo">${vals.slice(1).map((v,i)=>pair(headers[i+1],esc(v))).join('')+extra}</div>
  ${links.length?`<div class="linked"><h3>Viajes vinculados</h3>${links.map(t=>`<button type="button" data-trip="${t.id}">${codeFor(t)} · ${phaseName(t)} ${ico('chevron-right')}</button>`).join('')}</div>`:''}
  <div class="netActions"><button type="button" data-edit>${ico('square-pen')} Editar</button>${related}</div></div>`;
@@ -3855,7 +3999,7 @@ function fileLinks(o,d=null){
  }).join('')+'</div>'
 }
 function adminBar(active){
- return `<div class="adminBar" role="group" aria-label="Administración">${[['net','Mi red','layers'],['docs','Documentos','file-check-2'],['bills','Facturación','receipt']].map(([id,text,icon])=>flow(id,text,icon,id===active?'picked':'')).join('')}</div>`
+ return `<div class="adminBar" role="group" aria-label="Administración">${[['net','Mi red','layers'],['docs','Documentos','file-check-2'],['bills','Facturación','receipt'],['finance','Finanzas','wallet']].map(([id,text,icon])=>flow(id,text,icon,id===active?'picked':'')).join('')}</div>`
 }
 const badgeFile=f=>`<span class="stateTag ${f.tone}">${f.status}</span>`;
 let fileFilter=0,fileQuery='',fileOwner=0,filesToday=inDays(0);
@@ -3958,13 +4102,14 @@ const authorizedExtra=t=>t.step===7&&t.pass===1&&t.extra>0;
 const issuer=t=>t.type==='B'?'Operadora Pacífico · demo':t.chosen.carrier;
 const methodNames=['PPD · Pago diferido o en parcialidades','PUE · Transferencia ya recibida'];
 const taxCases=['Autotransporte · IVA 16% y retención 4%','IVA 16% · sin retención en el ejemplo'];
-function estimateBill(t,extra,tax){
- const base=pesos(extra?t.extra:t.rate),vat=pesos(base*.16),withheld=tax?0:pesos(base*.04);
+const estimateBill=(t,extra,tax)=>billTotals(pesos(extra?t.extra:t.rate),tax);
+function billTotals(base,tax){
+ const vat=pesos(base*.16),withheld=tax?0:pesos(base*.04);
  return {base,vat,withheld,total:pesos(base+vat-withheld)}
 }
-function recordBill(t,extra,tax,method,seconds){
+function recordBill(t,extra,tax,method,seconds,days=0){
  const values=estimateBill(t,extra,tax);
- const invoice={...values,tax,method,seconds,issuedBy:issuer(t),customer:clientFor(t),label:'DEMO-'+t.id+(extra?'-A':'-F')+(t.voids?'-R'+t.voids:''),payments:[],due:method?0:values.total};
+ const invoice={...values,tax,method,seconds,issued:inDays(days),deadline:inDays(days+30),issuedBy:issuer(t),customer:clientFor(t),label:'DEMO-'+t.id+(extra?'-A':'-F')+(t.voids?'-R'+t.voids:''),payments:[],due:method?0:values.total};
  if(extra)t.supplement=invoice;
  else{t.bill=invoice;t.docs[2]=true}
  return invoice
@@ -3986,13 +4131,13 @@ function billCenter(){
  const outstanding=items.filter(i=>!i.inv).length,open=items.filter(i=>i.inv?.due>0);
  showHub(`<div class="controlPage">${adminBar('bills')}
  <div class="hh lineh spread">${heading('Administración  /  MXN','Facturación','Del precio aceptado al cobro · CFDI 4.0 de prueba')}</div>
- <section class="billBanner"><div><span>${ico('wallet')} Saldo por cobrar</span><strong>${moneyMx(sum(open.map(i=>i.inv.due)))}</strong><small>${open.length} con saldo · ${outstanding} por emitir</small></div>
+ <section class="billBanner"><div><span>${ico('wallet')} Por cobrar · todos los emisores</span><strong>${moneyMx(sum(open.map(i=>i.inv.due)))}</strong><small>${open.length} con saldo · ${outstanding} por emitir</small></div>
  <div><h2>${outstanding?'Revisa tu siguiente factura':'Facturas al día'}</h2><p>${outstanding?'Ya cargamos la tarifa y los datos del viaje. Confirma los datos fiscales y mide el tiempo de la simulación.':'Registra un abono para actualizar el saldo y ver el complemento de pagos.'}</p></div>
  ${outstanding?flow('bill:'+items[0].t.id+':'+(items[0].extra?'extra':'base'),'Revisar '+codeFor(items[0].t),'arrow-right','primary'):''}</section>
- <section class="panel controlBody"><div class="lineh spread"><h2>Facturas por viaje</h2><small>Datos ficticios · Sin valor fiscal</small></div>
+ <section class="panel controlBody"><div class="lineh spread"><h2>Facturas por viaje</h2>${flow('finance','Saldos del intermediario','wallet','textLink')}</div>
  <div class="controlHead billingLine"><span>Viaje</span><span>Cliente</span><span>Importe</span><span>Estado</span></div>
  ${items.map(({t,extra,inv})=>`<button class="controlRow billingLine" type="button" data-flow="bill:${t.id}:${extra?'extra':'base'}"><span><b>${codeFor(t)}</b><small>${extra?'Espera autorizada':phaseName(t)}</small></span>
- <span>${esc(clientFor(t))}<small>${esc(inv?.label||'Borrador de flete')}</small></span><span><b>${moneyMx(inv?inv.total:extra?t.extra:t.rate)}</b><small>${inv?'Saldo '+moneyMx(inv.due):'Antes de IVA'}</small></span>${billPill(inv)}${ico('chevron-right')}</button>`).join('')}</section>
+ <span>${esc(clientFor(t))}<small>${esc(inv?.label||'Borrador de flete')} · ${t.type==='B'?'Intermediario':'Mercado'}</small></span><span><b>${moneyMx(inv?inv.total:extra?t.extra:t.rate)}</b><small>${inv?'Saldo '+moneyMx(inv.due):'Antes de IVA'}</small></span>${billPill(inv)}${ico('chevron-right')}</button>`).join('')}</section>
  <p>Solo viajes aceptados. El saldo incluye impuestos del ejemplo. Los viáticos y los cargos en disputa quedan fuera.</p></div>`)
 }
 function billNumbers(v){
@@ -4018,7 +4163,7 @@ function billing(t,extra=false){
  ${contactInfo}
  ${t.type==='B'&&!extra&&!inv?sel('fiscalRole','Papel del intermediario en este contrato',['Presta el servicio de transporte','Solo coordina o está por confirmar'],t.reviewRole?1:0):''}
  <p id="fiscalScope">${details}</p>
- ${!extra&&t.type==='B'?box('Compra al transportista',esc(off().carrier)+' · '+moneyMx(off().price)+' antes de IVA. Esta compra se controla por separado y no se suma al cobro.'):''}
+ ${!extra&&t.type==='B'?box('Compra al transportista',esc(off().carrier)+' · '+moneyMx(off().price)+' antes de IVA. Se suma a cuentas por pagar al confirmar la salida.'):''}
  ${extra?flow('bill:'+t.id,'Ver flete original','receipt'):''}
  ${!extra&&msg?box('Espera · '+moneyMx(waitAmount),msg,t.pass===1?'sub':'warn')+(authorizedExtra(t)?flow('bill:'+t.id+':extra','Abrir cargo adicional','receipt'):''):''}
  <details class="taxDetails" ${inv?'':'open'}><summary>Perfil fiscal de prueba</summary>
@@ -4041,6 +4186,7 @@ function billing(t,extra=false){
  ${check('taxConfirm',confirmText)}
  ${!extra&&(t.mode||!t.trade||t.load>=2)?check('specialConfirm','Confirmé los datos aplicables de consolidación, aduana o carga especial.'):''}
  ${flow('issue:'+t.id+':'+(extra?'extra':'base'),'Simular timbrado','zap','primary')}`}`}
+ ${financeLink(t)}
  <small>Sin valor fiscal. Sin conexión al SAT, al proveedor de certificación ni al banco.</small></section>
  </aside></div></div>`);
  if(!inv){
@@ -4065,21 +4211,6 @@ function billing(t,extra=false){
    tickLog(412,'Factura simulada · '+issued.label,moneyMx(issued.total),'Administración','Documentos',null,false,false);
    billing(t,extra)
   }
- }
-}
-function collectBill(t,extra){
- const inv=invoiceOf(t,extra);if(!inv?.due)return;
- const form=openControl('Registrar pago',inv.label+' / Cobranza',
-  `<p class="netWarning">Transferencia ficticia en MXN · saldo ${moneyMx(inv.due)}. Se simulará un complemento de pagos 2.0 por este abono.</p>
-  ${num('amountPaid','Importe recibido',inv.due,.01,inv.due,.01)}
-  <div class="netActions"><button class="primary" type="submit">Simular pago y complemento</button></div>`);
- form.onsubmit=e=>{
-  e.preventDefault();
-  const amount=pesos(+el('amountPaid').value);
-  if(amount<=0||amount>inv.due||!editor.open)return;
-  inv.due=pesos(inv.due-amount);inv.payments.push({amount,due:inv.due});
-  tickLog(415,'Abono simulado',moneyMx(amount)+' · '+inv.label,'Cobranza','Gastos',null,false,false);
-  editor.close();billing(t,extra)
  }
 }
 function voidBill(t){
@@ -4122,18 +4253,309 @@ document.addEventListener('click',e=>{
   case 'net':return directory();
   case 'docs':return fileCenter();
   case 'bills':return billCenter();
+  case 'finance':return financeHome();
   case 'file':return reviewFile(id,+arg,target);
   case 'filter':fileFilter=+id;fileCenter(false);root.querySelector('.controlStats .picked').focus({preventScroll:true});return;
   case 'bill':return billing(t,arg==='extra');
-  case 'pay':return collectBill(t,arg==='extra');
+  case 'pay':return movementForm(t,arg==='extra'?'supplement':'bill',true);
   case 'void':return voidBill(t);
   case 'driver':return driverChannel(ref('crew',+id));
   case 'contact':return driverChannel(x.assigned,x)
  }
 });
 
+// Finanzas de la red privada. Los documentos de cada viaje son la fuente de sus saldos.
+const cashUnits=amount=>Math.round(amount*100);
+const sumMoney=(list,read=v=>v)=>list.reduce((c,v)=>c+cashUnits(read(v)),0)/100;
+const amountText=n=>moneyMx(n).replace(/\.00$/,'');
+const marginPct=(v,sales)=>sales?(v*100/sales).toLocaleString('es-MX',{maximumFractionDigits:1})+' %':'—';
+const isManaged=t=>t.type==='B'&&t.step>=5;
+const outgoing=t=>[t.purchase,t.reimbursement].filter(Boolean);
+const incoming=t=>[t.bill,t.supplement].filter(Boolean);
+const paidOn=d=>pesos(d.total-d.due);
+const linePaid=rows=>sumMoney(rows,paidOn);
+const openAmount=rows=>sumMoney(rows,d=>d.due);
+const late=d=>d.due>0&&d.deadline<inDays(0);
+const privateTrips=()=>trips.filter(isManaged).sort((a,b)=>b.id-a.id);
+const additionalCosts=t=>sumMoney(t.expenses||[],e=>e.amount);
+function supplierDocument(t,extra=false,days=0){
+ if(t.type!=='B')return;
+ const key=extra?'reimbursement':'purchase';
+ if(t[key]||extra&&!t.extra)return;
+ const base=extra?t.extra:t.chosen.price;
+ // En este ejemplo la espera se reintegra al porteador por el importe comprobado.
+ const totals=extra?{base,vat:0,withheld:0,total:base}:billTotals(base,0);
+ t[key]={...totals,due:totals.total,payments:[],label:(extra?'GTO-':'PROV-')+t.id,issued:inDays(days),deadline:inDays(days+15)}
+}
+function postMovement(d,amount,reference,date=inDays(0)){
+ const cents=cashUnits(amount),balance=cashUnits(d.due);
+ if(!Number.isSafeInteger(cents)||cents<1||cents>balance)return false;
+ d.due=(balance-cents)/100;
+ d.payments.push({amount:cents/100,due:d.due,date,reference});
+ return true
+}
+function outcome(t){
+ const sales=pesos(t.rate+(t.pass===1?t.extra:0)),cost=sumMoney([t.chosen.price,t.extra,additionalCosts(t)]);
+ const profit=pesos(sales-cost),sold=incoming(t),bought=outgoing(t);
+ const collect=openAmount(sold),pay=openAmount(bought);
+ const unbilled=pesos(sales-sumMoney(sold,d=>d.base));
+ const closed=t.step===7,settled=closed&&!unbilled&&!collect&&!pay;
+ return {sales,cost,profit,collect,pay,unbilled,closed,settled,netCash:pesos(linePaid(sold)-linePaid(bought)-additionalCosts(t))}
+}
+function seedFinances(){
+ const prior=x,last=seq;
+ for(const [id,customer,index,destination,price,age,decision,expense] of [
+  [80,1,0,0,22800,36,-1,650],
+  [79,3,0,1,43000,20,1,800],
+  [78,3,1,0,21600,10,-1,650]
+ ]){
+  x=fresh('B');x.id=id;selectParty(x,customer);
+  Object.assign(x,{load:0,weight:18,pack:0,trade:0,dest:destination,preset:0,msg:initial[0].replace('Guadalajara',namesD[destination]),daysAgo:age});
+  publish();choose(index);driver(0);x.rate=price;send();approve();
+  docs().forEach((d,i)=>mark(i,true));recordBill(x,false,0,0,null,-age);
+  depart();advanceGPS();reach(true);fund();decide(decision);finish();
+  x.expenses=[{label:'Maniobras en destino',amount:expense,date:inDays(1-age)}];
+  if(decision===1)recordBill(x,true,0,0,null,1-age);
+  if(id===80){
+   postMovement(x.bill,10000,'Abono de ejemplo',inDays(-25));
+   postMovement(x.purchase,12500,'Anticipo al transportista',inDays(-29))
+  }else if(id===79){
+   postMovement(x.purchase,x.purchase.total,'Transferencia de ejemplo',inDays(-12))
+  }else{
+   for(const d of [...incoming(x),...outgoing(x)])postMovement(d,d.total,'Liquidación de ejemplo',inDays(-3))
+  }
+  trips.push(x)
+ }
+ x=prior;seq=last
+}
+function ledgerEntries(t,side){
+ const parts=side==='in'?[['bill','Flete al cliente'],['supplement','Espera autorizada']]:[['purchase','Compra de transporte'],['reimbursement','Reembolso de espera']];
+ return parts.filter(([key])=>t[key]).map(([key,title])=>({t,key,title,doc:t[key]}))
+}
+const partyId=(t,side)=>side==='in'?t.clientId:t.chosen.provider;
+const partyName=(t,side)=>ref(side==='in'?'clients':'providers',partyId(t,side))?.name||(side==='in'?clientFor(t):t.chosen.carrier);
+function accounts(side){
+ const groups=new Map();
+ for(const t of privateTrips()){
+  const id=partyId(t,side),lines=ledgerEntries(t,side);
+  if(!lines.length)continue;
+  if(!groups.has(id))groups.set(id,{id,name:partyName(t,side),entries:[],count:0});
+  const g=groups.get(id);g.entries.push(...lines);g.count++
+ }
+ return [...groups.values()].map(g=>{
+  const all=g.entries.map(e=>e.doc);
+  g.entries.sort((a,b)=>Number(!a.doc.due)-Number(!b.doc.due)||a.doc.deadline.localeCompare(b.doc.deadline));
+  return {...g,amount:sumMoney(all,d=>d.total),paid:linePaid(all),debt:openAmount(all),overdue:openAmount(all.filter(late))}
+ }).sort((a,b)=>b.overdue-a.overdue||b.debt-a.debt)
+}
+const ledgerButton=(id,label,icon='',style='')=>`<button type="button" class="${style}" data-ledger="${id}">${ico(icon)}${label}</button>`;
+const financeLink=(t,label='Ver finanzas del viaje')=>isManaged(t)?ledgerButton('trip:'+t.id,label,'wallet'):'';
+const smallTag=(label,tone)=>`<span class="stateTag ${tone}">${label}</span>`;
+const balanceState=d=>!d.due?smallTag('Liquidado','mint'):late(d)?smallTag('Vencido','red'):smallTag((d.payments.length?'Parcial':'Pendiente'),d.deadline===inDays(0)?'amber':'blue');
+const returnFin=()=>ledgerButton('home','Finanzas','arrow-left','textLink');
+function moneyPage(content){
+ view='directory';directoryPath('finanzas');
+ showHub(`<div class="controlPage moneyPage">${adminBar('finance')}${content}</div>`)
+}
+function partyList(side,groups){
+ const client=side==='in';
+ return `<section class="panel moneyPanel"><div class="moneyTop"><h2>${client?'Clientes':'Transportistas'}</h2><span>${client?'Por cobrar':'Por pagar'}</span></div>
+ ${groups.map(g=>`<button type="button" class="partyLine" data-ledger="account:${side}:${g.id}">
+ <span><b>${esc(g.name)}</b><small>${g.count} ${g.count===1?'viaje':'viajes'}</small></span>
+ <span><b>${moneyMx(g.debt)}</b><small class="${g.overdue?'overdue':''}">${g.overdue?amountText(g.overdue)+' vencidos':g.debt?'Al corriente':'Liquidado'}</small></span>${ico('chevron-right')}</button>`).join('')||'<p class="emptyFin">Aún no hay movimientos.</p>'}</section>`
+}
+function topMoney(icon,title,value,desc,style=''){
+ return `<div class="panel metricFin ${style}"><span>${ico(icon)} ${title}</span><strong>${moneyMx(value)}</strong><small>${desc}</small></div>`
+}
+let finSearch='',finState=0,finReturn='';
+function unbilledTrips(list){
+ const missing=list.filter(t=>outcome(t).unbilled>0);
+ if(!missing.length)return '';
+ return `<section class="panel unbilled"><div><b>Por facturar · ${moneyMx(sumMoney(missing,t=>outcome(t).unbilled))}</b>
+ <small>Antes de IVA · fuera del saldo por cobrar hasta emitir la factura.</small></div>
+ ${missing.map(t=>ledgerButton('trip:'+t.id,codeFor(t)+(t.reviewRole?' · revisar contrato':t.step===6?' · al entregar':''),'arrow-up-right','textLink')).join('')}</section>`
+}
+function financeHome(reset=true){
+ if(reset){finSearch='';finState=0}
+ finReturn='';
+ const recv=accounts('in'),owed=accounts('out'),all=privateTrips(),closed=all.map(outcome).filter(r=>r.closed);
+ const lateText=groups=>{const debt=sumMoney(groups,g=>g.overdue);return debt?amountText(debt)+' vencidos':'Sin saldos vencidos'};
+ const profit=sumMoney(closed,r=>r.profit),sales=sumMoney(closed,r=>r.sales);
+ moneyPage(`<div class="hh lineh spread">${heading('Red del intermediario  /  MXN','Finanzas','Saldos por empresa y resultado de cada viaje')}${flow('bills','Facturación','receipt')}</div>
+ <div class="finMetrics">
+ ${topMoney('inbox','Por cobrar',sumMoney(recv,g=>g.debt),lateText(recv))}
+ ${topMoney('truck','Por pagar',sumMoney(owed,g=>g.debt),lateText(owed))}
+ ${topMoney('wallet','Utilidad directa',profit,closed.length+' viajes cerrados · '+marginPct(profit,sales)+' de margen','mainMetric')}</div>
+ ${unbilledTrips(all)}
+ <div class="partyGrid">${partyList('in',recv)+partyList('out',owed)}</div>
+ <section class="panel moneyPanel profitPanel">
+ <div class="moneyTop"><h2>Resultado por viaje</h2><div class="moneyFilters"><label for="finSearch">${ico('search')}<span class="vh">Buscar por folio, cliente o transportista</span><input id="finSearch" type="search" placeholder="Folio o empresa" value="${esc(finSearch)}"></label>
+ ${sel('finState','Mostrar viajes',['Todos los viajes','Cerrados','En proceso','Con pérdida','Liquidados'],finState)}</div></div>
+ <div id="finResults"></div></section>
+ <details class="documentGuide"><summary>Cómo calculamos los saldos y la utilidad</summary><p>Los saldos incluyen los impuestos simulados y descuentan los abonos. Cada factura de cliente vence a 30 días. El flete se registra al salir y vence a 15 días. El plazo de los reembolsos es de 15 días desde su autorización interna.</p><p>En los viajes cerrados restamos a la tarifa y extras aceptados la compra del flete, los gastos de espera y otros costos directos registrados, sin IVA ni retenciones. La reserva y el anticipo del chofer ya están contemplados en la compra. El resultado excluye gastos generales e ISR.</p><p>Solo se muestran operaciones de la red privada. En el mercado abierto el transportista factura directamente al cliente.</p></details>`);
+ el('finSearch').oninput=e=>{finSearch=e.target.value;financeRows()};
+ el('finState').onchange=e=>{finState=+e.target.value;financeRows()};
+ financeRows()
+}
+function financeRows(){
+ const filtered=privateTrips().filter(t=>{
+  const r=outcome(t);
+  return [true,r.closed,!r.closed,r.profit<0,r.settled][finState]&&fold(codeFor(t)+' '+partyName(t,'in')+' '+partyName(t,'out')).includes(fold(finSearch))
+ });
+ const headers=['Viaje','Cliente y transportista','Venta','Costo','Utilidad','Margen'];
+ el('finResults').innerHTML=filtered.length?`<div tabindex="0" role="region" aria-labelledby="profitCaption" class="profitWrap"><table class="profitTable">
+ <caption id="profitCaption" class="vh">Resultados antes de impuestos en pesos mexicanos</caption>
+ <thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead>
+ <tbody>${filtered.map(t=>{
+  const r=outcome(t),state=r.settled?'Liquidado':r.closed?'Cerrado':'Estimado';
+  return `<tr><th scope="row">${ledgerButton('trip:'+t.id,codeFor(t),'arrow-up-right','textLink')}${smallTag(state,r.settled?'mint':r.closed?'muted':'blue')}</th>
+  <td data-col="${headers[1]}"><span>${esc(partyName(t,'in'))}<small>${esc(partyName(t,'out'))}</small></span></td>
+  ${[moneyMx(r.sales),moneyMx(r.cost),moneyMx(r.profit),marginPct(r.profit,r.sales)].map((amount,i)=>`<td data-col="${headers[i+2]}" class="${i>1?r.profit<0?'overdue':'positive':''}">${amount}</td>`).join('')}</tr>`
+ }).join('')}</tbody></table></div>`:'<p role="status" class="emptyFin">Sin viajes para estos filtros.</p>'
+}
+function paymentLine(entry,fromAccount=false){
+ const {t,key,title,doc:d}=entry,client=key==='bill'||key==='supplement';
+ const pay=client?'Registrar cobro':'Registrar pago';
+ return `<article class="finDoc">
+ <div class="lineh spread"><div><b>${fromAccount?ledgerButton('trip:'+t.id,codeFor(t),'arrow-up-right','textLink'):''}${title}</b><small>${d.label} · ${civil(d.issued)}</small></div>${balanceState(d)}</div>
+ <div class="finAmounts"><div><small>Total</small><b>${moneyMx(d.total)}</b></div><div><small>${client?'Cobrado':'Pagado'}</small><b>${moneyMx(paidOn(d))}</b></div><div><small>Saldo</small><b>${moneyMx(d.due)}</b></div></div>
+ <div class="lineh spread"><small class="${late(d)?'overdue':''}">${d.due?(late(d)?'Venció el ':'Vence el ')+civil(d.deadline):'Sin saldo pendiente'}</small>
+ ${d.due?ledgerButton('move:'+t.id+':'+key,pay,'wallet','primary'):''}</div>
+ <details><summary>Desglose y movimientos</summary>
+ ${key==='reimbursement'?'<p>Reembolso por el importe comprobado en esta simulación.</p>':billNumbers(d)}
+ ${d.method===1?pair(civil(d.issued)+' · Pago en una exhibición',moneyMx(d.total)):d.payments.length?d.payments.map(a=>pair(civil(a.date)+' · '+esc(a.reference),moneyMx(a.amount))).join(''):'<p>Sin abonos registrados.</p>'}
+ ${client?flow('bill:'+t.id+':'+(key==='bill'?'base':'extra'),'Ver factura','receipt','textLink'):''}
+ </details></article>`
+}
+let financePlace=null;
+function financeAccount(side,id,note=''){
+ const group=accounts(side).find(g=>g.id===id);
+ if(!group)return financeHome(false);
+ financePlace={side,id};finReturn='';
+ const client=side==='in',first=group.entries.find(e=>e.doc.due);
+ moneyPage(`<div class="billBack">${returnFin()}</div>
+ <div class="hh lineh spread">${heading(client?'Cliente  /  Estado de cuenta':'Transportista  /  Estado de cuenta',esc(group.name),group.count+(group.count===1?' viaje':' viajes')+' · MXN con impuestos de prueba')}</div>
+ <div class="finMetrics">
+ ${topMoney('receipt',client?'Facturado':'Total a cargo',group.amount,'Flete y adicionales documentados')}
+ ${topMoney('circle-check',client?'Cobrado':'Pagado',group.paid,'Movimientos aplicados')}
+ ${topMoney('wallet',client?'Por cobrar':'Por pagar',group.debt,group.overdue?amountText(group.overdue)+' vencidos':first?'Próximo vencimiento · '+civil(first.doc.deadline):'Cuenta liquidada','mainMetric')}</div>
+ ${feedbackHtml(note)}
+ <section class="panel moneyPanel"><div class="moneyTop"><h2>${client?'Facturas y cobros':'Compras y pagos'}</h2><span>Por vencimiento</span></div><div class="accountLines">
+ ${group.entries.map(e=>paymentLine(e,true)).join('')}</div></section>`)
+}
+function feedbackHtml(note){
+ return note?`<div class="savedFile" role="status">${ico('circle-check')} ${esc(note)}</div>`:''
+}
+function ledgerPanel(t,side){
+ const client=side==='in',entries=ledgerEntries(t,side),due=openAmount(entries.map(e=>e.doc));
+ const next=client?(!t.bill?flow('bill:'+t.id,'Preparar factura de flete','receipt','primary'):authorizedExtra(t)&&!t.supplement?flow('bill:'+t.id+':extra','Facturar espera · '+moneyMx(t.extra),'receipt','primary'):''):'';
+ return `<section class="panel moneyPanel"><div class="moneyTop"><div><small>${client?'Cliente · por cobrar':'Transportista · por pagar'}</small><h2>${esc(partyName(t,side))}</h2></div><b>${moneyMx(due)}</b></div>
+ ${entries.map(e=>paymentLine(e)).join('')}
+ ${!client&&!t.purchase?'<p class="emptyFin">El flete se incorpora a cuentas por pagar al confirmar la salida.</p>':''}
+ <div class="finActions">${next}${entries.length?ledgerButton('account:'+side+':'+partyId(t,side),'Estado de cuenta','arrow-right','textLink'):''}</div></section>`
+}
+function financeTrip(t,note=''){
+ if(!t||!isManaged(t))return financeHome(false);
+ financePlace={trip:t};
+ const r=outcome(t),price=pesos(t.rate-t.chosen.price),gain=r.profit>=0;
+ const back=finReturn?ledgerButton(finReturn,'Estado de cuenta','arrow-left','textLink'):returnFin();
+ const wait=t.pass===-1?'El cliente rechazó la espera. La empresa absorbe '+moneyMx(t.extra)+'.':t.pass===1?'El cliente aceptó la espera. El ingreso compensa el reembolso al transportista.':t.extra?'El gasto ya se autorizó internamente. Hasta que el cliente lo acepte, solo suma al costo.':held(t)?'La solicitud de viáticos sigue en revisión y aún no cambia el resultado.':'';
+ moneyPage(`<div class="billBack">${back}${B('resume-'+t.id,'Ver viaje','textLink','route')}</div>
+ <div class="hh lineh spread">${heading('Finanzas  /  '+codeFor(t),'Manzanillo → '+namesD[t.dest],esc(partyName(t,'in'))+' · '+esc(partyName(t,'out')))}
+ ${r.settled?smallTag('Liquidado','mint'):r.closed?smallTag(r.unbilled?'Cerrado · por facturar':'Cerrado · saldo pendiente','amber'):smallTag('Resultado estimado','blue')}</div>
+ ${feedbackHtml(note)}
+ <div class="finBreakdown">
+ <section class="panel finWaterfall"><h2>${r.closed?'Resultado del viaje':'Proyección del viaje'}</h2>
+ ${pair('Tarifa acordada',moneyMx(t.rate))}
+ ${pair('Adicional aprobado',moneyMx(t.pass===1?t.extra:0))}
+ ${pair('Compra del flete','− '+moneyMx(t.chosen.price))}
+ ${pair('Espera comprobada','− '+moneyMx(t.extra))}
+ ${(t.expenses||[]).map(e=>pair(esc(e.label),'− '+moneyMx(e.amount))).join('')}
+ <div class="totalBill ${gain?'positive':'overdue'}">${pair(r.closed?'Utilidad directa':'Utilidad estimada',moneyMx(r.profit))}</div>
+ <div class="lineh spread"><small>Importes antes de impuestos</small>${t.step>=6?ledgerButton('expense:'+t.id,'Agregar costo','plus','textLink'):''}</div>
+ </section>
+ <div class="finContext"><section class="panel finWaterfall">
+ <h2>Margen del viaje</h2><div class="finDelta"><strong class="${gain?'positive':'overdue'}">${marginPct(r.profit,r.sales)}</strong><small>${moneyMx(price)} previstos al cotizar</small></div>
+ ${r.profit!==price?pair('Diferencia vs. cotización',moneyMx(pesos(r.profit-price))):''}
+ <p>${wait||'La tarifa de compra ya incluye el anticipo al chofer. La reserva sin usar queda fuera del costo.'}</p>
+ ${r.unbilled?`<p class="roleWarning">Pendiente de facturar · ${moneyMx(r.unbilled)} antes de IVA.</p>`:''}
+ <details><summary>Flujo de efectivo · ${moneyMx(r.netCash)}</summary>
+ ${pair('Cobros recibidos',moneyMx(linePaid(incoming(t))))+pair('Pagos al transportista',moneyMx(linePaid(outgoing(t))))+pair('Otros costos pagados',moneyMx(additionalCosts(t)))}
+ <small>Incluye impuestos de prueba. Los abonos modifican el efectivo y el saldo. La utilidad depende de la venta y los costos registrados.</small></details>
+ </section></div></div>
+ <div class="partyGrid">${ledgerPanel(t,'in')+ledgerPanel(t,'out')}</div>
+ <p>La utilidad directa excluye impuestos y gastos generales. El transportista cubre el anticipo al chofer dentro de su tarifa. Las esperas comprobadas se reembolsan por separado.</p>`)
+}
+function financeEvent(t,title,amount){
+ const time=(t.events.at(-1)?.t??415)+1;
+ t.events.push({t:time,title,body:moneyMx(amount)+' · Movimiento simulado',by:'Administración',category:'Gastos',at:null,share:false,visDriver:false})
+}
+function refreshLedger(note){
+ if(financePlace.trip)return financeTrip(financePlace.trip,note);
+ financeAccount(financePlace.side,financePlace.id,note)
+}
+function movementForm(t,key,fromBill=false){
+ const d=t[key],client=key==='bill'||key==='supplement';
+ if(!d?.due||(!fromBill&&!isManaged(t)))return;
+ const title=client?'Registrar cobro':'Registrar pago',name=client?d.customer:partyName(t,'out');
+ const form=openControl(title,codeFor(t)+' / '+d.label,
+  `<p class="netWarning">${esc(name)} · saldo de ${moneyMx(d.due)} MXN. ${client?'Se simulará un complemento de pagos 2.0 por este abono.':'Transferencia ficticia al transportista.'}</p>
+  ${num('amountPaid',client?'Importe recibido (MXN)':'Importe pagado (MXN)',d.due,.01,d.due,.01)}
+  <div class="field"><label for="movementRef">Referencia de prueba (opcional)</label><input type="text" id="movementRef" maxlength="36" autocomplete="off" placeholder="Ej. Transferencia 014"></div>
+  <div class="finRemainder" role="status" id="newBalance"></div>
+  <div class="netActions"><button class="primary" type="submit">${client?'Simular cobro':'Simular pago'}</button></div>`);
+ const input=el('amountPaid'),hint=el('newBalance');
+ const preview=()=>{hint.textContent=input.validity.valid?'Saldo después del movimiento · '+moneyMx(pesos(d.due-input.valueAsNumber)):'Captura un importe de $0.01 a '+moneyMx(d.due)+' con un máximo de dos decimales.'};
+ input.oninput=preview;preview();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!editor.open||!form.isConnected||t[key]!==d)return;
+  const amount=input.valueAsNumber,reference=el('movementRef').value.trim()||'Transferencia de prueba';
+  if(!postMovement(d,amount,reference))return preview();
+  financeEvent(t,(client?'Cobro':'Pago al transportista')+' · '+d.label,amount);
+  editor.close();
+  if(fromBill)return billing(t,key==='supplement');
+  refreshLedger((client?'Cobro':'Pago')+' de '+moneyMx(amount)+' aplicado a '+d.label+' · saldo '+moneyMx(d.due))
+ }
+}
+function addDirectCost(t){
+ if(!isManaged(t)||t.step<6)return;
+ const categories=['Maniobras','Almacenaje','Seguro adicional','Otros costos directos'];
+ const form=openControl('Agregar costo directo',codeFor(t)+' / Resultado',
+  `<p class="netWarning">Incluye solo gastos ya pagados por el intermediario fuera de la tarifa. El flete, el anticipo del chofer y la espera ya están contemplados.</p>
+  ${sel('costCategory','Concepto',categories,0)+num('directCost','Costo sin IVA (MXN)','',.01,1000000,.01)}
+  <div id="newBalance" role="status" class="finRemainder"></div>
+  <div class="netActions"><button type="submit" class="primary">Registrar costo</button></div>`);
+ const input=el('directCost');
+ input.oninput=()=>{el('newBalance').textContent=input.validity.valid?'Resultado con este costo · '+moneyMx(pesos(outcome(t).profit-input.valueAsNumber)):''};
+ form.onsubmit=e=>{
+  e.preventDefault();if(!editor.open||!form.isConnected)return;
+  const label=categories[+el('costCategory').value],amount=pesos(input.valueAsNumber);
+  (t.expenses??=[]).push({label,amount,date:inDays(0)});
+  financeEvent(t,label,amount);editor.close();financeTrip(t,'Costo de '+moneyMx(amount)+' registrado · '+label)
+ }
+}
+document.addEventListener('click',event=>{
+ const btn=event.target.closest('[data-ledger]');if(!btn||!btn.isConnected)return;
+ stopRecord();
+ const [action,id,key]=btn.dataset.ledger.split(':'),t=trips.find(v=>v.id===+id);
+ switch(action){
+ case 'home':return financeHome(false);
+ case 'account':return financeAccount(id,+key);
+ case 'trip':
+  finReturn=financePlace?.side&&root.querySelector('.accountLines')?'account:'+financePlace.side+':'+financePlace.id:'';
+  return financeTrip(t);
+ case 'move':return movementForm(t,key);
+ case 'expense':return addDirectCost(t)
+ }
+});
+function accountLink(key,id){
+ const side=key==='clients'?'in':'out',group=accounts(side).find(g=>g.id===id);
+ return group?ledgerButton('account:'+side+':'+id,(side==='in'?'Por cobrar':'Por pagar')+' · '+moneyMx(group.debt),'wallet'):''
+}
 
-seed();seedBills();
+
+seed();seedBills();seedFinances();
 let sourceMode=0, pendingPlan=null, recog=null;
 const modeLabels=['Mensaje','Correo','Voz'];
 const samples=[
@@ -4153,7 +4575,7 @@ function entrada(cotiza=false){
  <div class="qintro lineh spread"><div><h1 id="htitle" tabindex="-1"><span class="onDash">Panel de operaciones</span><span class="onQuote">Cotizar</span></h1>
  <div class="opsCounts"><span>${active} ${active===1?'viaje activo':'viajes activos'}</span><i></i><span>${urgent===1?'1 requiere atención':urgent+' requieren atención'}</span></div></div>
  ${B('newA','<span>Publicar<span class="longLabel"> carga</span></span>','public','plus')}</div>
- <div class="flowHome">${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')}</div>
+ <div class="flowHome">${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')+flow('finance','Finanzas','wallet')}</div>
  <div class="qgrid">
  <section id="spotlight" aria-label="Seguimiento destacado" class="panel"></section>
  <section class="panel qinput" id="composeCard">
