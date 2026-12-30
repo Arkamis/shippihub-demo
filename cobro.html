@@ -260,6 +260,7 @@ footer{padding-bottom:25px}
  #geo{min-height:clamp(270px,39vh,420px)}
  #details{margin-top:13px}
 }
+.nextStop{margin-top:14px;line-height:1.5;font-size:14px;color:#244555}
 /* Emisión y descarga */
 .fileActions,.invoiceTitle,.payTools,.moneyLinks,.payList li>div,.previewBill form,.previewBill dl>div,.cRow{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .invoiceTitle,.payList li>div,.previewBill form,.previewBill dl>div,.cRow{justify-content:space-between}
@@ -416,7 +417,8 @@ function isEnded(id){
 function endHere(entry){
  try{localStorage.setItem(endedKey(entry.key),String(entry.expires))}catch{}
 }
-function openChannel(id,kind){
+function openChannel(id,kind,expires){
+ if(window.ShipLive)return ShipLive(id,kind,expires);
  try{return new BroadcastChannel('shippi-demo-'+kind+'-'+id)}catch{return null}
 }
 function checkSnapshot(a){
@@ -425,11 +427,13 @@ function checkSnapshot(a){
  (a[4]===null||bounded(a[4],4320))&&Number.isFinite(a[5])&&a[5]>=0&&a[5]<=100&&Array.isArray(a[6])&&a[6].length<=10&&a[6].every(m=>bounded(m,16)&&m>0)
 }
 function shareHash(entry,snapshot){
+ if(window.ShipLive)return entry.key;
  return btoa(JSON.stringify([entry.kind,entry.key,entry.expires,snapshot])).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')
 }
 function parseShare(kind){
  try{
-  const raw=location.hash.slice(1);
+  if(window.ShipLive&&!ShipLive.initial)return null;
+  const raw=window.ShipLive?ShipLive.initial:location.hash.slice(1);
   if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
@@ -600,7 +604,7 @@ function paint(note=''){
  const due=Math.round(d.due*100),advance=depositRemaining(d);
  const state=pending?'En verificación':!due?'Pagada':d.due===d.total?'Por cobrar':'Pago parcial';
  screen.innerHTML=`<div class="identity">Pago de prueba · ${d.trip}</div>
- <section class="card"><div class="guestState"><b>${state}</b><small>${connected?'Con Operaciones en este navegador':'Simulación en esta pestaña'}</small></div>
+ <section class="card"><div class="guestState"><b>${state}</b><small>${window.ShipLive?(connected?'En vivo':'Sin conexión con Operaciones'):connected?'Con Operaciones en este navegador':'Simulación en esta pestaña'}</small></div>
  <p>Saldo de la factura ${esc(d.label)}</p><h1>${invoiceCash(d.due)} MXN</h1>
  <div class="cRow"><span>Beneficiario</span><b>${esc(d.issuedBy)}</b></div>
  <div class="cRow"><span>Cliente</span><b>${esc(d.customer)}</b></div>
@@ -621,7 +625,7 @@ function paint(note=''){
  <button class="primary" type="submit">Simular transferencia SPEI</button></form>`}
  <small>Sin conexión bancaria. No envíes dinero real.</small></section>`:''}
  <section class="card"><h2>Historial de pagos</h2>${paymentRows(d)}<small>Últimos 20 movimientos de esta factura de prueba.</small></section>
- <p class="hint">Solo se actualiza en Operaciones si la pestaña emisora sigue abierta en este navegador. En otro dispositivo los cambios se pierden al recargar.</p>
+ <p class="hint">${window.ShipLive?'Mantén Operaciones abierto en la computadora para confirmar abonos de prueba.':'Solo se actualiza en Operaciones si la pestaña emisora sigue abierta en este navegador. En otro dispositivo los cambios se pierden al recargar.'}</p>
  <footer>Enlace vigente hasta el ${accessDate(entry.expires)}</footer>`;
  bindOutputs(screen,d);
  if(!due||busy)return;
@@ -645,9 +649,10 @@ function confirmSpei(balance){
  if(!usable()||busy||!pending)return;
  if(connected){
   busy=true;paint();bus.postMessage({type:'pay',balance,amount:pending});
-  setTimeout(()=>{if(busy){busy=false;pending=0;paint('No se confirmó el cobro. Consulta el saldo en Operaciones antes de reintentar.');bus.postMessage({type:'ready'})}},4000);
+  setTimeout(()=>{if(busy){busy=false;pending=0;paint('No se confirmó el cobro. Consulta el saldo en Operaciones antes de reintentar.');bus.postMessage({type:'ready'})}},window.ShipLive?22000:4000);
   return
  }
+ if(window.ShipLive)return paint('Espera la conexión con Operaciones para simular el pago.');
  localOnly=true;
  const type=paymentType(pending,balance,d.due===d.total,depositRemaining(d)?0:1);
  d.due=(balance-pending)/100;
@@ -660,6 +665,7 @@ if(usable()){
   bus.onmessage=({data:m})=>{
    if(!usable())return;
    if(m?.type==='off')return unavailable();
+   if(m?.type==='busy'){busy=false;pending=0;paint('Verifica el saldo antes de reintentar.');return}
    if(m?.type==='left'){connected=false;pending=0;busy=false;paint('Operaciones se desconectó.');return}
    if(localOnly||m?.type!=='balance'||!validPay(m.snapshot))return;
    const next=payView(m.snapshot);if(next.label!==d.label)return;

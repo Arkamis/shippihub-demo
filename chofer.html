@@ -260,6 +260,7 @@ footer{padding-bottom:25px}
  #geo{min-height:clamp(270px,39vh,420px)}
  #details{margin-top:13px}
 }
+.nextStop{margin-top:14px;line-height:1.5;font-size:14px;color:#244555}
 /* Captura del comprobante en la unidad */
 #hub .podQuick,#hub .podQuick>div,#podModal .podTop,#podModal .podLabel,.podFoot>div,.podIntro,.podMeta,.podMeta span,.podHeading,.podSuccess,.penTools,#podPreview .podHeading{display:flex;align-items:center;gap:12px}
 #hub .podQuick{justify-content:space-between;gap:16px;margin-top:22px;padding:16px 22px;flex-wrap:wrap}
@@ -510,7 +511,8 @@ function isEnded(id){
 function endHere(entry){
  try{localStorage.setItem(endedKey(entry.key),String(entry.expires))}catch{}
 }
-function openChannel(id,kind){
+function openChannel(id,kind,expires){
+ if(window.ShipLive)return ShipLive(id,kind,expires);
  try{return new BroadcastChannel('shippi-demo-'+kind+'-'+id)}catch{return null}
 }
 function checkSnapshot(a){
@@ -519,11 +521,13 @@ function checkSnapshot(a){
  (a[4]===null||bounded(a[4],4320))&&Number.isFinite(a[5])&&a[5]>=0&&a[5]<=100&&Array.isArray(a[6])&&a[6].length<=10&&a[6].every(m=>bounded(m,16)&&m>0)
 }
 function shareHash(entry,snapshot){
+ if(window.ShipLive)return entry.key;
  return btoa(JSON.stringify([entry.kind,entry.key,entry.expires,snapshot])).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')
 }
 function parseShare(kind){
  try{
-  const raw=location.hash.slice(1);
+  if(window.ShipLive&&!ShipLive.initial)return null;
+  const raw=window.ShipLive?ShipLive.initial:location.hash.slice(1);
   if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
@@ -542,7 +546,7 @@ let channel=null,connected=false,closed=false,snapshot=entry?.snapshot;
 function validLink(){
  if(closed)return false;
  if(entry&&entry.expires>Date.now()&&!isEnded(entry.key))return true;
- invalidate(!entry?'La dirección está incompleta o corresponde a otra vista.':entry.expires<=Date.now()?'Terminó la vigencia de este acceso.':'Se desactivó este enlace en el navegador.');
+ invalidate(!entry?'La dirección está incompleta o corresponde a otra vista.':entry.expires<=Date.now()?'Terminó la vigencia de este acceso.':'Se desactivó este enlace.');
  return false
 }
 function invalidate(reason){
@@ -558,19 +562,20 @@ function renderGuest(){
  el('roleName').textContent=scope==='cliente'?'Seguimiento de carga':'Entrega del chofer';
  el('route').textContent=sharedLanes[lane].join(' → ');
  el('state').textContent=sharedStates[stage];
- el('sync').textContent=connected?'Conectado en este navegador':'Copia del enlace';
+ el('sync').textContent=window.ShipLive?(connected?'En vivo':'Sin conexión con Operaciones'):connected?'Conectado en este navegador':'Copia del enlace';
  el('expires').textContent='Vigencia hasta el '+accessDate(entry.expires);
  el('messages').innerHTML=alerts.length?alerts.slice().reverse().map(bits=>`<p>${ico('bell')}<span>${reasons.filter((_,i)=>bits&(1<<i)).join(' · ')}</span></p>`).join(''):'<p>Sin avisos por ahora.</p>';
  renderRole(snapshot)
 }
 function joinGuest(){
  if(!validLink())return;
+ if(window.ShipLive)document.querySelector('.hint').textContent='Solo datos ficticios. Mantén Operaciones abierto en la computadora durante la prueba. Se actualiza en segundos.';
  renderGuest();channel=openChannel(entry.key,scope);
  if(channel){
   channel.onmessage=({data})=>{
    if(!validLink())return;
    if(data?.type==='left'){connected=false;renderGuest();return}
-   if(data?.type==='off')return invalidate('Se desactivó este enlace en el navegador.');
+   if(data?.type==='off')return invalidate('Se desactivó este enlace.');
    if(data?.type==='state'){
     const value=data.snapshot;
     if(!checkSnapshot(value)||value[0]!==snapshot[0]||value[1]!==snapshot[1])return;
@@ -587,7 +592,7 @@ function joinGuest(){
 }
 window.addEventListener('hashchange',()=>location.reload());
 
-// Evidencias de prueba. Solo se transfieren entre pestañas locales al confirmar la entrega.
+// Evidencias de prueba. Se envían a Operaciones al confirmar la entrega.
 const podModal=document.createElement('dialog'),podPreview=document.createElement('dialog');
 podModal.id='podModal';podModal.setAttribute('aria-labelledby','podTitle');
 podPreview.id='podPreview';podPreview.setAttribute('aria-label','Vista ampliada de la evidencia');
@@ -713,7 +718,7 @@ function podForm(t,d){
  <form id="podCapture" autocomplete="off" novalidate>
  <div class="podScroll">
  <div class="podMeta"><span>${ico('package')} ${t.guest?'Carga de prueba':esc(clientFor(t))} · ${t.weight} t</span><b>${t.guest?'Desde '+esc(t.origin):esc(t.chosen.unit)}</b></div>
- <div class="podIntro"><p>Solo datos ficticios. Las evidencias son locales y se borran al recargar.</p><button type="button" id="podExample" data-pod="example">Usar ejemplo</button></div>
+ <div class="podIntro"><p>Solo datos ficticios. ${window.ShipLive&&t.guest?'Las evidencias se envían a Operaciones. Máximo 10 MB en total.':'Las evidencias son locales y se borran al recargar.'}</p><button type="button" id="podExample" data-pod="example">Usar ejemplo</button></div>
  <section class="podStep"><div class="podLabel"><b class="podNum">1</b><h3>Fotos de la entrega</h3><small id="photoStatus" role="status"></small></div>
  <div class="podSources">${photoInput('podCamera',true)+photoInput('podGallery',false)}</div>
  <div id="podPhotos" class="podPhotos">${proofPhotos(d,true)}</div>
@@ -857,7 +862,7 @@ function operatorTools(items=[],messages=[],open=true){
  return `<div class="driverCosts"><div class="driverHeading"><h2>Mis viáticos</h2><b>${receiptMoney(items.reduce((v,c)=>v+c.cents,0)/100)}</b></div>
  <p>Gastos reportados de este viaje · Incluidos en la tarifa.</p>
  ${open?'<button type="button" data-driver-cost="new">'+ico('receipt')+' Registrar gasto</button>':''}
- <div class="ticketList">${items.slice().reverse().map(v=>`<button type="button" data-driver-cost="${v.id}"><span>${receiptKinds[v.kind]}<small>${receiptState[v.status||0]}${v.sample?' · Ejemplo':''}</small></span><b>${receiptMoney(v.cents/100)}</b></button>`).join('')}</div>
+ <div class="ticketList">${items.slice().reverse().map(v=>`<button type="button" ${v.remote?'disabled':''} data-driver-cost="${v.id}"><span>${receiptKinds[v.kind]}<small>${receiptState[v.status||0]}${v.sample?' · Ejemplo':v.remote?' · En Operaciones':''}</small></span><b>${receiptMoney(v.cents/100)}</b></button>`).join('')}</div>
  ${open?`<details class="contactOps"><summary>Contactar a Operaciones</summary>
  <label for="driverMsg">Mensaje de prueba</label><select id="driverMsg">${operatorMessages.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>
  <button type="button" data-driver-cost="msg">${ico('send')} Simular mensaje</button></details>`:''}
@@ -937,7 +942,8 @@ function renderRole([id,dest,stage,,,weight]){
  el('details').innerHTML=x.pod?`<h2>Entrega confirmada</h2><p>${receipt}. Puedes consultar tu acuse hasta recargar esta página.</p><button class="primary" id="capture">Ver comprobante</button>`:
  stage===6?'<p>La entrega ya fue registrada. Se cerró la captura de evidencias.</p>':
  ready?`<h2>Comprobante de entrega</h2><p>Con la unidad estacionada, toma fotos y pide el nombre y la firma de quien recibe.</p><button class="primary" id="capture" ${pending?'disabled':''}>${ico('file-check-2')} ${x.podDraft?'Continuar entrega':'Registrar entrega'}</button>`:
- '<h2>Entrega pendiente</h2><p>Podrás registrar la entrega cuando la unidad llegue y se resuelvan las esperas.</p>';
+ '<h2>Entrega pendiente</h2><p>'+(stage===2||stage===3?'Espera la nueva cita de descarga. Si surgen gastos, repórtalos en Mis viáticos.':'Al llegar a destino, confirma la recepción con fotos y firma.')+'</p>';
+ if(pending)el('details').innerHTML='<h2>Enviando entrega…</h2><p role="status">Espera la confirmación de Operaciones.</p>';
  if(el('capture'))el('capture').onclick=()=>openProof(x,true)
 }
 function complete(d,synced){
@@ -949,7 +955,19 @@ function complete(d,synced){
  el('podTitle').closest('.podTop').insertAdjacentHTML('afterend',`<p class="ack">${receipt}</p>`)
 }
 function receive(data){
- if(data?.type==='state'&&data.driver){driverData=data.driver;return}
+ if(data?.type==='state'&&data.driver){
+  if(window.ShipLive){
+   const v=data.driver;
+   if(!Array.isArray(v.notes)||!v.notes.every(s=>typeof s==='string')||!Array.isArray(v.receipts)||!v.receipts.every(r=>r&&Number.isInteger(r.status)&&r.status>=0&&r.status<=2&&checkReceipt({...r,sample:true})&&(r.sample===true||r.remote===true)))return;
+   driverData={notes:v.notes,profile:typeof v.profile==='number'?v.profile:0,receipts:v.receipts};
+  }else driverData=data.driver;
+  return
+ }
+ if(data?.type==='busy'){
+  if(pending){clearTimeout(pending.timer);pending=null;renderGuest()}
+  driverInfo='No se confirmó el envío. Revisa el viaje antes de reintentar.';personalArea();return
+ }
+ if(data?.type==='ok'){driverInfo='Operaciones recibió tu registro.';personalArea();return}
  if(data?.type==='refused'){driverInfo='Operaciones rechazó el registro. Revisa el estado del viaje.';personalArea();return}
  if(!pending||!['received','denied'].includes(data?.type))return;
  const {d,timer}=pending;pending=null;clearTimeout(timer);
@@ -958,22 +976,28 @@ function receive(data){
 }
 function submitProof(t,d){
  if(!canOpenProof())return;
+ if(!connected&&window.ShipLive){el('podMissing').textContent='Espera la conexión con Operaciones para enviar.';return}
  if(!connected)return complete(d,false);
  const {recipient,note,observed,typed,signedName,strokes}=d;
  const evidence={recipient,note,observed,typed,signedName,strokes,photos:d.photos.map(p=>p.demo?{demo:true}:{blob:p.blob})};
- pending={d,timer:setTimeout(()=>{pending=null;connected=false;complete(d,false)},2400)};
+ pending={d,timer:setTimeout(()=>{pending=null;
+  if(window.ShipLive){renderGuest();ShipLive.status('Sin confirmación de entrega. Revisa el viaje.');return}
+  connected=false;complete(d,false)},window.ShipLive?45000:2400)};
  dismissPod();renderGuest();
  channel.postMessage({type:'delivery',evidence})
 }
 function personalArea(){
- const home=el('driverHub'),active=()=>validLink()&&x.step===6&&!pending;
+ const home=el('driverHub'),active=()=>validLink()&&x.step===6&&!pending&&(!window.ShipLive||connected);
  el('roleName').textContent=driverData.profile?'Chofer de Mi red · '+driverData.profile:'Chofer · Viaje asignado';
- home.innerHTML=operatorTools(driverData.receipts,driverData.notes,x.step===6);
+ home.innerHTML=operatorTools(driverData.receipts,driverData.notes,active());
+ const review=driverData.receipts.filter(v=>v.status===2).length;
+ if(review)home.insertAdjacentHTML('afterbegin','<p role="status"><b>'+review+' por aclarar</b> · Revisa tus comprobantes con Operaciones.</p>');
  function submit(m){
   if(!active())return;
   if(connected){
-   driverInfo='Enviado a Operaciones en este navegador.';channel.postMessage(m)
+   driverInfo=window.ShipLive?'Esperando confirmación…':'Enviado a Operaciones en este navegador.';channel.postMessage(m)
   }else{
+   if(window.ShipLive){ShipLive.status('Espera la conexión con Operaciones.');return}
    driverInfo='Guardado solo en esta pestaña. No se envió a Operaciones.';
    if(m.type==='contact')driverData.notes.unshift('Chofer · '+operatorMessages[m.code]);
    else driverData.receipts.push(m.ticket)

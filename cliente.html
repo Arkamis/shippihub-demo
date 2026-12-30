@@ -922,6 +922,7 @@ footer{padding-bottom:25px}
  #geo{min-height:clamp(270px,39vh,420px)}
  #details{margin-top:13px}
 }
+.nextStop{margin-top:14px;line-height:1.5;font-size:14px;color:#244555}
 </style>
 </head><body>
 <header><div class="wrap"><div class="brand"><svg aria-hidden="true" width="24" height="25" viewBox="0 0 23 24"><path fill="#97f1cb" d="M1 7 10 2h12l-9 5H1Zm0 7 9-5h12l-9 5H1Zm0 7 9-5h12l-9 5H1Z"/></svg>ShippiHub</div><small>DEMO · MÉXICO</small></div></header>
@@ -1049,7 +1050,8 @@ function isEnded(id){
 function endHere(entry){
  try{localStorage.setItem(endedKey(entry.key),String(entry.expires))}catch{}
 }
-function openChannel(id,kind){
+function openChannel(id,kind,expires){
+ if(window.ShipLive)return ShipLive(id,kind,expires);
  try{return new BroadcastChannel('shippi-demo-'+kind+'-'+id)}catch{return null}
 }
 function checkSnapshot(a){
@@ -1058,11 +1060,13 @@ function checkSnapshot(a){
  (a[4]===null||bounded(a[4],4320))&&Number.isFinite(a[5])&&a[5]>=0&&a[5]<=100&&Array.isArray(a[6])&&a[6].length<=10&&a[6].every(m=>bounded(m,16)&&m>0)
 }
 function shareHash(entry,snapshot){
+ if(window.ShipLive)return entry.key;
  return btoa(JSON.stringify([entry.kind,entry.key,entry.expires,snapshot])).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')
 }
 function parseShare(kind){
  try{
-  const raw=location.hash.slice(1);
+  if(window.ShipLive&&!ShipLive.initial)return null;
+  const raw=window.ShipLive?ShipLive.initial:location.hash.slice(1);
   if(!/^[A-Za-z0-9_-]{30,2300}$/.test(raw))return null;
   const arr=JSON.parse(atob(raw.replace(/-/g,'+').replace(/_/g,'/')));
   if(!Array.isArray(arr)||arr.length!==4)return null;
@@ -1081,7 +1085,7 @@ let channel=null,connected=false,closed=false,snapshot=entry?.snapshot;
 function validLink(){
  if(closed)return false;
  if(entry&&entry.expires>Date.now()&&!isEnded(entry.key))return true;
- invalidate(!entry?'La dirección está incompleta o corresponde a otra vista.':entry.expires<=Date.now()?'Terminó la vigencia de este acceso.':'Se desactivó este enlace en el navegador.');
+ invalidate(!entry?'La dirección está incompleta o corresponde a otra vista.':entry.expires<=Date.now()?'Terminó la vigencia de este acceso.':'Se desactivó este enlace.');
  return false
 }
 function invalidate(reason){
@@ -1097,19 +1101,20 @@ function renderGuest(){
  el('roleName').textContent=scope==='cliente'?'Seguimiento de carga':'Entrega del chofer';
  el('route').textContent=sharedLanes[lane].join(' → ');
  el('state').textContent=sharedStates[stage];
- el('sync').textContent=connected?'Conectado en este navegador':'Copia del enlace';
+ el('sync').textContent=window.ShipLive?(connected?'En vivo':'Sin conexión con Operaciones'):connected?'Conectado en este navegador':'Copia del enlace';
  el('expires').textContent='Vigencia hasta el '+accessDate(entry.expires);
  el('messages').innerHTML=alerts.length?alerts.slice().reverse().map(bits=>`<p>${ico('bell')}<span>${reasons.filter((_,i)=>bits&(1<<i)).join(' · ')}</span></p>`).join(''):'<p>Sin avisos por ahora.</p>';
  renderRole(snapshot)
 }
 function joinGuest(){
  if(!validLink())return;
+ if(window.ShipLive)document.querySelector('.hint').textContent='Solo datos ficticios. Mantén Operaciones abierto en la computadora durante la prueba. Se actualiza en segundos.';
  renderGuest();channel=openChannel(entry.key,scope);
  if(channel){
   channel.onmessage=({data})=>{
    if(!validLink())return;
    if(data?.type==='left'){connected=false;renderGuest();return}
-   if(data?.type==='off')return invalidate('Se desactivó este enlace en el navegador.');
+   if(data?.type==='off')return invalidate('Se desactivó este enlace.');
    if(data?.type==='state'){
     const value=data.snapshot;
     if(!checkSnapshot(value)||value[0]!==snapshot[0]||value[1]!==snapshot[1])return;
@@ -1232,7 +1237,8 @@ function renderRole(value){
  const arrived=[4,5,6].includes(stage);
  const label=stage===6?'Entregada a las':stage===5?'Llegada registrada':stage>=2&&stage<=4?'Nueva cita':'Llegada estimada';
  el('details').innerHTML=`<div class="eta"><span>${label}</span><strong>${guestTime(eta)}</strong></div>
- <progress max="100" value="${percent}" aria-label="Ruta recorrida"></progress><small>${percent}% del trayecto · ${stage===6?'Entrega confirmada':arrived?'En recepción':stage===2||stage===3?'En espera de descarga':stage===9?'Última ubicación conocida':'Avance aproximado'}</small>`;
+ <progress max="100" value="${percent}" aria-label="Ruta recorrida"></progress><small>${percent}% del trayecto · ${stage===6?'Entrega confirmada':arrived?'En recepción':stage===2||stage===3?'En espera de descarga':stage===9?'Última ubicación conocida':'Avance aproximado'}</small>
+ <p class="nextStop">${stage===6?'El destinatario recibió tu carga.':stage===2||stage===3?'Operaciones está coordinando la descarga. Te avisaremos aquí cuando cambie el estado.':stage===9?'Estamos esperando una nueva ubicación.':arrived?'Falta confirmar la entrega.':'Próxima parada · '+sharedLanes[lane][1]}</p>`;
  if(last){
   const statusChange=stage!==last[2]&&el(arrived?'arrivals':'changes').checked;
   const noticeChange=String(alerts)!==String(last[6])&&alerts.length&&el(alerts.at(-1)===16?'arrivals':'changes').checked;
