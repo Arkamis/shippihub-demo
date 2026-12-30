@@ -2253,6 +2253,114 @@ body:has(#netEditor[open]){overflow-y:hidden}
 #hub .finAmounts{grid-template-columns:minmax(0,1fr)}
 #hub .moneyPage .finDelta+.cost{font-size:14px}
 #hub .moneyPage .finWaterfall .totalBill .cost{flex-wrap:wrap}
+
+/* Captura del comprobante en la unidad */
+#hub .podQuick,#hub .podQuick>div,#podModal .podTop,#podModal .podLabel,.podFoot>div,.podIntro,.podMeta,.podMeta span,.podHeading,.podSuccess,.penTools,#podPreview .podHeading{display:flex;align-items:center;gap:12px}
+#hub .podQuick{justify-content:space-between;gap:16px;margin-top:22px;padding:16px 22px;flex-wrap:wrap}
+#hub .podQuick h2{font-size:16px}
+#hub .podQuick>div>.ic{width:39px;height:39px;border-radius:11px;padding:8px;background:#e0f6f1;color:var(--green)}
+#hub .podQuick button{font-size:14px;flex-direction:row-reverse}
+#hub.drafting .podQuick,#hub.composing .podQuick{display:none}
+body:has(#podModal[open]){overflow:hidden}
+#podModal,#podPreview{padding:0;border:0;color:var(--deep);background:white;max-width:none;width:min(610px,96vw);max-height:94vh;max-height:94dvh;border-radius:20px;overflow:hidden;font:15px/1.45 var(--ui);box-shadow:0 16px 80px #0c1e3560;overscroll-behavior:contain;--pad:24px}
+#podModal[open],#podCapture{display:flex;flex-direction:column;min-height:0}
+#podModal::backdrop,#podPreview::backdrop{background:#0a1f39a6}
+#podModal .podTop,.podFoot,#podPreview .podHeading{padding:16px var(--pad);flex:none}
+#podModal .podTop,#podPreview .podHeading{justify-content:space-between;border-bottom:1px solid var(--stroke)}
+#podModal .podTop .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.075em;color:var(--green);font-weight:700}
+#podModal h2{font-size:22px;letter-spacing:-.035em;line-height:1.26;margin:3px 0 0}
+#podModal h3,#podModal p{margin:0}
+#podModal h3{font-size:17px;line-height:1.35;letter-spacing:-.02em}
+#podModal small,#podModal p,#podModal .podHeading span{font-size:13px;line-height:1.5;color:#52677b}
+#podModal .ic,#podPreview .ic{height:18px;width:18px;flex:none}
+#podModal button,#podPreview button,#podModal .photoSource{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:7px 9px;border:0;background:none;color:var(--green);font:650 14px/1.35 var(--ui);cursor:pointer;border-radius:10px}
+#podModal button:hover,#podPreview button:hover{background:#eef6f5}
+#podModal button:disabled,#podModal .photoSource:has(input:disabled){opacity:.55;cursor:default}
+#podModal :is(button,input,select,textarea):focus-visible,#podModal .photoSource:focus-within,#podPreview button:focus-visible{outline:3px solid #1477bb;outline-offset:2px}
+#podModal .podScroll{overflow:auto;min-height:0;padding:18px var(--pad) 22px;overscroll-behavior:contain;scroll-padding-block:16px}
+.podIntro,.podMeta,.podFoot>div,.podHeading{justify-content:space-between}
+.podMeta{flex-wrap:wrap;font-size:14px;gap:6px}
+.podMeta span{gap:7px;overflow-wrap:anywhere}
+.podMeta b{color:#425967}
+.podIntro{margin-top:12px;background:#eef5f8;border-radius:12px;padding:8px 12px}
+#podExample{flex-shrink:0}
+.podStep{margin-top:18px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.podStep+.podStep{border-top:1px solid var(--stroke);padding-top:20px;margin-top:20px}
+.podNum{height:27px;width:27px;display:grid;place-items:center;background:#eaf0f5;color:#19415e;border-radius:50%;font-size:13px;flex:none}
+.podNum.done{background:#d8f7ee;color:#007362}
+#photoStatus{margin-inline-start:auto}
+.podSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#podModal .photoSource{border:1px solid #b7cacd;position:relative;overflow:hidden;min-height:52px}
+#podModal .photoSource:first-child{background:#e7f7f3;border-color:#a2d6cc}
+#podModal .photoSource input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.podPhotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.podPhotos:empty,#podError:empty,#podMissing:empty{display:none}
+#podModal .podThumb button:first-child{width:100%;padding:0;background:#eff3f8;aspect-ratio:4/3;overflow:hidden}
+.podThumb img,.podThumb svg{object-fit:cover;width:100%;height:100%}
+#podModal .podRemove{width:100%;color:#a13933;font-size:13px}
+#podModal .podStep label{font-size:14px;color:#314963;font-weight:600}
+#podModal :is(input:not([type=file]),select,textarea){display:block;width:100%;min-width:0;border:1px solid #b9c9d8;border-radius:10px;font:450 16px/1.4 var(--ui);color:var(--deep);padding:11px 12px;background:white;min-height:46px}
+#podModal textarea{resize:vertical;max-height:25vh}
+#podModal .podStep>label{margin-top:4px}
+#podSigned{margin-top:8px}
+#podModal .podHeading{gap:6px}
+#podModal .podHeading button{flex-shrink:0}
+.podPad{position:relative}
+#podInk,#podModal .podSigned,.podScript{width:100%;background:#f8fafc;border:1px dashed #8da5bd;border-radius:12px;display:block}
+#podInk{aspect-ratio:500/188;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair;stroke:#163956;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#podInk path{pointer-events:none}
+#inkHelp{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;color:#607389;font-size:14px}
+.penTools{justify-content:space-between}
+.podFoot{border-top:1px solid var(--stroke);padding-block:12px max(12px,env(safe-area-inset-bottom));box-shadow:0 -4px 14px #16395608}
+.podFoot b{font-size:14px}
+#podModal .podPrimary{background:var(--green);color:white;padding:12px 18px;min-height:48px}
+#podModal .podPrimary:hover{background:#006453}
+#podError,#podMissing{font-size:14px;color:#a32d25;line-height:1.45}
+#podMissing{padding-bottom:7px}
+#podPreview{width:min(800px,96vw)}
+#podPreview :is(img,svg){display:block;width:100%;max-height:75vh;max-height:75dvh;object-fit:contain;background:#122b43}
+.podSuccess{background:#e1f7ef;border-radius:14px;padding:16px;color:#006553}
+#podModal .podSuccess .ic{width:26px;height:26px}
+#podModal .podSuccess small{display:block;color:#36605b}
+#podModal .podSummary{gap:6px}
+#podModal .podSummary .cost{display:flex;justify-content:space-between;padding-block:6px;gap:14px;font-size:14px}
+.podSummary .cost b{text-align:end}
+.podSummary .cost b,.podSummary p,.podScript{overflow-wrap:anywhere}
+#podModal .podSummary p{white-space:pre-line}
+#podModal .podStep+p{margin-top:15px}
+.podScript{padding:18px 15px;text-align:center;font:italic 26px/1.3 Georgia,serif}
+#desk.solo .nextH [data-pod]{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-direction:row}
+#desk.solo .nextH [data-pod] .ic{height:17px;width:17px}
+@media(max-width:620px){
+ #podModal[open]{width:100%;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;--pad:17px}
+ #podCapture,#podModal .podScroll{flex:1}
+ #podModal .podTop{padding:12px var(--pad)}
+ #podModal h2{font-size:20px}
+ #podModal .podScroll{padding-top:14px}
+ #hub .podQuick{margin-top:14px;padding:14px 16px;gap:8px}
+ #hub .podQuick button{width:100%}
+ #podModal .podIntro{gap:4px;padding:8px 10px;flex-wrap:wrap}
+ #podModal .podIntro p{flex:1 1 160px}
+ #podModal .podTop{gap:6px}
+ #podModal .photoSource{font-size:14px}
+ #podModal .podFoot{padding-inline:14px}
+ #podModal .podPrimary{padding:11px}
+ .podPhotos{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:510px){
+ #podModal .podTop,.podFoot{padding-block:3px}
+ #podModal .podTop .eyebrow{display:none}
+ #podModal h2{font-size:17px}
+ #podInk{max-height:52vh}
+}
+#podTitle:focus{outline:none}
+@media(max-width:1000px) and (min-height:480px){
+ #desk.solo #zoom{grid-auto-flow:column;top:auto;bottom:24px;right:9px;transform:none;gap:5px}
+ #desk.solo #key{bottom:24px;left:9px;max-width:calc(100% - 170px)}
+}
+@media(max-width:720px) and (min-height:480px){
+ #desk.solo #floatbar button{max-width:132px}
+}
 </style>
 </head>
 <body>
@@ -2672,16 +2780,50 @@ function marker(at,html,size,name,opts={}){
 function focusUnit(i){pick=i;page='unit';isFollowing=false;fromOrder=false;paint()}
 function line(pts,color,weight,opacity=1,extra={}){return G.polyline(pts,{weight,color,opacity,interactive:false,lineCap:'round',...extra}).addTo(strokes)}
 function areas(lane){return lane===1?[[.26,.46,'Fila de acceso',15],[.76,.86,'Entrada a patio',8]]:[[.33,.41,'Espera en caseta',12],[.695,.79,'Obras en carretera',23]]}
-let pilotFit=null;
+let pilotFit=null,fullRoute=null,soloFocus=null;
+function rememberView(){
+ fullRoute={zoom:map.getZoom(),center:map.getCenter()};
+ updateRouteControl()
+}
+function isRouteFramed(){
+ if(!fullRoute||map.getZoom()!==fullRoute.zoom)return false;
+ return map.project(map.getCenter()).distanceTo(map.project(fullRoute.center))<3
+}
+function frameTarget(){
+ if(pilotFit)return soloFocus;
+ if(isQuote())return {name:'Ver origen',at:norm[laneNow()].pts[0]};
+ if(isDetail())return {name:role===1?'Ver carga':'Ver unidad',at:replay?.getLatLng()||pos(norm[curr().lane],prog(curr()))};
+ return null
+}
+function updateRouteControl(){
+ if(desk.hidden||!pilotFit&&page==='fleet')return;
+ const btn=el('floatbar').querySelector(pilotFit?'[data-hub="fitSolo"]':'[data-do="fit"]');
+ if(!btn)return;
+ const sheet=desk.classList.contains('tallSheet'),target=isRouteFramed()&&!sheet&&frameTarget();
+ const label=sheet?'Ver mapa':target?target.name:'Ruta completa';
+ if(btn.dataset.label===label)return;
+ btn.dataset.label=label;
+ btn.innerHTML=ico(target?'crosshair':'scan')+label;
+ btn.setAttribute('aria-label',label);
+ btn.title=target?'Acercar el mapa a este punto':'Encuadrar todo el trayecto'
+}
+function focusRouteTarget(){
+ const target=isRouteFramed()&&frameTarget();
+ if(!target)return false;
+ map.closePopup();
+ map.setView(target.at,Math.min(map.getMaxZoom(),Math.max(10.8,map.getZoom()+2)),{animate:false});
+ updateRouteControl();return true
+}
+map.on('moveend zoomend',updateRouteControl);
 function frame(){
- if(pilotFit){map.invalidateSize({animate:false});pilotFit();drawBase();return}
+ if(pilotFit){map.invalidateSize({animate:false});pilotFit();rememberView();drawBase();return}
  if(desk.hidden)return;
  map.invalidateSize({animate:false});
  let paths=page==='fleet'?vehicles.filter(show).map(v=>norm[v.lane].pts):[norm[laneNow()].pts];
  if(!paths.length)return;
  let mobile=map.getSize().x<550,skip=map.getSize().y<390;
  const limits=G.latLngBounds(paths.flat());
- map.fitBounds(limits,{paddingTopLeft:[mobile?31:70,skip?57:90],paddingBottomRight:[mobile?50:94,skip?61:119],maxZoom:11.9,animate:false});
+ map.fitBounds(limits,{paddingTopLeft:[mobile?31:70,skip?57:90],paddingBottomRight:[mobile?94:110,skip?61:119],maxZoom:11.9,animate:false});rememberView();
  drawBase()
 }
 function clearHistory(){if(replay){replay.remove();replay=null}if(el('past')){el('past').value=100;el('pastLabel').textContent='Actual'}}
@@ -2780,6 +2922,7 @@ function bars(){
  el('tools').innerHTML='<button data-hub="rapido" type="button">Inicio</button><button data-hub="home" type="button">Viajes</button>'+action(role?'detail':'fleet','map',role?'Mi recorrido':'Monitoreo',isQuote()?'':'active')+(!role?action('quote','calculator','Cotizar ruta',isQuote()?'active':'')+action('order','package','Pedido'):'');
  el('floatbar').innerHTML=(expanded&&isDetail()&&!role?action('fleet','arrow-left','','sq','Regresar a la flota'):'')+action('fit','scan',page==='fleet'?'Ver flota':'Ruta<span class="fold"> completa</span>','',page==='fleet'?'Ver toda la flota':'Ver ruta completa')+action('delay','traffic-cone','<span class="optname">Demoras</span>',delays?'toggled':'','Ver demoras de ejemplo')+
  (role===1?'':action('risk','layers','<span class="riskWord">Riesgo</span>',heat?'toggled':'','Capa de riesgo simulada'));
+ updateRouteControl();
  for(let k of ['risk','delay'])el('floatbar').querySelector('[data-do="'+k+'"]')?.setAttribute('aria-pressed',k==='risk'?heat:delays);
  el('zoom').innerHTML=action('in','plus','','sq','Acercar')+action('out','minus','','sq','Alejar')+action('expand',expanded?'minimize':'maximize','','sq',expanded?'Salir de pantalla completa':'Pantalla completa')+(isDetail()?action('track','crosshair','','sq','Centrar unidad'):'');
  el('ribbon').innerHTML='<i class="dot"></i><span>Demo '+(paused?'en pausa':'12×')+' · <span class="clock" id="simtime">'+tm(now())+'</span></span>'+action('pause',paused?'play':'pause','','flat',paused?'Reanudar simulación':'Pausar simulación');
@@ -2851,7 +2994,7 @@ desk.addEventListener('click',e=>{
   case 'start':openOrder(true);break;
   case 'delay':delays=!delays;bars();drawLayer();break;
   case 'risk':heat=!heat;bars();drawLayer();if(heat)toast('Zonas de ejemplo. No indican robos reales ni garantizan seguridad.');break;
-  case 'fit':clearHistory();isFollowing=false;map.closePopup();frame();if(isDetail()){let b=side.querySelector('[data-do="track"]');b.classList.remove('toggled');b.innerHTML=ico('crosshair')+'Centrar'}break;
+  case 'fit':if(e.target.closest('#floatbar')&&focusRouteTarget())break;clearHistory();isFollowing=false;map.closePopup();frame();if(isDetail()){let b=side.querySelector('[data-do="track"]');b.classList.remove('toggled');b.innerHTML=ico('crosshair')+'Centrar'}break;
   case 'in':map.zoomIn();break;
   case 'out':map.zoomOut();break;
   case 'expand':expand();break;
@@ -2933,7 +3076,7 @@ let x,seq=84,view='home',modeMap='',selectedEvent=-1,filterType='Todos',persona=
 const trips=[];
 function fresh(type){
  const party=type==='A'?ref('clients',2):book.clients.find(c=>c.id===1&&!c.state)||book.clients.find(c=>!c.state);
- return {type,clientId:party?.id||0,clientLabel:type==='A'?'Comercial Loma':party?.name||'Cliente por elegir',leadId:type==='B'&&ref('team',party?.lead)?.state===0?party.lead:0,id:++seq,step:0,msg:initial[type==='B'?1:0],preset:type==='B'?1:0,parsed:type==='A',pallets:6,volume:11,length:11.5,width:3.4,height:3.1,danger:'Ficha del expedidor · MP-03',dest:0,mode:0,load:type==='B'?1:0,pack:0,trade:0,weight:type==='B'?16:18,temp:-18,offer:0,custom:null,docs:[],proof:[],events:[],stage:0,mayWait:true,notify:false,extra:0,pass:0,hist:false,approved:false,driver:0};
+ return {type,clientId:party?.id||0,clientLabel:type==='A'?'Comercial Loma':party?.name||'Cliente por elegir',leadId:type==='B'&&ref('team',party?.lead)?.state===0?party.lead:0,id:++seq,step:0,msg:initial[type==='B'?1:0],preset:type==='B'?1:0,parsed:type==='A',pallets:6,volume:11,length:11.5,width:3.4,height:3.1,danger:'Ficha del expedidor · MP-03',dest:0,mode:0,load:type==='B'?1:0,pack:0,trade:0,weight:type==='B'?16:18,temp:-18,offer:0,custom:null,docs:[],pod:null,podDraft:null,events:[],stage:0,mayWait:true,notify:false,extra:0,pass:0,hist:false,approved:false,driver:0};
 }
 function analyze(){
  const t=x.msg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -3009,7 +3152,7 @@ const timeText=t=>`Día ${Math.floor(t/1440)+1} · ${tm(t)}`;
 function initialBudget(){
  x.costs=x.dest?[6050,3120,690,450,900]:[2480,1390,430,200,650];
  x.rate=x.type==='A'?off().price:Math.round(off().price*1.16/100)*100;
- x.delay=[620,350,180];x.proof=[];x.extra=0;x.pass=0;x.driver=0;
+ x.delay=[620,350,180];x.extra=0;x.pass=0;x.driver=0;
 }
 const sum=a=>a.reduce((n,j)=>n+j,0),advance=()=>sum(x.costs.slice(0,4)),reserve=()=>x.costs[4],newNeed=()=>Math.max(0,sum(x.delay)-reserve());
 const duration=()=>x.dest?780:345;
@@ -3210,7 +3353,8 @@ function funding(){
 function endView(){
  const cost=x.type==='B'?outcome(x).cost:advance()+x.extra;
  return `<div class="grid"><section class="panel stack"><h2>Conciliación del viaje</h2>
- ${box('Entrega y evidencia recibidas',path()+' · '+timeText(arrival()+delta()+30)+'. Acuse de entrega de ejemplo.','')}
+ ${box(x.pod.observed?'Entrega con observaciones':'Entrega y evidencia recibidas',path()+' · '+timeText(arrival()+delta()+30)+' · '+folio()+'-POD',x.pod.observed?'warn':'')}
+ ${podAction('view','Ver comprobante de entrega','file-check-2')}
  <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total comercial antes de IVA',usd(priceFinal()))}</div>
  ${x.pass===-1?box('Cargo objetado y absorbido','Se retira el cargo de '+usd(x.extra)+' para el cliente. Se conserva la evidencia de la objeción.','warn'):''}
  <div>${x.type==='B'?pair('Compra más gastos comprobados',moneyMx(cost))+pair('Utilidad directa',moneyMx(outcome(x).profit)):pair('Saldo antes de otros costos del transportista',usd(priceFinal()-cost))}</div>
@@ -3289,19 +3433,21 @@ function decide(pass){
  log(arrival()+80,pass===1?'Adicional aceptado':'Cargo objetado',pass===1?usd(x.extra)+' autorizados.':'La tarifa original se mantiene.','Cliente','Gastos',1,true,false);
  if(pass===-1)log(arrival()+85,'Cargo retirado','La operación absorbe la diferencia en este ejemplo.','Administración','Gastos',1,true,false)
 }
-function finish(){
- x.step=7;
+function finish(proof){
+ if(!podReady(x)||x.pod||proof.pending||!requirements(proof).every(Boolean))return;
+ x.pod=proof;x.podDraft=null;x.step=7;
  if(delta())log(arrival()+delta(),'Andén disponible','La bodega autorizó la descarga tras 24 h.','Bodega','Ruta',1);
- log(arrival()+delta()+30,'Entrega confirmada','Acuse de entrega de ejemplo · '+folio()+'-POD.','Receptor','Documentos',1);
+ log(arrival()+delta()+29,'Evidencias registradas',proof.photos.length+(proof.photos.length===1?' evidencia':' evidencias')+' y firma de recepción · '+folio()+'-POD.','Conductor','Documentos',1,false,true);
+ log(arrival()+delta()+30,'Entrega confirmada',(proof.observed?'Recibida con observaciones':'Recibida conforme')+' · '+folio()+'-POD.','Receptor','Documentos',1);
  if(x.pack===0)log(arrival()+delta()+32,'Retorno de vacío programado','Se abre un movimiento de retorno separado.','Tráfico','Ruta',null,false,true);
  log(arrival()+delta()+35,'Liquidación del operador',usd(advance()+x.extra)+' comprobados.','Transportista','Gastos',null,false,true);
  log(arrival()+delta()+40,'Viaje cerrado',usd(priceFinal())+' MXN antes de impuestos.','Administración','Gastos',null,true,false)
 }
 function seed(){
- x=fresh('A');x.id=82;x.dest=1;x.load=0;x.trade=1;x.mode=1;x.pack=1;x.weight=4;publish();choose(0);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();reach(false);finish();trips.push(x);
+ x=fresh('A');x.id=82;x.dest=1;x.load=0;x.trade=1;x.mode=1;x.pack=1;x.weight=4;publish();choose(0);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();reach(false);finish(exampleProof());trips.push(x);
  x=fresh('A');x.id=83;x.dest=1;publish();trips.push(x);
  x=fresh('B');x.id=84;analyze();publish();choose(1);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();reach(true);trips.push(x);seq=84;
- x=fresh('A');x.dest=1;publish();choose(0);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();trips.push(x)
+ x=fresh('A');x.dest=1;publish();choose(0);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();reach(false);trips.push(x)
 }
 let mapState=null;
 function previousTrip(){
@@ -3335,7 +3481,7 @@ function journey(m='live',who=0){
 }
 function fitSolo(){
  let tiny=map.getSize().x<550;
- map.fitBounds(G.latLngBounds(mapState.r.pts),{paddingTopLeft:tiny?[36,79]:[67,96],paddingBottomRight:tiny?[63,80]:[85,112],maxZoom:11.5,animate:false});
+ map.fitBounds(G.latLngBounds(mapState.r.pts),{paddingTopLeft:tiny?[36,79]:[67,96],paddingBottomRight:tiny?[55,83]:[110,112],maxZoom:11.5,animate:false});
 }
 const allowEvent=e=>persona===0||(persona===1?e.share:e.visDriver);
 function singleLayer(){
@@ -3357,6 +3503,8 @@ function singleLayer(){
  const current=selectedEvent===-1?list.at(-1):rows[selectedEvent];
  el('ribbon').textContent=(selectedEvent===-1?'Demo':'Historial')+' · '+(current?timeText(current.t):'Propuesta');
  el('key').textContent=(selectedEvent===-1?mapState.code:current.title)+' · '+(progress===undefined?'Ruta propuesta':(persona===1?'Aprox. ':'')+Math.round(progress*100)+'% de la ruta');
+ soloFocus={name:progress===undefined?'Ver origen':persona===1?'Ver carga':'Ver unidad',at:pos(r,progress??0)};
+ updateRouteControl();
  if(selectedEvent!==-1&&progress!==undefined){map.panInside(pos(r,progress),{padding:[60,88],animate:false})}
 }
 
@@ -3365,16 +3513,17 @@ function timeline(keep=false){
  const scroll=side.scrollTop,{rows,name,code,end}=mapState;
  const all=rows.map((e,i)=>({...e,i})).filter(allowEvent);
  const shown=all.filter(e=>filterType==='Todos'||filterType===e.category).reverse();
- const next=['Simular avance','Simular espera de 24 h','Revisar viáticos','Decidir como cliente','Entregar al día siguiente','Confirmar entrega'];
- const progressActions=(modeMap==='preview'||originFleet)?'':x.step===7?(persona===0?primary('Ver cierre','backJourney'):''):persona===0?primary(next[x.stage],'nextStage')+(x.stage===1?B('noWait','Llegar sin retraso'):''):persona===1?B('sub',x.notify?'Desactivar avisos':'Recibir avisos de prueba','','bell'):'';
+ const next=['Simular avance','Simular espera de 24 h','Revisar viáticos','Decidir como cliente'];
+ const progressActions=(modeMap==='preview'||originFleet)?'':(x.step===7||podReady(x)&&persona!==1)?podMapControls():persona===0?primary(next[x.stage],'nextStage')+(x.stage===1?B('noWait','Llegar sin retraso'):''):persona===1?B('sub',x.notify?'Desactivar avisos':'Recibir avisos de prueba','','bell'):'';
  const timelineFilter=['Todos','Ruta','Documentos','Gastos','Solicitud'];
  const preview=modeMap==='preview';
  const tab=(k,t,active)=>`<button type="button" data-hub="${k}" aria-pressed="${active}" class="${active?'toggled':''}">${t}</button>`;
  el('tools').innerHTML=B('rapido','Inicio','','layout-dashboard')+B('home','Viajes','','route')+((preview||originFleet||persona===1&&x.step===6&&x.stage===3)?B('backJourney',originFleet?'Volver a unidad':preview?'Volver al plan':'Volver al cargo','','arrow-left'):'');
  el('floatbar').innerHTML=B('fitSolo','Ruta completa','','scan')+(selectedEvent!==-1?B('latest','Actual','','clock'):'');
+ updateRouteControl();
  el('zoom').innerHTML=B('zoomIn',ico('plus')+'<span class="vh">Acercar</span>','sq')+B('zoomOut',ico('minus')+'<span class="vh">Alejar</span>','sq')+action('expand','maximize','','sq','Pantalla completa');
  const etaText=!originFleet&&x.step===6?(x.stage<2?'Llegada estimada · '+timeText(arrival()):x.stage===5?'En recepción':'Nueva cita · '+timeText(arrival()+1440)):'';
- const info=persona===1?'Ubicación aproximada · solo eventos compartidos':persona===2?'Tu asignación, paradas y viáticos':(!preview&&!originFleet&&x.step===6&&x.stage===2?'Andén ocupado · se solicitaron '+usd(sum(x.delay))+' en viáticos.':'Selecciona un evento para ver el recorrido hasta ese momento.');
+ const info=persona===1?'Ubicación aproximada · solo eventos compartidos':persona===2?(x.pod?'Entrega registrada. Consulta el comprobante.':podReady(x)?'Registra la entrega con la unidad estacionada.':'Tu asignación, paradas y viáticos'):(!preview&&!originFleet&&x.step===6&&x.stage===2?'Andén ocupado · se solicitaron '+usd(sum(x.delay))+' en viáticos.':'Selecciona un evento para ver el recorrido hasta ese momento.');
  side.innerHTML=`<div class="pad mesh slab topTrip">
  <div class="spread lineh"><span class="stateTag ${/Espera|demora|Detenida|Extra/.test(end)?'amber':preview?'blue':'mint'}">${end}</span><small>${code} · Demo</small></div>
  <h1 tabindex="-1">${name.replace(' → ',' '+ico('arrow-right')+' ')}</h1>
@@ -3475,7 +3624,12 @@ function controls(ev){
  }
  if(k==='zoomIn')return map.zoomIn();
  if(k==='zoomOut')return map.zoomOut();
- if(k==='fitSolo'){window.scrollTo(0,0);if(desk.classList.contains('tallSheet')){desk.classList.remove('tallSheet');timeline()}return frame()}
+ if(k==='fitSolo'){
+  window.scrollTo(0,0);
+  if(desk.classList.contains('tallSheet')){desk.classList.remove('tallSheet');timeline()}
+  else if(focusRouteTarget())return;
+  map.closePopup();return frame()
+ }
  if(k==='sub'){x.notify=!x.notify;timeline(true);side.querySelector('[data-hub=sub]')?.focus({preventScroll:true});return toast(x.notify?'Avisos de prueba habilitados':'Avisos desactivados')}
  if(k==='see'||k==='only'||k==='event'||k==='latest'){
   selectedEvent=k==='event'?n:-1;
@@ -3497,7 +3651,7 @@ function controls(ev){
  if(k==='nextStage'||k==='noWait'){
   if(x.stage===0){advanceGPS();return journey()}
   if(x.stage===1){reach(k!=='noWait');return journey()}
-  if(x.stage>=4)finish()
+  if(podReady(x))return openProof(x,persona===2)
  }
  renderStep()
 }
@@ -3665,13 +3819,15 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=['documentos','facturacion','finanzas'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas'].includes(location.hash.slice(1)))return;
+ const slug=['documentos','facturacion','finanzas','entrega'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&![...directoryPaths,'documentos','facturacion','finanzas','entrega'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
  const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
  if(editor.open)editor.close();
+ dismissPod();
+ if(location.hash==='#entrega'){startProof();directoryPath('entrega');return true}
  if(location.hash==='#documentos'){fileCenter();return true}
  if(location.hash==='#finanzas'){financeHome();return true}
  if(location.hash==='#facturacion'){billCenter();return true}
@@ -3876,6 +4032,7 @@ function guide(){
  <div><b>2. Cotiza con tu red</b><p>Prueba el pedido precargado, ajusta el precio y revisa la propuesta como cliente. Para simular una licitación, elige Publicar carga.</p></div>
  <div><b>3. Organiza Mi red</b><p>Da de alta clientes, transportistas, unidades, choferes y personal. Abre la ficha de un cliente para iniciar un plan.</p></div>
  <div><b>4. Explora la flota</b><p>El mapa general trae otra flota de ejemplo con datos simulados. Elige una unidad para consultar paradas y avisos.</p></div>
+ <div><b>5. Registra una entrega</b><p>En MX-085 abre Conductor y pulsa Registrar entrega. Agrega fotos de prueba, identifica a quien recibió y recoge su firma en pantalla.</p></div>
  <small>Usa datos ficticios. Al recargar se reinician los viajes. Aquí no se envían mensajes, se autoriza transporte ni se hacen pagos reales.</small></div>`,'Ir al viaje MX-084',()=>{x=trips.find(t=>t.id===84);x.step===6?journey():renderStep()})
 }
 function enterMessage(){root.classList.add('composing');
@@ -4186,6 +4343,7 @@ function billing(t,extra=false){
  ${check('taxConfirm',confirmText)}
  ${!extra&&(t.mode||!t.trade||t.load>=2)?check('specialConfirm','Confirmé los datos aplicables de consolidación, aduana o carga especial.'):''}
  ${flow('issue:'+t.id+':'+(extra?'extra':'base'),'Simular timbrado','zap','primary')}`}`}
+ ${t.pod?podAction('view','Ver comprobante de entrega','file-check-2'):''}
  ${financeLink(t)}
  <small>Sin valor fiscal. Sin conexión al SAT, al proveedor de certificación ni al banco.</small></section>
  </aside></div></div>`);
@@ -4313,7 +4471,7 @@ function seedFinances(){
   Object.assign(x,{load:0,weight:18,pack:0,trade:0,dest:destination,preset:0,msg:initial[0].replace('Guadalajara',namesD[destination]),daysAgo:age});
   publish();choose(index);driver(0);x.rate=price;send();approve();
   docs().forEach((d,i)=>mark(i,true));recordBill(x,false,0,0,null,-age);
-  depart();advanceGPS();reach(true);fund();decide(decision);finish();
+  depart();advanceGPS();reach(true);fund();decide(decision);finish(exampleProof());
   x.expenses=[{label:'Maniobras en destino',amount:expense,date:inDays(1-age)}];
   if(decision===1)recordBill(x,true,0,0,null,1-age);
   if(id===80){
@@ -4484,6 +4642,7 @@ function financeTrip(t,note=''){
  <small>Incluye impuestos de prueba. Los abonos modifican el efectivo y el saldo. La utilidad depende de la venta y los costos registrados.</small></details>
  </section></div></div>
  <div class="partyGrid">${ledgerPanel(t,'in')+ledgerPanel(t,'out')}</div>
+ ${t.pod?podAction('view:'+t.id,'Ver comprobante de entrega','file-check-2'):''}
  <p>La utilidad directa excluye impuestos y gastos generales. El transportista cubre el anticipo al chofer dentro de su tarifa. Las esperas comprobadas se reembolsan por separado.</p>`)
 }
 function financeEvent(t,title,amount){
@@ -4554,6 +4713,265 @@ function accountLink(key,id){
  return group?ledgerButton('account:'+side+':'+id,(side==='in'?'Por cobrar':'Por pagar')+' · '+moneyMx(group.debt),'wallet'):''
 }
 
+// Evidencias privadas por viaje. Las fotos se leen localmente y nunca se envían.
+const podModal=document.createElement('dialog'),podPreview=document.createElement('dialog');
+podModal.id='podModal';podModal.setAttribute('aria-labelledby','podTitle');
+podPreview.id='podPreview';podPreview.setAttribute('aria-label','Vista ampliada de la evidencia');
+document.body.append(podModal,podPreview);
+const podLimit=5,podSize=12*1024*1024;
+const podAction=(action,label,icon='',style='')=>`<button type="button" data-pod="${action}" class="${style}">${ico(icon)}${label}</button>`;
+const podReady=t=>t?.step===6&&[4,5].includes(t.stage);
+const podDraft=()=>({photos:[],recipient:'',note:'',observed:false,strokes:[],signedName:'',typed:false,pending:0,error:''});
+function exampleProof(){
+ return {...podDraft(),sample:true,photos:[{demo:true}],recipient:'Andrea Rivera',note:'Tarimas recibidas con sellos intactos.',typed:true,signedName:'Andrea Rivera'}
+}
+function podShortcut(){
+ const t=trips.find(podReady)||trips.find(t=>t.id===85);
+ if(!t)return '';
+ return `<section class="panel podQuick"><div>${ico('file-check-2')}<div><h2>${t.pod?'Comprobante de entrega':'Entrega del conductor'}</h2><small>${codeFor(t)} · ${namesD[t.dest]} · ${t.pod?'Entregada':'En destino'}</small></div></div>
+ ${podAction('start:'+t.id,t.pod?'Ver acuse':t.podDraft?'Continuar entrega':'Registrar entrega','arrow-right')}</section>`
+}
+function startProof(id=85){
+ const t=trips.find(a=>a.id===id);if(!t)return;
+ x=t;journey('live',2);
+ if(t.pod||podReady(t))openProof(t,true)
+}
+function podMapControls(){
+ if(persona===1||originFleet||modeMap!=='live')return '';
+ if(x.pod)return podAction('view','Ver comprobante','file-check-2','primary')+(persona===0?B('backJourney','Ver cierre'):'');
+ if(podReady(x))return podAction('new',x.podDraft?'Continuar entrega':'Registrar entrega','square-pen','primary');
+ return ''
+}
+const cameraIcon=`<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6.8h4L9 4h6l2 2.8h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>`;
+const demoBox=`<svg role="img" aria-label="Ilustración de carga de ejemplo" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#dce8ec"/><path d="M0 100h240v60H0z" fill="#b4cbce"/><path d="m12 120 69-27 152 32-77 26Z" fill="#94b4b7"/><path d="m58 115 67 18 61-21v12l-61 20-67-18z" fill="#8a5b40"/><path d="m58 51 67 21v61l-67-18z" fill="#d5a26b"/><path d="m125 72 61-21v61l-61 21z" fill="#b98052"/><path d="m58 51 61-22 67 22-61 21z" fill="#f2ca91"/><path d="m84 42 67 22v17l11-4V59L95 38Z" fill="#ffeac6"/><path d="m68 67 28 8v17l-28-8Z" fill="white"/><path d="m73 75 15 4m-15 1 10 3" stroke="#607782" stroke-width="2"/><rect x="10" y="10" width="55" height="21" rx="5" fill="#18374e"/><text x="19" y="25" font-size="12" fill="#fff" font-family="sans-serif">DEMO</text></svg>`;
+const podPicture=(file,i)=>file.demo?demoBox:`<img src="${file.url}" alt="Evidencia de entrega ${i+1}">`;
+function proofPhotos(d,editable){
+ return d.photos.map((file,i)=>`<div class="podThumb"><button type="button" data-pod="zoom:${i}" aria-label="Ampliar evidencia ${i+1}">${podPicture(file,i)}</button>
+ ${editable?`<button type="button" class="podRemove" data-pod="remove:${i}" aria-label="Quitar foto ${i+1}">Quitar</button>`:''}</div>`).join('')
+}
+function penPaths(d){
+ return d.strokes.map(path=>`<path d="M${path.join(' L')}" fill="none" stroke="#163956" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`).join('')
+}
+const signed=d=>d.typed?!!d.signedName.trim()&&fold(d.signedName)===fold(d.recipient):d.strokes.some(points=>points.length>=2);
+function signatureField(d){
+ return `<div class="podHeading"><span>Firma de quien recibe</span>${podAction('type',d.typed?'Dibujar firma':'Usar teclado',d.typed?'square-pen':'')}</div>
+ ${d.typed?`<label for="podSigned">Escribe de nuevo el nombre para firmar en esta demo</label><input id="podSigned" autocomplete="off" maxlength="75" value="${esc(d.signedName)}">`:
+ `<div class="podPad"><svg viewBox="0 0 500 188" id="podInk" role="img" aria-label="Dibuja la firma con el dedo o el mouse. También puedes usar el teclado." preserveAspectRatio="none">${penPaths(d)}</svg><span aria-hidden="true" id="inkHelp" ${d.strokes.length?'hidden':''}>Firma aquí con el dedo</span></div>
+ <div class="penTools">${podAction('undo','Deshacer','rotate-ccw')+podAction('clear','Borrar firma')}</div>`}`
+}
+function syncPen(d){
+ const pad=el('podInk');if(!pad)return;
+ pad.innerHTML=penPaths(d);el('inkHelp').hidden=!!d.strokes.length;
+ for(const b of podModal.querySelectorAll('.penTools button'))b.disabled=!d.strokes.length
+}
+function attachPad(d){
+ const pad=el('podInk');if(!pad)return;
+ syncPen(d);
+ let drawing=null,points=[],line;
+ function point(e){
+  const r=pad.getBoundingClientRect(),scale=(v,max)=>Math.round(Math.max(0,Math.min(v,1))*max);
+  return [scale((e.clientX-r.left)/r.width,500),scale((e.clientY-r.top)/r.height,188)]
+ }
+ function append(e){
+  const result=point(e).join(' ');
+  if(result===points.at(-1))return;
+  points.push(result);line.setAttribute('d','M'+points.join(' L'))
+ }
+ pad.onpointerdown=e=>{
+  if(e.button!==0||drawing!==null)return;
+  e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=e.pointerId;
+  points=[];line=document.createElementNS('http://www.w3.org/2000/svg','path');
+  pad.append(line);append(e);el('inkHelp').hidden=true
+ };
+ pad.onpointermove=e=>{if(drawing===e.pointerId)append(e)};
+ function stop(e){
+  if(drawing!==e.pointerId)return;
+  if(e.type==='pointerup'){
+   append(e);
+   if(points.length>1)d.strokes.push(points)
+  }
+  drawing=null;syncPen(d);updatePod(d)
+ }
+ pad.onpointercancel=pad.onlostpointercapture=pad.onpointerup=stop
+}
+function resetSignature(d){
+ if(d.strokes.length||d.signedName){
+  d.strokes=[];d.signedName='';syncPen(d);
+  if(el('podSigned'))el('podSigned').value='';
+  el('podTip').textContent='Cambió la entrega. Vuelve a firmar antes de confirmar.'
+ }
+}
+function requirements(d){
+ return [d.photos.length>0,!!d.recipient.trim()&&(!d.observed||!!d.note.trim()),signed(d)]
+}
+function updatePod(d){
+ if(!el('podCount'))return;
+ el('podMissing').textContent='';
+ const done=requirements(d);
+ el('podCount').textContent=done.filter(Boolean).length+' de 3';
+ podModal.querySelectorAll('.podNum').forEach((b,i)=>{b.classList.toggle('done',done[i]);b.innerHTML=done[i]?ico('check'):String(i+1)});
+ el('podSubmit').disabled=!!d.pending;
+ el('podError').textContent=d.error;
+ el('photoStatus').textContent=d.pending?'Preparando fotos…':d.photos.length+' de '+podLimit;
+ for(const id of ['podCamera','podGallery'])el(id).disabled=d.photos.length>=podLimit||!!d.pending;
+ el('podExample').hidden=!!(d.photos.length||d.recipient||d.signedName||d.strokes.length||d.note||d.observed||d.pending)
+}
+async function readShots(input,t,d){
+ const files=Array.from(input.files);input.value='';
+ if(!files.length||d.pending)return;
+ const free=podLimit-d.photos.length;
+ d.pending=true;d.error='';updatePod(d);
+ const errors=[];
+ if(files.length>free)errors.push('Se admiten hasta cinco fotos por entrega.');
+ for(const file of files.slice(0,free)){
+  if(t.podDraft!==d)break;
+  if(!/^image\/(jpeg|png|webp|heif|heic|avif)$/i.test(file.type)||file.size>podSize||!file.size){
+   errors.push('Elige una foto compatible de hasta 12 MB.');continue
+  }
+  const url=URL.createObjectURL(file);
+  try{
+   const img=new Image();img.src=url;
+   await img.decode();
+   if(!img.naturalWidth||!img.naturalHeight)throw Error();
+   if(t.podDraft!==d){URL.revokeObjectURL(url);break}
+   if(openPod?.draft===d&&podModal.open)resetSignature(d);
+   else{d.strokes=[];d.signedName=''}
+   d.photos.push({url})
+  }catch{URL.revokeObjectURL(url);errors.push('No se pudo leer la imagen. Prueba con JPG o PNG.')}
+ }
+ d.pending=false;d.error=[...new Set(errors)].join(' ');
+ if(openPod?.draft!==d||!podModal.open)return;
+ el('podPhotos').innerHTML=proofPhotos(d,true);updatePod(d)
+}
+let openPod=null;
+function podHeader(t,title){
+ return `<div class="podTop"><div><div class="eyebrow">${codeFor(t)} · ${namesD[t.dest]}</div><h2 id="podTitle" tabindex="-1">${title}</h2></div>${podAction('close','Cerrar')}</div>`
+}
+function photoInput(id,camera){
+ return `<label class="photoSource" for="${id}">${camera?cameraIcon:ico('plus')}${camera?'Tomar foto':'Galería'}
+ <input type="file" id="${id}" accept="image/*" ${camera?'capture="environment"':'multiple'}></label>`
+}
+function podForm(t,d){
+ return `${podHeader(t,'Registrar entrega')}
+ <form id="podCapture" autocomplete="off" novalidate>
+ <div class="podScroll">
+ <div class="podMeta"><span>${ico('package')} ${esc(clientFor(t))} · ${t.weight} t</span><b>${esc(t.chosen.unit)}</b></div>
+ <div class="podIntro"><p>Solo datos ficticios. Las evidencias quedan en esta pestaña hasta recargar.</p><button type="button" id="podExample" data-pod="example">Usar ejemplo</button></div>
+ <section class="podStep"><div class="podLabel"><b class="podNum">1</b><h3>Fotos de la entrega</h3><small id="photoStatus" role="status"></small></div>
+ <div class="podSources">${photoInput('podCamera',true)+photoInput('podGallery',false)}</div>
+ <div id="podPhotos" class="podPhotos">${proofPhotos(d,true)}</div>
+ <small>Al menos una foto de la carga o del acuse · hasta 12 MB por foto.</small>
+ <div id="podError" role="alert"></div></section>
+ <section class="podStep"><div class="podLabel"><b class="podNum">2</b><h3>Quién recibió</h3></div>
+ <label for="podName">Nombre y apellido</label>
+ <input id="podName" maxlength="75" required value="${esc(d.recipient)}" placeholder="Ej. Andrea Rivera" autocapitalize="words">
+ <label for="podState">Estado de la entrega</label>
+ <select id="podState"><option>Recibida conforme</option><option ${d.observed?'selected':''}>Recibida con observaciones</option></select>
+ <label for="podNote" id="noteLabel">Observaciones${d.observed?'':' (opcional)'}</label>
+ <textarea id="podNote" rows="2" maxlength="360" placeholder="Ej. Una caja llegó abollada" ${d.observed?'required':''}>${esc(d.note)}</textarea></section>
+ <section class="podStep"><div class="podLabel"><b class="podNum">3</b><h3>Firma de recepción</h3></div>
+ <div id="podSignature" tabindex="-1">${signatureField(d)}</div>
+ <p id="podTip" role="status">Pide a quien recibe que revise los datos y firme. Usa una firma ficticia.</p></section>
+ </div>
+ <div class="podFoot"><div role="alert" id="podMissing"></div><div><b id="podCount"></b><button class="podPrimary" type="submit" id="podSubmit">${ico('file-check-2')} Confirmar entrega</button></div></div></form>`
+}
+function podReceipt(t,d,justSaved){
+ return `${podHeader(t,'Comprobante de entrega')}<div class="podScroll">
+ <div class="podSuccess" role="status">${ico('circle-check')}<div><b>${d.observed?'Recibida con observaciones':'Entrega confirmada'}</b><small>${codeFor(t)}-POD · ${timeText(t.events.find(e=>e.title==='Entrega confirmada').t)}</small></div></div>
+ <section class="podStep podSummary">${pair('Cliente',esc(clientFor(t)))+pair('Unidad',esc(t.chosen.unit))+pair('Recibió',esc(d.recipient))}
+ ${d.note?`<p><b>Observaciones</b><br>${esc(d.note)}</p>`:''}</section>
+ <section class="podStep"><h3>Evidencias · ${d.photos.length}</h3><div class="podPhotos">${proofPhotos(d,false)}</div></section>
+ <section class="podStep"><h3>Firma de recepción</h3>
+ ${d.typed?`<div class="podScript">${esc(d.signedName)}</div><small>Firma escrita con teclado · Demo</small>`:`<svg class="podSigned" viewBox="0 0 500 188" role="img" aria-label="Firma de recepción trazada en pantalla">${penPaths(d)}</svg>`}
+ </section>
+ <p>Simulación sin validez legal. Solo Operaciones y Conductor ven el detalle en la demo. Se borra al recargar.</p></div>
+ <div class="podFoot"><div><small>Solo esta sesión</small>${podAction('close',justSaved?'Volver al viaje':'Listo','check','podPrimary')}</div></div>`
+}
+function openProof(t,asDriver=false,justSaved=false){
+ if(!t||!podReady(t)&&!t.pod)return;
+ if(!desk.hidden&&(persona===1||originFleet||modeMap!=='live'))return;
+ const d=t.pod||(t.podDraft??=podDraft());
+ openPod={t,draft:d,asDriver};
+ podModal.innerHTML=t.pod?podReceipt(t,d,justSaved):podForm(t,d);
+ if(!podModal.open)podModal.showModal();
+ el('podTitle').focus({preventScroll:true});
+ if(t.pod)return;
+ updatePod(d);attachPad(d);
+ for(const name of ['podCamera','podGallery'])el(name).onchange=e=>readShots(e.target,t,d);
+ const changed=()=>{
+  const observed=el('podState').selectedIndex===1;
+  d.recipient=el('podName').value;d.note=el('podNote').value;d.observed=observed;
+  el('noteLabel').textContent='Observaciones'+(observed?'':' (opcional)');el('podNote').required=observed;
+  resetSignature(d);updatePod(d)
+ };
+ el('podName').oninput=el('podNote').oninput=el('podState').onchange=changed;
+ bindTyped(d);
+ el('podCapture').onsubmit=e=>{
+  e.preventDefault();
+  if(!podReady(t)||d.pending||t.pod||t!==x||t.podDraft!==d)return;
+  const warn=(msg,id)=>{
+   el('podMissing').textContent=msg;const node=el(id);
+   node.scrollIntoView({block:'center'});node.focus({preventScroll:true})
+  };
+  if(!d.photos.length)return warn('Agrega al menos una foto de la entrega.','podGallery');
+  if(!d.recipient.trim())return warn('Escribe el nombre de quien recibió.','podName');
+  if(d.observed&&!d.note.trim())return warn('Describe la observación de la entrega.','podNote');
+  if(!signed(d))return d.typed?warn('El nombre de la firma debe coincidir con quien recibió.','podSigned'):warn('Falta la firma de recepción.','podSignature');
+  d.recipient=d.recipient.trim();d.note=d.note.trim();d.signedName=d.signedName.trim();
+  finish(d);
+  if(asDriver){
+   journey('live',2);openProof(t,true,true)
+  }else{
+   podModal.close();renderStep()
+  }
+ }
+}
+function bindTyped(d){
+ if(el('podSigned'))el('podSigned').oninput=e=>{d.signedName=e.target.value;updatePod(d)}
+}
+function dismissPod(){
+ if(podPreview.open)podPreview.close();
+ if(podModal.open)podModal.close()
+}
+podModal.addEventListener('close',()=>{
+ if(podModal.open)return;
+ podModal.replaceChildren();openPod=null;
+ if(location.hash==='#entrega')directoryPath(null)
+});
+podPreview.onclose=()=>{if(!podPreview.open)podPreview.replaceChildren()};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-pod]');if(!btn)return;
+ const [action,id]=btn.dataset.pod.split(':');
+ if(action==='start'){stopRecord();return startProof(+id)}
+ if(action==='view'||action==='new')return openProof(id&&desk.hidden?trips.find(t=>t.id===+id):x,!desk.hidden&&persona===2);
+ if(action==='close')return dismissPod();
+ if(action==='shrink')return podPreview.close();
+ if(!openPod||!podModal.open)return;
+ const {t,draft:d,asDriver}=openPod;
+ if(action==='zoom'){
+  podPreview.innerHTML=`<div class="podHeading"><b>Foto ${+id+1} de ${d.photos.length}</b>${podAction('shrink','Cerrar foto')}</div>${podPicture(d.photos[+id],+id)}`;
+  return podPreview.showModal()
+ }
+ if(t.pod)return;
+ switch(action){
+ case 'example':
+  if(!el('podExample').hidden){t.podDraft=exampleProof();openProof(t,asDriver)}
+  return;
+ case 'remove':{
+  const [file]=d.photos.splice(+id,1);if(file.url)URL.revokeObjectURL(file.url);
+  resetSignature(d);d.error='';el('podPhotos').innerHTML=proofPhotos(d,true);break
+ }
+ case 'clear':d.strokes=[];syncPen(d);break;
+ case 'undo':d.strokes.pop();syncPen(d);break;
+ case 'type':
+  d.typed=!d.typed;d.strokes=[];d.signedName='';
+  el('podSignature').innerHTML=signatureField(d);bindTyped(d);attachPad(d);
+  if(d.typed)el('podSigned').focus();else el('podSignature').scrollIntoView({block:'nearest'});
+  break
+ }
+ updatePod(d)
+});
+
 
 seed();seedBills();seedFinances();
 let sourceMode=0, pendingPlan=null, recog=null;
@@ -4589,6 +5007,7 @@ function entrada(cotiza=false){
  </section>
  <aside id="qpanel" hidden class="panel" aria-label="Revisión de propuesta"></aside>
  </div>
+ ${podShortcut()}
  <section class="recents"><div class="qbetween"><h2>Viajes recientes</h2><button type="button" data-hub="home" class="textLink">Ver todos ${ico('arrow-right')}</button></div>${recent(trips,4)}</section>
  </div>`);spotlightCard();if(cotiza)enterMessage()
 }
