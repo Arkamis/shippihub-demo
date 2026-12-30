@@ -2821,6 +2821,91 @@ body:has(.fuelModal[open]){overflow:hidden}
  #hub .historyPage [data-days]{white-space:nowrap}
  .hPages{gap:3px}
 }
+
+/* Propuesta interna de la red privada */
+.planHint{font-size:14px;line-height:1.42;color:#506479}
+#hub.drafting:has(#qForm) :is(.qintro,.qinput,.flowHome,.podShortcut){display:none}
+#hub.drafting:has(#qForm) .qgrid{grid-template-columns:minmax(0,1fr)}
+#hub.drafting:has(#qForm) #qpanel{grid-row:auto;padding:24px 26px}
+#hub.drafting:has(#qForm) .fast{padding-block-start:22px}
+#qForm,.manualPricing{display:grid;min-width:0;gap:16px}
+.qOverview,.aiLine,.aiIntro .qbetween,.qPreference,.aiHeadline,.aiGoalInput,#aiResult{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#qForm h2{font-size:clamp(22px,2.25vw,30px);margin:5px 0 3px;line-height:1.18}
+#qForm .eyebrow{color:#006956;font-size:12px;font-weight:750;letter-spacing:.07em}
+#qForm .qOverview{padding-bottom:16px;border-bottom:1px solid var(--stroke)}
+#qForm .qOverview button{color:var(--green)}
+#qForm small,.aiIntro small,#qForm details p,.manualPricing p,.manualPricing small,.aiIntro p,.aiRisks p,.aiMethod p,#aiWait{font-size:14px;color:#4b6274;line-height:1.46}
+.aiLayout{display:grid;gap:16px 28px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.aiSelection,.aiExposure,.aiNext{display:grid;gap:12px;min-width:0}
+.aiIntro,.aiRisks{display:grid;gap:8px;padding:16px 18px;border-radius:14px}
+.aiIntro{background:#ecf8f4;color:#103b39;border:1px solid #c2e8dc}
+.aiLine strong,.aiIntro .qbetween strong{font-size:14px;color:#006853}
+#hub .aiIntro h3{font-size:20px;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0}
+.aiIntro p{margin:0}
+.aiFacts{font-weight:750;font-size:15px;color:#006b57}
+.qPreference label{font-size:14px}
+#hub .qPreference select{width:auto;border:1px solid #b1d4ca;border-radius:9px;padding:6px 32px 6px 11px;min-height:42px;font:600 15px var(--ui);appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23325068' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat calc(100% - 10px) center}
+#hub #qForm summary,#hub .aiMethod summary{cursor:pointer;color:#076758;font-size:15px;line-height:1.5;padding:10px 0;min-height:44px}
+#hub #qForm fieldset{display:grid;min-width:0;padding:0;border:0;margin:0 0 7px;gap:7px}
+#hub label.aiOption{display:grid;align-items:center;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;padding:12px;border:1px solid #d7e1e6;border-radius:11px;cursor:pointer;background:white}
+#hub label.aiOption:has(:checked){border-color:#087e6a;box-shadow:0 0 0 1px #087e6a inset}
+#hub label.aiOption input[type=radio]{width:18px;min-height:18px;height:18px;accent-color:#007664;margin:0;padding:0}
+.aiOption b,.aiOption small{display:block;overflow-wrap:anywhere}
+.aiOption b{font-size:15px;line-height:1.4}
+#qForm .aiOption small{font-weight:500;font-size:13px;margin-top:3px}
+.aiOption>span:last-child{text-align:right}
+.aiHeadline{background:#103d3d;color:#fff;padding:16px 18px;border-radius:14px}
+.aiHeadline strong{display:block;font-size:clamp(24px,2.35vw,32px);line-height:1.25;letter-spacing:-.04em}
+.aiHeadline span,.aiHeadline label{font-size:14px;font-weight:600;color:#c0eee3}
+.aiGoalInput{flex-wrap:nowrap;justify-content:flex-start;margin-top:4px;gap:6px}
+#hub .aiGoalInput #aiGoal{border-radius:9px;border:1px solid #7caba4;text-align:center;width:80px;background:white;font-size:17px;font-weight:750;min-height:42px;color:#123d3f;padding:6px}
+.aiMath{padding-block:10px;border-bottom:1px solid var(--stroke)}
+.aiMath .cost{font-size:15px}
+.aiMath .cost:last-child{font-weight:750}
+#hub #aiError:not(:empty){color:#a0341f;margin-top:10px;font-size:14px}
+#hub .aiPrice .field{margin:14px 0 10px}
+#hub .aiPrice .field input{font-weight:650;color:#183349;font-size:17px}
+#aiResult{background:#e2f6ec;border-radius:10px;color:#005d4e;padding:12px;gap:4px;font-size:15px}
+#aiResult.below{color:#944409;background:#fff0da}
+#aiWait{margin-top:10px}
+#hub #applyPrice{margin-top:12px;color:#006b5a;width:100%;background:#fff;border-color:#a9cdc5}
+#hub #applyPrice[hidden]{display:none}
+.aiRisks{border:1px solid #eddcc7;background:#fffbf4;gap:6px}
+.aiRisks h3{font-size:17px;margin:0}
+.aiCause{border-top:1px solid #eddfcf;padding-top:9px;margin-top:5px}
+.aiCause b{display:flex;justify-content:space-between;gap:8px;color:#7e430f;font-size:14px}
+.aiCause b span{white-space:nowrap}
+.aiCaution{background:#ffefd6;color:#703809;padding:10px;border-radius:10px;font-size:14px}
+.aiNext{align-content:start}
+.aiMethod p{margin-bottom:10px;overflow-wrap:anywhere}
+#hub .aiNext button{width:100%}
+@media(max-width:880px){
+ #hub.drafting:has(#qForm) #qpanel{padding:16px}
+ .aiLayout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .aiSelection,.aiNext,.aiExposure{gap:6px}
+ .qOverview{gap:3px}
+ #hub #qForm .qOverview{padding-bottom:4px}
+ .aiIntro,.aiRisks,.aiHeadline{padding:14px}
+ #hub .qPreference select{font-size:16px}
+ #hub label.aiOption{padding:10px;gap:8px}
+ #hub #qForm .eyebrow{font-size:11px}
+ .aiOption>span:last-child small{max-width:82px}
+}
+@media(max-width:480px){
+ #hub .aiIntro h3{font-size:18px}
+ .aiLine,.qPreference,.aiIntro .qbetween{gap:5px}
+ .qPreference{width:100%}
+ .aiHeadline{gap:10px}
+ .aiHeadline>div:nth-child(2){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;width:100%}
+ #hub .aiOption>span:nth-child(2){grid-column:2/-1}
+ #hub .aiOption>span:last-child{grid-column:2/-1;display:flex;gap:7px;align-items:center;text-align:left}
+ #hub #qForm .aiOption>span:last-child small{margin-top:0;max-width:none}
+ .aiCause b{flex-wrap:wrap}
+ .aiMath .cost{flex-wrap:wrap}
+}
+#qForm #qTitle:focus{outline:none}
+#hub .manualPricing{padding-top:16px;border-top:1px solid var(--stroke)}
+#hub .aiIntro summary{font-weight:700}
 </style>
 </head>
 <body>
@@ -3668,8 +3753,8 @@ const routeCard=()=>`<section class="panel stack"><h2>Trayecto propuesto</h2>
 <div class="roadline"><div>${origin()}<small>Día 1 · 08:00 · Salida prevista</small></div><div>${x.dest?'Colima · corredor hacia el centro':'Colima · sur de Jalisco'}<small>Revisión de pausas y accesos</small></div><div>${dest()}<small>${timeText(arrival())} · Llegada orientativa</small></div></div>
 <div>${pair('Referencia vial',plan().km+' km')+pair('Tiempo previsto',Math.floor(duration()/60)+' h '+(duration()%60)+' min')}</div>
 ${B('preview','Ver ruta completa','','route')}<small>Trazo para automóvil. Validar con tráfico la ruta apta para el camión. Horarios ilustrativos del centro de México.</small>
-${x.hist?box('Historial de ejemplo · 5 viajes','Demoras de 0, 0, 0, 2 y 24 h. En un viaje hubo que fondear otro día. Ensaya el costo de esa espera.','warn'):box('Sin historial propio','Usamos tiempos y costos de ejemplo. Todavía no hay una predicción para este corredor.')}
-${B('hist',x.hist?'Quitar historial de prueba':'Probar con 5 viajes de ejemplo','quiet','history')}</section>`;
+${x.type==='B'?box('Histórico de la ruta',quoteTraining(x).length+' viajes de prueba en 180 días. La recomendación considera el costo, la puntualidad y las incidencias.'):x.hist?box('Historial de ejemplo · 5 viajes','Demoras de 0, 0, 0, 2 y 24 h. En un viaje hubo que fondear otro día. Ensaya el costo de esa espera.','warn'):box('Sin historial propio','Usamos tiempos y costos de ejemplo. Todavía no hay una predicción para este corredor.')}
+${x.type==='B'?'':B('hist',x.hist?'Quitar historial de prueba':'Probar con 5 viajes de ejemplo','quiet','history')}</section>`;
 const formSelect=(k,l,o,i)=>sel(k,l,['Por confirmar',...o],i+1);
 function requestView(){
  const b=x.type==='B',v=x.parsed;
@@ -3697,16 +3782,18 @@ function requestView(){
  </form>${v&&x.dest>=0?routeCard():`<aside class="panel stack"><h2>Qué revisará el plan</h2>${box('1 · Carga y equipo','Distingue si se contrata toda la unidad o solo una parte y si viaja en contenedor.')}${box('2 · Disponibilidad','Compara a los asociados, el equipo y las habilitaciones del operador.')}${box('3 · Salida y gastos','Identifica controles aduanales y prepara el anticipo de viaje. El despacho requiere confirmación humana.')}</aside>`}</div>`
 }
 function offerPage(){
- const a=x.type==='A';
+ const a=x.type==='A',advice=a?null:quoteOptions(x),best=a?pickBest():advice.ranked[0]?.i;
  return `<div class="grid"><section class="panel stack">
  ${a?'<small>Las ofertas de muestra incluyen la revisión externa de permisos, unidad y pólizas para el viaje.</small>':`<div class="field"><label for="coverTo">Cobertura necesaria hasta el regreso</label><input type="date" required id="coverTo" value="${through(x)}" min="${inDays(0)}" max="2099-12-31"><small>Salida hoy · incluye un día de margen por demora. Ajusta la fecha según la ruta.</small></div>`}
  <div class="lineh spread"><h2>${a?'Propuestas recibidas':'Capacidad de mi red'}</h2>${badge(options().filter(o=>!issue(o)).length+' viables')}</div>
  ${!a?`<small>${client()} · Responsable interno · ${esc(coord(x))}</small>`:''}
  <p>${a?'El cliente elige la oferta. Solo se muestran propuestas ficticias.':'Se comparan las unidades de Mi red con el equipo solicitado. Revisa la carga útil y el espacio disponible.'}</p>
- ${options().map((o,i)=>`<div class="offer ${issue(o)?'bad':''} ${!issue(o)&&i===pickBest()?'top':''}"><div class="spread lineh"><h3>${esc(o.carrier)}</h3><strong>${usd(o.price)}</strong></div>
+ ${a?'':selectionAdvice(x,advice)}
+ ${options().map((o,i)=>`<div class="offer ${issue(o)?'bad':''} ${!issue(o)&&i===best?'top':''}"><div class="spread lineh"><h3>${esc(o.carrier)}</h3><strong>${usd(o.price)}</strong></div>
  <small>${esc(o.unit)} · ${configs[o.equipment]} · ${o.cap} t de capacidad${o.truckId?' · '+measures(ref('trucks',o.truckId)):''}</small>
+ ${advice?.ranked.some(v=>v.i===i)?'<small>'+candidateNote(advice.ranked.find(v=>v.i===i))+'</small>':''}
  ${o.truckId&&!issue(o)&&!crewFromBook(o).some(d=>!deny(d))?badge('Falta un chofer compatible','alert'):''}
- <div class="spread lineh">${issue(o)?badge(issue(o),'alert'):`<span>${i===pickBest()?badge('Menor costo')+' ':''}Lista en ${o.minutes} min</span>${B('choose-'+i,a?'Elegir oferta':'Asignar',i===pickBest()?'primary':'')}`}</div>${a?'':fileLinks(o)}</div>`).join('')}
+ <div class="spread lineh">${issue(o)?badge(issue(o),'alert'):`<span>${i===best?badge(a?'Menor costo':'Recomendada')+' ':''}Lista en ${o.minutes} min</span>${B('choose-'+i,a?'Elegir oferta':'Asignar',i===best?'primary':'')}`}</div>${a?'':fileLinks(o)}</div>`).join('')}
  ${options().length?'':box('Falta equipo en tu red','Registra una unidad con la configuración solicitada.','warn')}
  ${B('newtruck',a?'Simular oferta de un transportista':'Registrar unidad en mi red','','truck')}
  ${a?'':B('addProvider','Registrar transportista','quiet','plus')}
@@ -3755,9 +3842,9 @@ function financials(){
  ${x.mayWait?box('Escenario · un día de espera',`Gastos de ejemplo por ${usd(sum(x.delay))}. La reserva cubre ${usd(Math.min(reserve(),sum(x.delay)))}. Faltarían ${usd(newNeed())} de autorización interna. El cliente debe aprobar cualquier repercusión.`,'warn'):''}`
 }
 function budget(){
- return `<div class="grid"><form class="panel stack"><h2>Anticipo y viáticos del operador</h2>${x.hist?box('Referencias ficticias · 5 viajes','Espera mediana de 0 h, máxima de 24 h. Prueba la reserva contra un día completo. La muestra es demasiado pequeña para inferir probabilidades.'):''}<p>${esc(selectedOp().name)} · ${esc(off().unit)} · ${esc(off().carrier)}</p>
+ return `<div class="grid"><form class="panel stack"><h2>Anticipo y viáticos del operador</h2>${x.type==='A'&&x.hist?box('Referencias ficticias · 5 viajes','Espera mediana de 0 h, máxima de 24 h. Prueba la reserva contra un día completo. La muestra es demasiado pequeña para inferir probabilidades.'):''}<p>${esc(selectedOp().name)} · ${esc(off().unit)} · ${esc(off().carrier)}</p>
  <div class="formrow">${expNames.map((k,i)=>num('cost'+i,k+' (MXN)',x.costs[i],0,50000)).join('')}</div>
- ${x.type==='B'?num('sell','Precio de venta al cliente (MXN)',x.rate,100,500000):box('Oferta elegida',usd(off().price)+' MXN. El transportista prepara los viáticos dentro de su tarifa.')}
+ ${x.type==='B'?manualPricing():box('Oferta elegida',usd(off().price)+' MXN. El transportista prepara los viáticos dentro de su tarifa.')}
  ${check('mayWait','Incluir escenario de espera de 24 horas',x.mayWait)}
  <div class="inlineSum" id="shortFin" aria-live="polite">${compactTotals(false)}</div>
  <div class="end">${B('changeDriver','Volver')+primary('Enviar cotización','send')}</div></form>
@@ -3832,6 +3919,7 @@ function renderStep(top=true){
  const body=[requestView,offerPage,assign,budget,quote,docView,incident,endView][s]();
  showHub(`<div class="hh spread lineh">${heading(ops+'  /  '+folio(),titles[s],s?path()+' · '+desc():label())}${s&&s<6?B('preview','Ver historial','','history'):''}</div>
  <ol style="--part:${(s+1)*12.5}%" class="phase" aria-label="Avance del viaje">${steps.map((n,i)=>`<li ${s===i?'aria-current="step"':''} class="${i<s?'done':''}"><b>${i+1}</b>${n}<span class="cuenta">${i+1} de 8</span></li>`).join('')}</ol>${body}`,top);
+ if(s===3&&!a)bindPrice(x,assignedForecast(x));
  if(s===4)drawMini(x.dest)
 }
 
@@ -4044,7 +4132,7 @@ function controls(ev){
  if(k==='dashboard'||(k==='rapido'&&window.ShipLive))return dashboard();
  if(k==='rapido'||k==='quick')return entrada();
  if(k==='help')return guide();
- if(k==='compose'){if(view!=='rapido'||pendingPlan)return entrada(true);return enterMessage()}
+ if(k==='compose'){if(view!=='rapido'||pendingPlan)entrada(true);else enterMessage();directoryPath('cotizar');return}
  if(k==='home')return showHome();
  if(k==='expense'){x=trips.find(t=>t.id===n);return renderStep()}
  if(k==='fleet'){directoryPath(null);return fleetBack()}
@@ -4060,7 +4148,13 @@ function controls(ev){
  if(k==='newtruck')return x.type==='B'?editRecord('trucks',0,()=>renderStep(),{equipment:kind()}):regTruck();
  if(k==='newdriver')return x.type==='B'?editRecord('crew',0,()=>renderStep(),{provider:off().provider,lic:permit(kind())}):regDriver();
  if(k==='cancelReg')return renderStep();
- if(k==='choose'&&!issue(options()[n]))choose(n);
+ if(k==='choose'&&!issue(options()[n])){
+  choose(n);
+  if(x.type==='B'){
+   const c=assignedForecast(x),rate=c.forecast.known?priceFor(c.cost,quoteTarget(x)):null;
+   x.rate=rate&&rate<=500000?rate:'';x.manualRate=false
+  }
+ }
  if(k==='person'&&!deny(people()[n])){
   if(issue(x.chosen))return err(issue(x.chosen)+' · Cambia o revisa la unidad.');
   driver(n)
@@ -4131,6 +4225,9 @@ function controls(ev){
 document.addEventListener('click',controls);
 root.addEventListener('change',e=>{
  const k=e.target.id,val=+e.target.value;
+ if(k==='qPriority'&&view==='steps'&&x.step===1){
+  x.priority=val;renderStep(false);el('qPriority').focus({preventScroll:true});return
+ }
  if(k==='coverTo'){
   if(!e.target.checkValidity()){e.target.value=through(x);return err('El regreso debe ser hoy o después.')}
   x.coverTo=e.target.value;renderStep(false);el(k).focus({preventScroll:true});return
@@ -4186,13 +4283,15 @@ const isCold=u=>[3,6].includes(u.equipment);
 for(const [name,provider,equipment,cap,state=0] of [
  ['SIE-19',1,6,21],['CED-42',2,6,21],['VAL-08',3,6,14],
  ['SIE-14',1,0,24],['CED-08',2,0,23],['SIE-26',1,1,25],['SIE-32',1,2,12],
- ['SIE-06',1,3,22],['SIE-45',1,4,32],['SIE-09',1,5,20],['VAL-21',3,1,22,1]]){
+ ['SIE-06',1,3,22],['SIE-45',1,4,32],['SIE-09',1,5,20],['VAL-21',3,1,22,1],
+ ['CED-36',2,6,21],['VAL-39',3,6,20],['CED-20',2,0,23],['VAL-54',3,0,24],['VAL-12',3,2,12]]){
  const [l,w,h]=sizes[equipment];
  book.trucks.push({id:book.trucks.length+1,name,provider,equipment,cap,l,w,h,state,plates:'DEMO-'+name,boxId:equipment===2?'':'REM-'+name,gps:['Wialon','Samsara','Geotab'][provider-1],price:'',mins:[45,15,90][provider-1],cold:-22})
 }
 for(const [name,provider,lic,state=0,days=260] of [
  ['María Vega',1,0],['Raúl Soto',1,2],['Luis Torres',1,1],['Ana Solís',1,0,1],
- ['Omar Luna',2,0],['Alan López',3,0],['Elena Cruz',3,0,0,-5]]){
+ ['Omar Luna',2,0],['Alan López',3,0],['Elena Cruz',3,0,0,-5],
+ ['Nora Pineda',1,0],['Diego Montes',2,0]]){
  book.crew.push({id:book.crew.length+1,name,provider,lic,state,expires:inDays(days),rested:true})
 }
 function reserved(key,r,exclude){
@@ -4292,8 +4391,8 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
@@ -4305,6 +4404,12 @@ function openFromLink(){
   const t=trips.find(v=>v.step>=5&&v.id===+detail[2]);
   if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
   return true
+ }
+ if(location.hash==='#cotizar'||location.hash==='#recomendacion'){
+  const preview=location.hash==='#recomendacion';
+  entrada(!preview);
+  if(preview)qSetup();
+  directoryPath(preview?'recomendacion':'cotizar');return true
  }
  if(location.hash==='#historico'){historyPage();return true}
  if(location.hash==='#dashboard'){dashboard();return true}
@@ -6352,9 +6457,10 @@ const demoHistory=(()=>{
     }
     // Hay incidencias que se resuelven sin afectar la cita de entrega.
     const delay=causes.length&&rand(10)<7?(rand(24)+1)*15:0;
-    const cost=Math.round(sales*(100-spec[3]+rand(13)-6+[0,2,-2][provider-1])/1000)*10+
-     causes.length*(550+rand(24)*100)+delay*5;
-    list.push({code:'H-'+date.slice(2).replaceAll('-','')+'-'+(j+1),date,client,provider,route:historyRouteName(spec),sales,cost,delay,causes})
+    const contracted=Math.round(sales*(100-spec[3]+rand(13)-6+[0,2,-2][provider-1])/1000)*10;
+    const overrun=causes.length*(550+rand(24)*100)+delay*5;
+    const cost=contracted+overrun;
+    list.push({code:'H-'+date.slice(2).replaceAll('-','')+'-'+(j+1),date,client,provider,route:historyRouteName(spec),sales,cost,overrun,delay,causes})
    }
   }
   return list
@@ -6367,11 +6473,13 @@ const demoHistory=(()=>{
 function historyRows(){
  const closed=privateTrips().filter(t=>t.step===7).map(t=>{
   const {sales,cost}=outcome(t);
+  // Solo el costo sin recuperar se usa como ejemplo de desviación.
+  const overrun=pesos(Math.max(0,cost-t.chosen.price-(t.pass===1?t.extra:0)));
   const waited=t.events.some(e=>e.title==='Espera confirmada');
   const causes=waited?[causeNames[0]]:[];
   if(t.pod?.observed)causes.push('Observación de entrega');
   return {code:codeFor(t),date:t.closedOn,client:t.clientId,provider:t.chosen.provider,
-   route:historyRouteName(['Manzanillo',namesD[t.dest]]),sales,cost,delay:waited?1440:0,causes}
+   route:historyRouteName(['Manzanillo',namesD[t.dest]]),sales,cost,overrun,delay:waited?1440:0,causes}
  });
  return closed.concat(demoHistory()).sort((a,b)=>b.date.localeCompare(a.date))
 }
@@ -6602,6 +6710,243 @@ root.addEventListener('click',e=>{
  }
 });
 
+// Modelo local de vecinos más cercanos (k-NN). Los resultados del viaje
+// nunca intervienen en la distancia. No hay envíos a servicios externos.
+const quoteModel={limit:25,minimum:10,clientPenalty:60};
+const quoteModes=['Equilibrio','Puntualidad','Menor costo'];
+const mitigation={
+ 'Espera en destino':'Confirma el andén y las horas libres antes de salir.',
+ 'Tráfico en carretera':'Revisa el corredor con Tráfico y deja holgura para la cita.',
+ 'Revisión documental':'Valida los documentos de la carga antes de programar la salida.',
+ 'Falla mecánica':'Confirma la revisión de la unidad y una opción de respaldo.',
+ 'Desvío por obras':'Verifica restricciones y rutas alternas aptas para la unidad.',
+ 'Observación de entrega':'Acuerda el conteo y las evidencias con quien recibe.'
+};
+function quoteTraining(t){
+ const lane=historyRouteName(['Manzanillo',namesD[t.dest]]),today=inDays(0);
+ return historyRows().filter(r=>r.route===lane&&Number.isFinite(r.overrun)&&r.overrun>=0)
+  .map(r=>({...r,age:dayGap(r.date,today)}))
+  .filter(r=>r.age>=0&&r.age<historyDays)
+}
+function predictQuote(rows,client,provider){
+ const {minimum,limit,clientPenalty}=quoteModel;
+ const own=rows.filter(r=>r.provider===provider),pooled=own.length<minimum;
+ const cohort=pooled?rows:own;
+ if(cohort.length<minimum)return {pooled:true,known:false,n:cohort.length,own:own.length,available:rows.length,risks:[]};
+ const distance=r=>r.age+(r.client===client?0:clientPenalty);
+ const neighbors=cohort.slice().sort((a,b)=>distance(a)-distance(b)||a.age-b.age).slice(0,limit);
+ const n=neighbors.length,counts=new Map(),lateMinutes=[];
+ for(const r of neighbors){
+  for(const cause of new Set(r.causes))counts.set(cause,(counts.get(cause)||0)+1);
+  if(r.delay>0)lateMinutes.push(r.delay)
+ }
+ const risks=[...counts].map(([label,count])=>({label,count})).sort((a,b)=>b.count-a.count);
+ const affected=neighbors.filter(r=>r.causes.length).length;
+ return {known:true,pooled,own:own.length,available:cohort.length,n,risks,affected,
+  same:neighbors.filter(r=>r.client===client).length,
+  ontime:(n-lateMinutes.length)/n,frequency:affected/n,
+  delay:lateMinutes.length?Math.round(sum(lateMinutes)/lateMinutes.length):0,
+  allowance:Math.ceil(sumMoney(neighbors,r=>r.overrun)/n),
+  codes:neighbors.map(v=>v.code)}
+}
+// Se calcula sobre la venta antes de impuestos y se redondea hacia arriba.
+// No se duplican el anticipo del operador ni el fondo de efectivo no utilizado.
+function priceFor(cost,target){
+ if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(target)||target<0||target>=100)return null;
+ return Math.ceil(Math.round(cost*100)/(100-target)/100)*100
+}
+function evaluateOffer(offer,forecast){
+ const cost=pesos(Number(offer.price)+(forecast.allowance||0));
+ return {offer,forecast,cost}
+}
+function rankOffers(candidates,mode){
+ if(!candidates.length)return [];
+ const floor=Math.min(...candidates.map(v=>v.cost));
+ function score(v){
+  const f=v.forecast;
+  if(mode===2||!f.known)return v.cost/floor;
+  if(mode===1)return 1-f.ontime;
+  return .5*(v.cost/floor-1)+.35*(1-f.ontime)+.15*f.frequency
+ }
+ return candidates.slice().sort((a,b)=>score(a)-score(b)||a.cost-b.cost||a.offer.minutes-b.offer.minutes||a.i-b.i)
+}
+function quoteOptions(t){
+ const rows=quoteTraining(t),candidates=[],excluded=[],memo=new Map();
+ for(const [i,offer] of options().entries()){
+  const problem=issue(offer);
+  const crew=problem?[]:crewFromBook(offer);
+  const driverIndex=crew.findIndex(op=>!deny(op));
+  if(problem||driverIndex<0){
+   excluded.push({i,offer,reason:problem||'Sin chofer habilitado y disponible'});continue
+  }
+  if(!memo.has(offer.provider))memo.set(offer.provider,predictQuote(rows,t.clientId,offer.provider));
+  candidates.push({...evaluateOffer(offer,memo.get(offer.provider)),i,driverIndex,op:crew[driverIndex]})
+ }
+ return {ranked:rankOffers(candidates,t.priority||0),excluded,routeCount:rows.length}
+}
+function assignedForecast(t){
+ return evaluateOffer(t.chosen,predictQuote(quoteTraining(t),t.clientId,t.chosen.provider))
+}
+
+// Vista interna del intermediario. Al cliente solo le llega el precio revisado.
+const quoteTarget=t=>t.goal??15;
+function priorityPicker(t){
+ return `<div class="qPreference"><label for="qPriority">Priorizar</label>
+ <select id="qPriority">${quoteModes.map((v,i)=>`<option value="${i}" ${(t.priority||0)===i?'selected':''}>${v}</option>`).join('')}</select></div>`
+}
+function candidateNote(c){
+ const f=c.forecast;
+ if(!f.known)return 'Sin muestra suficiente para estimar';
+ return (f.pooled?'Referencia de ruta · ':'')+historyPercent(f.ontime)+' a tiempo · '+f.affected+' de '+f.n+' con incidencias'
+}
+function modelExplanation(t,c){
+ const f=c.forecast;
+ const intro=[
+  'Equilibrio pondera el sobrecosto frente a la opción más económica (50 %), el riesgo de demora (35 %) y la frecuencia de incidencias (15 %).',
+  'Puntualidad favorece a quien tiene más entregas a tiempo. En empate se elige el menor costo previsto.',
+  'Menor costo compara la compra y los imprevistos previstos, no solo la tarifa.'
+ ][t.priority||0];
+ return `<details class="aiMethod"><summary>Cómo se calcula</summary>
+ <p>${intro} Solo se recomiendan unidades con capacidad, disponibilidad, expediente y chofer compatibles.</p>
+ <p>El modelo local de vecinos más cercanos (k-NN) busca hasta 25 viajes de la ruta en los últimos 180 días. Da prioridad al mismo cliente, equivalente a 60 días de cercanía. Si hay menos de 10 viajes del transportista, usa la ruta completa. Con menos de 10 en la ruta se omite la predicción.</p>
+ ${f.known?`<p>Usamos ${f.n} de ${f.available} viajes de ${f.pooled?'esta ruta':'esta ruta y transportista'}. ${f.same} corresponden a este cliente. El histórico agrupa tipos de carga y usa datos ficticios. Los filtros de la pantalla Histórico no cambian esta muestra.</p>
+ <p>Los imprevistos son el costo extra promedio sin recuperar, incluidos los viajes sin extras. El precio divide el costo previsto entre 1 menos el margen objetivo y redondea hacia arriba a centenas de pesos. No incluye gastos generales, ISR ni IVA.</p>
+ <details><summary>Folios de referencia</summary><p>${f.codes.map(esc).join(' · ')}</p></details>`:''}
+ </details>`
+}
+function riskBlock(f){
+ if(!f.known)return `<div class="aiCaution"><b>Faltan viajes comparables</b><p>Solo hay ${f.n} registros en la ruta. Confirma costos y condiciones antes de cotizar.</p></div>`;
+ return `<section class="aiRisks"><h3>Posibles contratiempos</h3>
+ ${f.pooled?`<div class="aiCaution">Este transportista tiene ${f.own} viajes en la ruta. Usamos otros transportistas del corredor como referencia.</div>`:''}
+ <p>${f.affected} de ${f.n} viajes con incidencias${f.delay?' · Retraso medio de '+(f.delay>=60?Math.floor(f.delay/60)+' h ':'')+(f.delay%60?f.delay%60+' min':'')+' en entregas tardías':''}</p>
+ ${f.risks.slice(0,2).map(r=>`<div class="aiCause"><b>${esc(r.label)} <span>${r.count} de ${f.n}</span></b><p>${esc(mitigation[r.label]||'Confirma las condiciones antes de salir.')}</p></div>`).join('')||'<p>Sin incidencias registradas en la muestra. Pueden surgir imprevistos.</p>'}
+ </section>`
+}
+function advicePrice(t,c,quick){
+ const f=c.forecast,field=quick?'qPrice':'sell';
+ return `<section class="aiPrice" data-field="${field}">
+ <div class="aiHeadline"><div><span>Precio sugerido · sin IVA</span><strong id="aiAmount"></strong></div>
+ <div><label for="aiGoal">Margen objetivo</label><div class="aiGoalInput"><input type="number" step=".1" min="0" max="60" required inputmode="decimal" id="aiGoal" value="${quoteTarget(t)}" aria-describedby="aiError"><span>%</span></div></div></div>
+ <p role="alert" id="aiError"></p>
+ <div class="aiMath">${pair('Compra de transporte',amountText(c.offer.price))+
+ pair('Imprevistos estimados',f.known?amountText(f.allowance):'Sin estimación')+
+ pair('Costo previsto',f.known?amountText(c.cost):'Por confirmar')}</div>
+ ${num(field,'Precio al cliente en MXN',t.rate,Math.ceil(c.offer.price),500000)}
+ <div id="aiResult" role="status"><span id="aiMarginTitle"></span><b id="qProfit"></b></div>
+ <div id="aiWait"></div>
+ <button type="button" id="applyPrice" hidden>Usar precio sugerido</button>
+ </section>`
+}
+function bindPrice(t,c){
+ const container=el('aiAmount')?.closest('.aiPrice');if(!container)return;
+ const goal=el('aiGoal'),price=el(container.dataset.field),apply=el('applyPrice');
+ const quick=price.id==='qPrice',f=c.forecast;
+ let suggested;
+ function show(){
+  const good=goal.validity.valid,rate=price.valueAsNumber,valid=price.validity.valid;
+  suggested=good&&f.known?priceFor(c.cost,goal.valueAsNumber):null;
+  const above=suggested>Number(price.max);
+  el('aiAmount').textContent=suggested?amountText(suggested):'Por revisar';
+  el('aiError').textContent=!good?'Elige un margen de 0 a 60 % con un decimal como máximo.':above?'La sugerencia supera el límite de $500,000 de la demo. Ajusta el objetivo o revisa la compra.':'';
+  apply.hidden=!suggested||above||suggested===rate;
+  const miss=valid&&good&&f.known&&rate*(100-goal.valueAsNumber)<c.cost*100-0.0001;
+  el('aiResult').classList.toggle('below',!valid||miss||!f.known);
+  el('aiMarginTitle').textContent=!valid?'Revisa el precio':!f.known?'Margen antes de imprevistos':miss?'Por debajo del objetivo':'Utilidad y margen previstos';
+  el('qProfit').textContent=valid?marginLabel(rate,c.cost):'Mínimo '+amountText(c.offer.price);
+  el('aiWait').textContent=valid?'Si absorbes '+amountText(sum(t.delay))+' por 24 h de espera en lugar del extra previsto, quedarían '+marginLabel(rate,c.offer.price+sum(t.delay))+'.':'';
+  if(!quick&&el('fin')){
+   el('fin').innerHTML=financials();el('shortFin').innerHTML=compactTotals(false)
+  }
+ }
+ function setPrice(n){t.rate=n;price.value=n;show()}
+ price.oninput=()=>{t.manualRate=true;t.rate=Number(price.value);show()};
+ goal.oninput=()=>{
+  if(goal.validity.valid)t.goal=goal.valueAsNumber;
+  show();
+  if(!t.manualRate&&suggested&&suggested<=Number(price.max))setPrice(suggested)
+ };
+ apply.onclick=()=>{if(suggested&&!apply.hidden){t.manualRate=false;setPrice(suggested);price.focus({preventScroll:true})}};
+ show()
+}
+function manualPricing(){
+ const c=assignedForecast(x);
+ return `<div class="manualPricing"><h3>Recomendación de IA · Simulación</h3>
+ <p>${candidateNote(c)}</p>${advicePrice(x,c,false)+riskBlock(c.forecast)+modelExplanation(x,c)}</div>`
+}
+function selectionAdvice(t,info){
+ const best=info.ranked[0];
+ return `<section class="aiIntro"><div class="qbetween"><strong>Recomendación de IA</strong>${priorityPicker(t)}</div>
+ ${best?`<h3>${esc(best.offer.carrier)} · ${esc(best.offer.unit)}</h3>
+ <p>${candidateNote(best)}</p>
+ <small>${best.forecast.known?'Venta sugerida de '+amountText(priceFor(best.cost,quoteTarget(t)))+' para un margen de '+quoteTarget(t)+' %.':'Referencia solo de compra.'} Datos ficticios.</small>
+ ${modelExplanation(t,best)}`:'<p>Sin combinación disponible de unidad y chofer. Revisa las restricciones para poder asignar.</p>'}</section>`
+}
+
+function choiceReason(best,ranked,mode){
+ if(ranked.length===1)return 'Es la única unidad con equipo, documentación y chofer disponibles.';
+ const cheap=rankOffers(ranked,2)[0],reliable=rankOffers(ranked,1)[0];
+ if(!best.forecast.known)return 'Sin datos suficientes de la ruta. Se eligió la menor compra disponible.';
+ if(mode===2)return 'Tiene el menor costo previsto con los imprevistos incluidos.';
+ if(mode===1&&best!==cheap)return `Su puntualidad supera a ${esc(cheap.offer.carrier)} por ${Math.round(100*(best.forecast.ontime-cheap.forecast.ontime))} puntos porcentuales. Cuesta ${amountText(pesos(best.cost-cheap.cost))} más de lo previsto para esa opción.`;
+ if(mode===1)return 'Tiene la mejor puntualidad estimada y el menor costo previsto.';
+ if(best===cheap&&best===reliable)return 'Combina el menor costo previsto con la mejor puntualidad estimada.';
+ if(best===cheap)return `Ahorras ${amountText(pesos(reliable.cost-best.cost))} frente a ${esc(reliable.offer.carrier)}, que registró ${historyPercent(reliable.forecast.ontime)} de entregas a tiempo.`;
+ const diff=best.cost-cheap.cost;
+ return `Cuesta ${amountText(diff)} más que ${esc(cheap.offer.carrier)} con imprevistos, pero reduce el riesgo estimado en la comparación.`
+}
+function showPlanProposal(t,choice){
+ const prev=x;x=t;
+ try{
+  const {ranked,excluded}=quoteOptions(t),best=ranked[0];
+  if(!best)return qPlaceholder();
+  const c=ranked.find(v=>v.i===choice)||best;
+  t.offer=c.i;t.confirmed=true;
+  const prior=t.rate;initialBudget();t.driver=c.driverIndex;
+  const suggested=c.forecast.known?priceFor(c.cost,quoteTarget(t)):null;
+  t.rate=t.manualRate?prior:(suggested&&suggested<=500000?suggested:'');
+  const comparisonOpen=el('compareCarriers')?.open??(innerWidth>800);
+  const row=v=>`<label class="aiOption" for="aiTruck-${v.i}"><input id="aiTruck-${v.i}" type="radio" name="aiTruck" value="${v.i}" ${v===c?'checked':''}>
+   <span><b>${esc(v.offer.carrier)} · ${esc(v.offer.unit)}</b><small>${candidateNote(v)}</small></span>
+   <span><b>${amountText(v.cost)}</b><small>${v.forecast.known?'Costo previsto':'Compra'}</small></span></label>`;
+  el('qpanel').innerHTML=`<form id="qForm" aria-labelledby="qTitle">
+  <div class="qOverview"><div><div class="eyebrow">Cotización interna · IA local · Datos ficticios</div>
+  <h2 id="qTitle" tabindex="-1">${path()}</h2><p>${client()} · ${desc()}</p>
+  <small>Día 1 · 08:00 a ${tm(arrival())} · ${plan().km} km de referencia</small></div>
+  ${qBtn('edit','Editar pedido','square-pen','naked')}</div>
+  <div class="aiLayout">
+  <div class="aiSelection">
+   <div class="aiIntro">
+    <div class="aiLine"><strong>${best===c?'Recomendación de IA':'Tu selección'}</strong>${priorityPicker(t)}</div>
+    <h3>${esc(c.offer.carrier)} · ${esc(c.offer.unit)}</h3>
+    <p>${esc(c.op.name)} · ${configs[kind()]} · ${c.offer.cap}&nbsp;t</p>
+    <div class="aiFacts">${candidateNote(c)}</div>
+    <p>${best===c?choiceReason(best,ranked,t.priority):'La recomendación sigue siendo '+esc(best.offer.carrier)+' · '+esc(best.offer.unit)+'. Se recalcularon los riesgos y el costo para tu selección.'}</p>
+   </div>
+   <details id="compareCarriers" ${comparisonOpen?'open':''}><summary>Comparar unidades disponibles (${ranked.length})</summary>
+   <fieldset><legend class="vh">Elegir unidad y transportista</legend>${ranked.map(row).join('')}</fieldset>
+   <small>${excluded.length?excluded.length+' unidades descartadas por requisitos del viaje. Revisa los motivos en el plan manual.':'Todas cumplen con los requisitos revisados.'}</small></details>
+  </div>
+  <div class="aiFinancial">${advicePrice(t,c,true)}</div>
+  <div class="aiExposure">${riskBlock(c.forecast)}${modelExplanation(t,c)}</div>
+  <div class="aiNext">
+   <details><summary>${docs().length} revisiones para la salida</summary><p>${docs().map(d=>d[0]).join(' · ')}. La cotización no autoriza el despacho.</p>
+   <p>Anticipo al operador de ${amountText(advance())} incluido en la compra. Chofer con licencia ${drivers[c.op.lic]}.</p></details>
+   <small>La vista del cliente oculta compra, riesgos internos y margen. No se enviará nada.</small>
+   ${qBtn('review','Ver como cliente','','primary')+qBtn('manual','Ajustar plan y asignación','sliders-horizontal','naked')}</div>
+  </div></form>`;
+  const form=el('qForm');
+  form.onsubmit=e=>e.preventDefault();
+  bindPrice(t,c);
+  form.onchange=e=>{
+   const node=e.target;
+   if(node.id!=='qPriority'&&node.name!=='aiTruck')return;
+   if(node.id==='qPriority')t.priority=+node.value;
+   showPlanProposal(t,node.name==='aiTruck'?+node.value:undefined);
+   el(node.id)?.focus({preventScroll:true})
+  }
+ }finally{x=prev}
+}
+
 
 seed();seedBills();seedFinances();sampleCosts();
 let sourceMode=0, pendingPlan=null, recog=null;
@@ -6629,6 +6974,7 @@ function entrada(cotiza=false){
  <section class="panel qinput" id="composeCard">
  <div class="qbetween"><h2>${ico('zap')} Cotización rápida</h2>${B('newB','Plan manual','textLink','sliders-horizontal')}</div>
  <div role="group" aria-label="Cómo recibiste el pedido" class="qmodes">${modeLabels.map((v,i)=>`<button type="button" aria-pressed="${i===sourceMode}" data-fast="mode${i}">${ico(['message-square','mail','mic'][i])}${v}</button>`).join('')}</div>
+ <p class="planHint">La IA local compara transportistas, revisa contratiempos y calcula una tarifa con el margen que elijas.</p>
  <div class="entryArea">
  <div class="qbetween"><label for="rawQ">${['Mensaje del cliente','Contenido del correo','Transcripción editable'][sourceMode]}</label>${qBtn('example','Ejemplo','rotate-ccw','naked')}</div>
  <textarea rows="5" id="rawQ" name="rawQ" maxlength="800" spellcheck="false" placeholder="Escribe o pega un pedido de prueba">${esc(memory[sourceMode])}</textarea></div>
@@ -6685,26 +7031,14 @@ function qSetup(){
  if(!m||!v||+m[1]<1||!Number(v[1].replace(',','.')))missing.push('tarimas y volumen en m³');
  else{x.pallets=Number(m[1]);x.volume=Number(v[1].replace(',','.'))}
  }
- if(pickBest(true)===undefined)missing.push('unidad y chofer disponibles en Mi red');
+ if(!missing.length&&!quoteOptions(x).ranked.length)missing.push('unidad y chofer disponibles en Mi red');
  pendingPlan=x;x=prev;
  if(missing.length){
  el('qpanel').innerHTML=`<div class="qpreview">${qBtn('edit','Editar pedido','arrow-left','naked')}<span class="eyebrow">Revisión necesaria</span><h2 id="qTitle" tabindex="-1">Antes de dar precio</h2><p>Este atajo necesita confirmar algunos datos. Corrige el pedido o continúa con la revisión manual.</p><ul class="missingQ">${missing.map(s=>'<li>'+s+'</li>').join('')}</ul>${qBtn('manual','Revisar en el formulario','list-checks','primary')}<small>El piloto reconoce nombres del catálogo y un horario fijo. No se envió ninguna propuesta.</small></div>`;
  }else{
- x=pendingPlan;x.offer=pickBest(true);initialBudget();x.driver=people().findIndex(op=>!deny(op));x.confirmed=true;
- const price=x.rate;
- el('qpanel').innerHTML=`<form id="qForm" class="qpreview" aria-labelledby="qTitle">
- <div class="qbetween">${qBtn('edit','Editar pedido','arrow-left','naked')}${badge('Borrador interno')}</div>
- <div><h2 id="qTitle" tabindex="-1">${path()}</h2><p>${client()} · ${desc()}</p><small>Día 1 · 08:00 → ${tm(arrival())} · Referencia vial de ${plan().km} km</small></div>
- <div class="qpicked"><b>${esc(off().carrier)} · ${esc(off().unit)}</b><small>${configs[kind()]} · ${off().cap} t disponibles</small><small>${esc(people()[x.driver].name)} · ${drivers[people()[x.driver].lic]}</small></div>
- <div>${pair('Compra de transporte',usd(off().price))+pair('Anticipo incluido',usd(advance()))}
- ${num('qPrice','Precio al cliente en MXN',price,off().price)}
- <div class="qprofit"><span>Margen bruto previsto</span><b id="qProfit">${marginLabel(price,off().price)}</b></div></div>
- <details><summary>${docs().length} revisiones para la salida</summary><p>${docs().map(d=>d[0]).join(' · ')}. La cotización no autoriza el despacho.</p></details>
- <small>La vista del cliente oculta costos y margen. No se enviará nada.</small>
- ${qBtn('review','Ver como cliente','arrow-right','primary')+qBtn('manual','Ajustar plan y asignación','sliders-horizontal','naked')}
- </form>`;x=prev;el('qForm').onsubmit=e=>e.preventDefault();
+ showPlanProposal(pendingPlan);
  }
- focusPlan();
+ focusPlan();if(el('qForm'))directoryPath('cotizar')
 }
 function quoteDraft(manual){
  if(!pendingPlan)return;
@@ -6713,7 +7047,7 @@ function quoteDraft(manual){
  x=pendingPlan;x.id=++seq;trips.push(x);pendingPlan=null;
  if(manual){x.step=0;x.confirmed=false;return renderStep()}
  let rate=+el('qPrice').value;
- const assignedIndex=x.driver;if(issue(off())||deny(people()[assignedIndex])){x.step=1;renderStep();return err('Revisa los expedientes antes de asignar.')}publish();choose(x.offer);driver(assignedIndex);x.rate=rate;send();renderStep()
+ const assignedIndex=x.driver;if(!people()[assignedIndex]||issue(off())||deny(people()[assignedIndex])){x.step=1;renderStep();return err('Revisa los expedientes antes de asignar.')}publish();choose(x.offer);driver(assignedIndex);x.rate=rate;send();renderStep()
 }
 function dictar(){
  if(!speechEngine)return;
@@ -6742,10 +7076,10 @@ root.addEventListener('click',e=>{
 });
 root.addEventListener('input',e=>{
  if(e.target.id==='rawQ'){e.target.setCustomValidity('');memory[sourceMode]=e.target.value;if(pendingPlan)qPlaceholder()}
- if(e.target.id==='qPrice'){el('qProfit').textContent=e.target.validity.valid?marginLabel(+e.target.value,offForPending()):'Revisa el precio'}
+
 });
 function marginLabel(rate,buy){return usd(rate-buy)+' · '+((rate-buy)/rate*100).toFixed(1)+'%'}
-function offForPending(){let previous=x;x=pendingPlan;let n=off().price;x=previous;return n}
+
 document.addEventListener('click',e=>{if(e.target.closest('[data-hub],[data-flow]'))stopRecord()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRecord()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#htitle')return;stopRecord();if(!openFromLink()&&!location.hash)entrada()});
