@@ -1783,6 +1783,195 @@ button:active{box-shadow:inset 0 1px 6px #14364810}
  .clientRoute .pMark.start:not(.far) span{top:50%;left:auto;right:calc(100% + 3px);font-size:10px;padding-inline:3px;transform:translateY(-50%)}
 }
 
+
+/* Administración de la red privada */
+#hub .shortMap{display:none}
+#hub nav button{white-space:nowrap}
+#hub .net{padding-bottom:8px}
+#hub .net .hh{margin-bottom:22px}
+#hub .net .privateNote,.netName,.netLabel,.netModalTitle,.netActions,.dirAction button,.dirInline,.dirCount,#netEditor button,#netEditor .chk{display:flex;align-items:center;gap:8px}
+#hub .privateNote{color:var(--muted);font-weight:550;font-size:13px}
+#hub .privateNote .ic{width:15px;height:15px}
+#hub .dirTabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+#hub .dirTabs button{min-height:48px;flex:1 0 auto;border-color:var(--stroke);background:white;padding-inline:15px;gap:10px;font-size:14px;color:#425872;box-shadow:var(--lift)}
+#hub .dirTabs button:hover{background:#eef8f5;border-color:#accabe}
+#hub .dirTabs b{font-size:12px;font-weight:700;padding:2px 7px;min-width:24px;border-radius:7px;background:#edf2f7;color:#566981}
+#hub .dirTabs button[aria-pressed=true]{color:white;background:#143249;border-color:#143249}
+#hub .dirTabs button[aria-pressed=true] .ic{color:#82e6d0}
+#hub .dirTabs button[aria-pressed=true] b{background:#ffffff21;color:white}
+#hub .netBody{padding:0;--gutter:24px}
+#hub .netTitle{padding:22px var(--gutter) 16px;gap:18px}
+#hub .netTitle h2{font-size:21px}
+#hub .netTitle p{font-size:14px;margin-top:4px;max-width:77ch}
+#hub .netTitle button{flex-shrink:0}
+#hub .dirSearch{padding:0 var(--gutter);display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#hub .dirSearch .findTrip{min-width:min(18rem,100%);max-width:100%}
+#hub .dirSearch .field{min-width:155px;max-width:100%}
+#hub .dirSearch select,#hub .dirSearch input{font-size:14px;border-color:#cbd6e1}
+#hub .dirSearch .field label{font-size:13px}
+#hub .dirSearch .field:has(#dirOwner){max-width:min(260px,100%)}
+#hub .dirCount{padding-inline:var(--gutter);min-height:46px;justify-content:space-between}
+#hub #dsaved:not(:empty){padding:12px 16px;margin:0 var(--gutter) 16px;color:#055844;font-weight:600;border-radius:10px;background:#e3f7ef;overflow-wrap:anywhere}
+.dirRows{container-type:inline-size;overflow:auto;max-block-size:min(68dvh,770px);border-radius:0 0 17px 17px;scroll-padding-block-start:50px}
+.dirTable{border-collapse:separate;border-spacing:0;width:100%;text-align:left;color:#384e66;font-size:14px}
+.dirTable :is(td,th){padding:12px 13px;border-block-start:1px solid var(--stroke);overflow-wrap:anywhere;text-align:start}
+.dirTable :is(td,th):first-child{padding-inline-start:var(--gutter)}
+.dirTable :is(td,th):last-child{padding-inline-end:var(--gutter)}
+.dirTable thead{position:sticky;inset-block-start:0;z-index:2}
+.dirTable thead th{background:#f6f8fb;font-size:12px;white-space:nowrap;font-weight:650;color:#52647c}
+.dirTable tbody th{position:sticky;inset-inline-start:0;background:white;min-inline-size:144px}
+.dirTable tbody tr:is(:hover,:focus-within) :is(th,td){background:#f5fbfa}
+.dirTable .netName{gap:12px;text-align:left;line-height:1.35}
+.netName>div{min-width:0}
+.netIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#e4f6f0;color:#006357;font-size:12px;font-weight:750}
+.dirTable tr:nth-child(3n+2) .netIcon{color:#365790;background:#e8f1fd}
+.dirTable tr:nth-child(3n+3) .netIcon{color:#675092;background:#f1ecfc}
+#hub .netName button{background:none;border:0;font-size:14px;padding:0;text-align:left;justify-content:start;overflow-wrap:anywhere;color:var(--deep);font-weight:750;min-height:26px}
+#hub .netName button:hover{text-decoration:underline;color:var(--green)}
+.netName small{display:block;font-weight:500;font-size:12px;color:#5a6f84;overflow-wrap:anywhere}
+.dirTable .stateTag{display:inline-flex;white-space:nowrap}
+.dirTable .dirAction{white-space:nowrap}
+#hub .dirAction button{display:inline-flex;min-height:44px;color:var(--green);background:none;padding:6px 9px;border:0;font-size:13px;gap:6px}
+#hub .dirAction button:first-child{color:var(--muted)}
+#hub .dirAction button:hover{background:#e1f4ef;color:#006354}
+#hub .dirAction button svg{width:15px;height:15px}
+.dirAction button+button{margin-left:3px}
+#hub .dirRows .empty{padding:45px 16px}
+#hub .dirRows .empty p{font-size:14px;margin-top:5px}
+.dirInline{flex-wrap:wrap;margin-top:-10px;gap:18px}
+#hub .dirInline button{min-height:44px}
+#netEditor{width:min(610px,94%);max-height:92dvh;max-width:none;background:#fff;color:var(--deep);border:0;border-radius:18px;padding:0;box-shadow:0 16px 64px #041a3230;overflow:auto}
+body:has(#netEditor[open]){overflow-y:hidden}
+#netEditor::backdrop{background:#0a233d80}
+.netModal{padding:22px 26px 24px;display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#netEditor .netModalTitle,#netEditor .netLabel{justify-content:space-between;gap:12px}
+#netEditor .netModalTitle h2,#netEditor .netLabel h2{font-size:23px;letter-spacing:-.035em;overflow-wrap:anywhere}
+#netEditor .netLabel{flex-wrap:wrap}
+#netEditor .eyebrow{font-size:11px}
+#netEditor .netModalTitle [data-close]{border:0;padding:8px;color:var(--muted);background:none}
+#netEditor .netModalTitle [data-close]:hover{color:var(--green);background:var(--lt)}
+#netEditor .netWarning{font-size:13px;line-height:1.5;padding:10px 12px;color:#41566f;background:#f0f5fa;border-radius:9px;margin:0}
+#netEditor .netTwo,#netEditor .netThree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+#netEditor .netThree{grid-template-columns:repeat(3,minmax(0,1fr))}
+#netEditor .field{display:flex;flex-direction:column;justify-content:end;gap:6px;font-size:13px;min-width:0}
+#netEditor :is(input:not([type=checkbox]),select){font:450 15px/1.3 var(--ui);padding:9px 11px;min-width:0;width:100%;height:auto;min-height:46px;color:var(--ink);border:1px solid #b8c9d9;background:white;border-radius:9px}
+#netEditor :is(input,select):focus{outline:2px solid #008370;outline-offset:1px}
+#netEditor .ic{height:17px;width:17px;flex:none}
+#netEditor .netSize{display:grid;gap:13px;border-block-start:1px solid var(--stroke);padding-block-start:10px;margin-block-start:5px}
+#netEditor .netSize legend{font-size:16px;padding-inline-end:12px;margin:0}
+#netEditor .netSize p{margin:0;font-size:13px}
+#netEditor .netSize .sizeNote{background:#e7f7f2;color:#005948;font-size:13px;font-weight:650;padding:9px 11px;border-radius:8px}
+#netEditor .netActions{flex-wrap:wrap;justify-content:end;border-block-start:1px solid var(--stroke);padding-block-start:16px}
+#netEditor .netActions button{font-size:14px;min-height:45px;justify-content:center}
+#netEditor .linked{display:grid;gap:8px}
+#netEditor .linked button{justify-content:space-between;background:#f5f8fa;border-color:#e1e8ee;text-align:start}
+#netEditor #regError:empty{display:none}
+#netEditor #regError{background:#fff2df;border-radius:10px;color:#904107;font-size:14px;padding:11px}
+#netEditor .netInfo{overflow-wrap:anywhere}
+#netEditor .chk label{cursor:pointer;font-size:14px;font-weight:500}
+@container (width < 960px){
+ .dirTable{display:block;border-top:1px solid var(--stroke)}
+ .dirTable thead{display:none}
+ .dirTable tbody{padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(318px,100%),1fr));background:#f6f9fb}
+ .dirTable tr{display:flex;flex-direction:column;gap:6px;background:white;border-radius:12px;border:1px solid var(--stroke);padding:13px 15px;min-width:0}
+ .dirTable tbody tr :is(td,th):nth-child(n){border:none;background:white;padding:0}
+ .dirTable tbody tr th{position:static;min-inline-size:0}
+ .dirTable tbody tr th .netName{padding-bottom:8px;margin-bottom:3px;border-block-end:1px solid #e9edf2}
+ .dirTable td[data-key]{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:end;font-size:13px;font-weight:550}
+ .dirTable td[data-key]::before{content:attr(data-key);color:#61768b;font-size:12px;text-align:start;font-weight:500}
+ .dirTable .dirAction{display:flex;justify-content:space-between;margin-top:auto}
+ .dirTable .stateTag{white-space:normal;text-align:start}
+}
+@media(max-width:1020px){
+ #hub .dirTabs{gap:6px}
+ #hub .dirTabs button{gap:7px;padding-inline:10px}
+ #hub .dirTabs button .ic{display:none}
+ #hub .navinner nav{gap:10px}
+ #hub .navinner{gap:16px}
+ #hub .navinner nav button{gap:5px}
+ #hub .netBody{--gutter:18px}
+}
+@media(max-width:880px){
+ #hub .navinner nav button .ic{display:none}
+ #hub .navinner .demoTag{display:none}
+ #hub .dirTabs button{font-size:13px;padding:8px}
+ #hub .dirSearch .field:has(#dirOwner){max-width:none}
+ #hub .dirSearch .field{flex:1}
+}
+@media(max-width:720px){
+ #hub .navinner nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px}
+ #hub .navinner nav button .ic{display:block}
+ #hub .navinner .demoTag{display:flex}
+ #hub .wideMap{display:none}
+ #hub .shortMap{display:inline}
+ #hub .net .hh{gap:5px;margin-block:20px 16px;align-items:end}
+ #hub .net .privateNote{font-size:11px;line-height:1.4;max-width:150px;align-items:start;gap:5px}
+ #hub .net .privateNote .ic{flex:none}
+ #hub .dirTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:15px}
+ #hub .dirTabs button{grid-column:span 2;min-height:45px;gap:6px;font-size:13px;padding:6px 2px}
+ #hub .dirTabs button:nth-child(-n+2){grid-column:span 3}
+ #hub .dirTabs b{padding:2px 5px;min-width:18px;font-size:11px}
+ #hub .netTitle{padding-block:14px 12px;gap:10px}
+ #hub .netTitle h2{font-size:18px}
+ #hub .netTitle p{display:none}
+ #hub .netTitle button{font-size:13px;padding-inline:11px;gap:5px}
+ #hub .netBody{--gutter:14px}
+ #hub .dirSearch{gap:9px}
+ #hub .dirSearch .findTrip{flex:1 1 100%}
+ #hub .dirSearch .field{min-width:0;flex:1}
+ #hub .dirSearch select,#hub .dirSearch input{font-size:16px;padding-inline-end:4px}
+ #hub .dirSearch .field label{font-size:12px}
+ #hub .dirSearch .field:has(#dirOwner){flex:1.35}
+ #hub .dirCount{min-height:40px}
+ #hub .dirRows{overflow:visible;max-block-size:none}
+ #hub .dirTable tbody{padding:11px;border-radius:0 0 14px 14px}
+ #hub .dirTable tr{padding:12px 13px 5px}
+ #netEditor{width:100%;max-height:96dvh;border-radius:17px 17px 0 0;margin:auto auto 0}
+ #netEditor .netModal{padding:16px 18px max(20px,env(safe-area-inset-bottom));gap:15px}
+ #netEditor .netTwo{grid-template-columns:minmax(0,1fr)}
+ #netEditor .netModalTitle{position:sticky;top:-1px;padding:10px 0;background:white;z-index:1}
+ #netEditor .netModalTitle h2{font-size:20px}
+ #netEditor :is(input:not([type=checkbox]),select){font-size:16px}
+ #netEditor .netActions button{flex:auto}
+ #netEditor .netThree{gap:8px}
+ #netEditor .netThree .field{font-size:12px}
+ #netEditor .netThree .field input{padding-inline:7px}
+}
+@media(max-width:385px){
+ #hub .dirTabs button{font-size:12px;gap:4px}
+ #hub .netTitle h2{font-size:16px}
+ #hub .netTitle button{font-size:12px;padding-inline:8px}
+ #hub .net .privateNote{max-width:130px}
+ #hub .navinner nav [data-hub=fleet] span{font-size:11px}
+ #hub .net .dirTable .stateTag{font-size:11px}
+}
+
+
+#hub .sizeFilter{margin:10px var(--gutter) 0;color:var(--green)}
+#hub .sizeFilter summary{min-height:44px;cursor:pointer;line-height:1.5;align-content:center;font-weight:650}
+#hub .sizeFilter summary .ic{margin-inline:4px}
+#hub .sizeFilter[open]{padding:0 14px 12px;background:#f3f8f8;border-radius:12px}
+#hub .sizeInputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-block:4px 10px}
+#hub .sizeInputs .field{color:var(--ink);font-size:13px}
+#hub .sizeInputs .field input{font-size:16px}
+#hub .sizeFilter+.dirCount{min-height:40px}
+#hub .sizeFilter:not([open])+.dirCount{margin-top:-6px}
+@media(min-width:1021px) and (max-width:1210px){
+ .dirTable :is(td,th){padding-inline:8px;font-size:13px}
+ .dirTable .netName{gap:7px}
+ #hub .dirAction button{padding-inline:5px}
+}
+@media(max-width:720px){
+ #hub .sizeInputs{grid-template-columns:1fr 1fr}
+ #hub .sizeFilter summary{font-size:13px}
+ #hub .sizeFilter{margin-top:4px}
+ #hub .dirTable .netName button{min-height:32px}
+}
+@media(max-width:375px){
+ #hub .dirSearch .field:has(#dirOwner){flex:1}
+ #hub .netTitle button{gap:3px}
+ #hub .netTitle button .ic{display:none}
+}
 </style>
 </head>
 <body>
@@ -2462,7 +2651,8 @@ const phases=['Solicitud','Ofertas','Asignación','Presupuesto','Aceptación','D
 let x,seq=84,view='home',modeMap='',selectedEvent=-1,filterType='Todos',persona=0,originFleet=false;
 const trips=[];
 function fresh(type){
- return {type,id:++seq,step:0,msg:initial[type==='B'?1:0],preset:type==='B'?1:0,parsed:type==='A',pallets:6,volume:11,length:11.5,width:3.4,height:3.1,danger:'Ficha del expedidor · MP-03',dest:0,mode:0,load:type==='B'?1:0,pack:0,trade:0,weight:type==='B'?16:18,temp:-18,offer:0,custom:null,docs:[],proof:[],events:[],stage:0,mayWait:true,notify:false,extra:0,pass:0,hist:false,approved:false,driver:0};
+ const party=type==='A'?ref('clients',2):book.clients.find(c=>c.id===1&&!c.state)||book.clients.find(c=>!c.state);
+ return {type,clientId:party?.id||0,clientLabel:type==='A'?'Comercial Loma':party?.name||'Cliente por elegir',leadId:type==='B'&&ref('team',party?.lead)?.state===0?party.lead:0,id:++seq,step:0,msg:initial[type==='B'?1:0],preset:type==='B'?1:0,parsed:type==='A',pallets:6,volume:11,length:11.5,width:3.4,height:3.1,danger:'Ficha del expedidor · MP-03',dest:0,mode:0,load:type==='B'?1:0,pack:0,trade:0,weight:type==='B'?16:18,temp:-18,offer:0,custom:null,docs:[],proof:[],events:[],stage:0,mayWait:true,notify:false,extra:0,pass:0,hist:false,approved:false,driver:0};
 }
 function analyze(){
  const t=x.msg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -2476,7 +2666,7 @@ function analyze(){
  x.parsed=true;x.hasOrigin=/manzanillo/.test(t);x.conflict=[/peligros|hazmat/,/sobredim|indivisible|exceso de dim/,/congel|refrig/].filter(r=>r.test(t)).length>1;
 }
 const routeIdx=()=>x.dest===1?6:0, plan=()=>norm[routeIdx()],dest=()=>namesD[x.dest]||'Destino pendiente';
-const client=()=>x.type==='A'?'Comercial Loma':'Alimentos Estero';
+const client=()=>esc(clientFor(x));
 const label=()=>x.type==='A'?'Mercado abierto':'Red del intermediario';
 const origin=()=>x.trade===1?'Patio de Manzanillo':'Puerto de Manzanillo';
 const kind=()=>x.load===1?(x.pack===0?6:3):x.load===2?4:x.load===3?5:x.pack===0?0:x.mode===1&&x.weight<=10?2:1;
@@ -2487,11 +2677,14 @@ function ratesFor(){
  return Math.round((x.mode?base*.26+x.weight*(x.dest?980:490):base+Math.max(0,x.weight-18)*410)/100)*100
 }
 function options(){
+ if(x.type==='B')return offersFromBook();
  let k=kind(),base=ratesFor();
- return [...carriers.map((carrier,i)=>({carrier,unit:['SIE-19','CED-42','VAL-08'][i],price:base+[0,1300,-1800][i],cap:i===2?Math.max(.5,x.weight-1):capacity(k),equipment:k,minutes:[45,15,90][i],id:i})),...(x.custom?[x.custom]:[])];
+ return [...['Fletes Bajío','Logística Central','Ruta del Norte'].map((carrier,i)=>({carrier,unit:['BAJ-03','CEN-85','NOR-71'][i],price:base+[0,1300,-1800][i],cap:i===2?Math.max(.5,x.weight-1):capacity(k),equipment:k,minutes:[45,15,90][i],id:i})),...(x.custom?[x.custom]:[])];
 }
-const off=()=>options()[x.offer];
+const off=()=>x.chosen||options()[x.offer];
 function issue(o){
+ if(!o)return 'Unidad sin registro';
+ if(o.truckId){const problem=vehicleProblem(o);if(problem)return problem}
  if(o.equipment!==kind())return 'La configuración no coincide con el plan';
  if(x.mode===1&&(x.pallets>(o.equipment===2?10:26)||x.volume>(o.equipment===2?40:85)))return 'El espacio de ejemplo no cubre tarimas o volumen';
  if(o.minutes>120)return 'La disponibilidad rebasa la cita de las 08:00';
@@ -2500,10 +2693,12 @@ function issue(o){
  return '';
 }
 function people(){
+ if(x.type==='B')return crewFromBook(off());
  const k=off().equipment, code=permit(k);
- return [{name:'María Vega',lic:code,ok:true},{name:'Luis Torres',lic:k===2?0:1,ok:true},{name:'Pablo Díaz',lic:3,ok:true},{name:'Ana Solís',lic:code,ok:false},...(x.operator?[x.operator]:[])];
+ return [{name:'Laura León',lic:code,ok:true},{name:'Hugo Mora',lic:k===2?0:1,ok:true},{name:'Pedro Díaz',lic:3,ok:true},{name:'Luisa Torres',lic:code,ok:false},...(x.operator?[x.operator]:[])];
 }
 function deny(p){
+ if(!p||p.reason)return p?.reason||'Chofer no disponible';
  return !p.ok?'Pendiente de vigencia, disponibilidad o descanso':!((p.lic===permit(kind()))||(kind()===2&&p.lic===0))?'Sin habilitación verificada para este equipo y carga':''
 }
 function docs(){
@@ -2549,12 +2744,13 @@ const primary=(txt,key,ic='arrow-right')=>B(key,txt,'primary',ic);
 const heading=(ey,h,t='')=>`<div><div class="eyebrow">${ey}</div><h1 id="htitle" tabindex="-1">${h}</h1>${t?'<p class="ex">'+t+'</p>':''}</div>`;
 const nav=()=>`<a class="skip" href="#htitle">Saltar al contenido</a><header class="navh"><div class="wrap navinner">
 <button type="button" data-hub="rapido" class="brand" aria-label="ShippiHub, inicio">${logo}</button>
-<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','Mapa de flota','map']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&view==='rapido')||(k==='home'&&view!=='rapido')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
+<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&view==='rapido')||(k==='home'&&!['rapido','directory'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
 <div class="userblock"><span class="demoTag">Demo <span>· México</span></span><button type="button" data-hub="help" class="hint" aria-label="Guía de la demo" title="Guía de la demo">${ico('circle-help')||ico('circle-question-mark')}</button><span class="avatar" aria-label="Perfil de operaciones">OP</span></div></div></header>`;
 function leaveMap(){
  modeMap='';pilotFit=null;originFleet=false;desk.hidden=true;desk.classList.remove('solo','tallSheet');stopMenu.hidden=false;el('orders').hidden=true;root.hidden=false;el('notice').textContent='';map.closePopup();clearHistory()
 }
 function showHub(content,top=true){
+ if(view!=='directory')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
  root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
@@ -2591,7 +2787,7 @@ const formSelect=(k,l,o,i)=>sel(k,l,['Por confirmar',...o],i+1);
 function requestView(){
  const b=x.type==='B',v=x.parsed;
  return `<div class="grid"><form class="panel stack" id="ask">
- ${b?`<div class="lineh spread"><h2>Mensaje recibido</h2>${badge('Simulación')}</div>
+ ${b?`<div class="lineh spread"><h2>Mensaje recibido</h2>${badge('Simulación')}</div>${parties()}
  ${sel('preset','Elegir un pedido de ejemplo',seedNames,x.preset)}
  <div class="field"><label for="textmsg">Mensaje de ${client()}</label><textarea id="textmsg" name="textmsg" rows="4" maxlength="700" required>${esc(x.msg)}</textarea></div>
  <small>El lector local reconoce algunos términos y cifras. Revisa cada campo. No pegues datos reales.</small>
@@ -2604,6 +2800,7 @@ function requestView(){
  ${x.load===1?num('temp','Temperatura de consigna (°C)',x.temp,-50,-1):''}
  ${x.mode===1?`<div class="formrow">${num('pallets','Tarimas',x.pallets,1,60)+num('volume','Volumen (m³)',x.volume,.1,100,.1)}</div>`:''}
  ${x.load===2?`<div class="formrow">${num('length','Largo de la pieza (m)',x.length,.1,100,.1)+num('width','Ancho de la pieza (m)',x.width,.1,15,.1)+num('height','Alto de la pieza (m)',x.height,.1,15,.1)}</div>${box('Ruta en revisión','Medidas de la pieza sin el vehículo. Requiere validar indivisibilidad, configuración y permisos.','warn')}`:''}
+ ${b&&x.load!==2?check('checkPiece','Validar medidas de una pieza antes de asignar',x.piece)+(x.piece?`<div class="formrow">${num('pL','Largo (m)',x.pL||'',.01,100,.01)+num('pW','Ancho (m)',x.pW||'',.01,15,.01)+num('pH','Alto (m)',x.pH||'',.01,15,.01)}</div>`:''):''}
  ${x.load===3?field('danger','Referencia de la ficha de clasificación del expedidor',x.danger)+box('No inferir la clasificación','Confirmar número ONU, clase, compatibilidad y manejo con el expedidor antes del despacho.','warn'):''}
  ${x.load>1||x.mode===1?'<small>Los campos de ficha, medidas, tarimas y volumen se llenan con ejemplos editables. Confírmalos con el cliente.</small>':''}
  ${x.conflict?box('Revisión especializada','El mensaje combina condiciones especiales. Esta demo solo admite un manejo principal. Aclara el pedido con el cliente y vuelve a interpretarlo.','warn'):''}
@@ -2616,15 +2813,19 @@ function offerPage(){
  const a=x.type==='A';
  return `<div class="grid"><section class="panel stack">
  <div class="lineh spread"><h2>${a?'Propuestas recibidas':'Capacidad de mi red'}</h2>${badge(options().filter(o=>!issue(o)).length+' viables')}</div>
- <p>${a?'El cliente elige la oferta. Solo se muestran propuestas ficticias.':'Se propone la tarifa viable más baja. Puedes elegir otra salida o registrar una unidad.'}</p>
+ ${!a?`<small>${client()} · Responsable interno · ${esc(coord(x))}</small>`:''}
+ <p>${a?'El cliente elige la oferta. Solo se muestran propuestas ficticias.':'Se comparan las unidades de Mi red con el equipo solicitado. Revisa la carga útil y el espacio disponible.'}</p>
  ${options().map((o,i)=>`<div class="offer ${issue(o)?'bad':''} ${!issue(o)&&i===pickBest()?'top':''}"><div class="spread lineh"><h3>${esc(o.carrier)}</h3><strong>${usd(o.price)}</strong></div>
- <small>${esc(o.unit)} · ${configs[o.equipment]} · ${o.cap} t disponibles</small>
+ <small>${esc(o.unit)} · ${configs[o.equipment]} · ${o.cap} t de capacidad${o.truckId?' · '+measures(ref('trucks',o.truckId)):''}</small>
+ ${o.truckId&&!issue(o)&&!crewFromBook(o).some(d=>!deny(d))?badge('Falta un chofer compatible','alert'):''}
  <div class="spread lineh">${issue(o)?badge(issue(o),'alert'):`<span>${i===pickBest()?badge('Menor costo')+' ':''}Lista en ${o.minutes} min</span>${B('choose-'+i,a?'Elegir oferta':'Asignar',i===pickBest()?'primary':'')}`}</div></div>`).join('')}
- ${B('newtruck',a?'Simular oferta de un transportista':'Registrar transportista y unidad','','truck')}
+ ${options().length?'':box('Falta equipo en tu red','Registra una unidad con la configuración solicitada.','warn')}
+ ${B('newtruck',a?'Simular oferta de un transportista':'Registrar unidad en mi red','','truck')}
+ ${a?'':B('addProvider','Registrar transportista','quiet','plus')}
  ${B('editRequest','Editar la solicitud','quiet','arrow-left')}
  </section><div class="stack">${box('Equipo sugerido',configs[kind()]+' · '+desc(),'')}<details class="panel"><summary>${docs().length} controles previos al despacho</summary>${docs().map(([a,b,c])=>`<p><b>${a} · ${c}</b><br>${b}</p>`).join('')}</details>${routeCard()}</div></div>`
 }
-function pickBest(){return options().map((o,i)=>({...o,i})).filter(o=>!issue(o)).sort((a,b)=>a.price-b.price)[0]?.i}
+function pickBest(requireDriver=false){return options().map((o,i)=>({...o,i})).filter(o=>!issue(o)&&(!requireDriver||crewFromBook(o).some(p=>!deny(p)))).sort((a,b)=>a.price-b.price)[0]?.i}
 function regTruck(){
  view='register';
  showHub(`${heading(x.type==='A'?'Transportista · Caso A':'Intermediario · Caso B',x.type==='A'?'Enviar una oferta':'Agregar capacidad a mi red',path())}<form class="panel stack formbound">
@@ -2646,6 +2847,7 @@ function assign(){
  return `<div class="grid"><section class="panel stack"><h2>Asignar al conductor</h2>
  ${box(esc(off().carrier)+' · '+esc(off().unit),configs[kind()]+' · '+off().cap+' t disponibles. Habilitación de referencia para esta configuración, '+drivers[permit(kind())]+'.','')}
  <p>La selección compara el equipo y el alcance acreditado en este expediente de prueba. La licencia E puede tener distintas modalidades.</p>
+ ${people().length?'':box('Faltan choferes','Registra un chofer para este transportista.','warn')}
  ${people().map((op,i)=>`<div class="offer ${deny(op)?'bad':''}"><div class="lineh spread"><b>${esc(op.name)}</b>${deny(op)?badge('En revisión','alert'):B('person-'+i,'Asignar','primary')}</div><small>${drivers[op.lic]}</small><p>${deny(op)||'Disponible · descanso y expediente revisados'}</p></div>`).join('')}
  <div class="buttons">${B('newdriver','Registrar operador','','user-round')+B('change','Cambiar unidad','quiet')}</div></section>
  <aside class="stack">${box('Salida condicionada','Los controles de documentos y ruta se revisan después de aceptar la tarifa. El permiso profesional por sí solo no autoriza el despacho.','warn')+routeCard()}</aside></div>`
@@ -2661,7 +2863,7 @@ function financials(){
  ${x.mayWait?box('Escenario · un día de espera',`Gastos de ejemplo por ${usd(sum(x.delay))}. La reserva cubre ${usd(Math.min(reserve(),sum(x.delay)))}. Faltarían ${usd(newNeed())} de autorización interna. El cliente debe aprobar cualquier repercusión.`,'warn'):''}`
 }
 function budget(){
- return `<div class="grid"><form class="panel stack"><h2>Anticipo y viáticos del operador</h2>${x.hist?box('Referencias ficticias · 5 viajes','Espera mediana de 0 h, máxima de 24 h. Prueba la reserva contra un día completo. La muestra es demasiado pequeña para inferir probabilidades.'):''}<p>${esc(people()[x.driver].name)} · ${esc(off().unit)} · ${esc(off().carrier)}</p>
+ return `<div class="grid"><form class="panel stack"><h2>Anticipo y viáticos del operador</h2>${x.hist?box('Referencias ficticias · 5 viajes','Espera mediana de 0 h, máxima de 24 h. Prueba la reserva contra un día completo. La muestra es demasiado pequeña para inferir probabilidades.'):''}<p>${esc(selectedOp().name)} · ${esc(off().unit)} · ${esc(off().carrier)}</p>
  <div class="formrow">${expNames.map((k,i)=>num('cost'+i,k+' (MXN)',x.costs[i],0,50000)).join('')}</div>
  ${x.type==='B'?num('sell','Precio de venta al cliente (MXN)',x.rate,100,500000):box('Oferta elegida',usd(off().price)+' MXN. El transportista prepara los viáticos dentro de su tarifa.')}
  ${check('mayWait','Incluir escenario de espera de 24 horas',x.mayWait)}
@@ -2689,14 +2891,14 @@ function docView(){
  <small>Ejemplos del piloto. La lista final depende de mercancía, configuración, régimen y jurisdicción. No emite CFDI ni valida permisos reales.</small>
  </section><aside class="stack"><div class="panel stack">
  <h2>${done===total?'Revisión completa':'Salida pendiente'}</h2>
- <p>${esc(off().unit)} · ${esc(people()[x.driver].name)}</p>
+ <p>${esc(off().unit)} · ${esc(selectedOp().name)}</p>
  ${box(done===total?'Lista para simular despacho':'Falta verificar',docs().filter((_,i)=>!x.docs[i]).map(d=>d[0]).join(' · ')||'Todas las áreas marcaron su revisión.',done===total?'':'warn')}
  ${done===total?'':B('complete','Simular verificaciones pendientes','','list-checks')}
  ${primary('Confirmar salida','dispatch','truck')+B('preview','Ruta e historial','','route')}</div>${box('Solo para la demo','Una marca equivale a una confirmación simulada. Una demora en aduana mantiene el viaje pendiente hasta resolverla.')}</aside></div>`
 }
 function incident(){
  const ops=x.stage===2;
- if(ops)return `<div class="grid"><form class="panel stack"><h2>Solicitud del conductor</h2><p>${esc(people()[x.driver].name)} informa que la bodega difirió el andén hasta mañana. El GPS solo confirmó la llegada.</p>
+ if(ops)return `<div class="grid"><form class="panel stack"><h2>Solicitud del conductor</h2><p>${esc(selectedOp().name)} informa que la bodega difirió el andén hasta mañana. El GPS solo confirmó la llegada.</p>
  ${['Hospedaje','Alimentos','Estacionamiento'].map((h,i)=>num('add'+i,h+' (MXN)',x.delay[i],0,50000)).join('')}
  <div class="inlineSum" id="shortDiff" aria-live="polite">${compactTotals(true)}</div>
  ${check('receipt','Revisé los comprobantes de prueba y el mensaje de la bodega.')}
@@ -2748,10 +2950,12 @@ function tickLog(t,title,body,by='Tráfico',kind='Solicitud',...args){
  log(Math.max(t,(x.events.at(-1)?.t||0)+1),title,body,by,kind,...args)
 }
 function choose(i){
- x.offer=i;x.step=2;initialBudget();x.docs=[];
+ const o=options()[i],u=ref('trucks',o.truckId);
+ x.chosen={...o,plates:u?.plates,boxId:u?.boxId};x.assigned=null;x.offer=i;x.step=2;initialBudget();x.docs=[];
  tickLog(375,x.type==='A'?'Oferta seleccionada':'Unidad propuesta',esc(off().carrier)+' · '+esc(off().unit)+' · '+usd(off().price),x.type==='A'?'Cliente':'Intermediario','Solicitud',null,x.type==='A',false)
 }
-function driver(i){x.driver=i;x.step=3;tickLog(380,'Operador asignado',esc(people()[i].name)+' · '+drivers[people()[i].lic],'Transportista','Solicitud',null,false,true)}
+function selectedOp(){return x.assigned||people()[x.driver]}
+function driver(i){x.driver=i;x.assigned={...people()[i]};x.step=3;tickLog(380,'Operador asignado',esc(people()[i].name)+' · '+drivers[people()[i].lic],'Transportista','Solicitud',null,false,true)}
 function send(){
  x.step=4;tickLog(390,'Presupuesto preparado',usd(advance())+' de anticipo y '+usd(reserve())+' de reserva.','Transportista','Gastos',null,false,true);
  tickLog(395,'Cotización presentada',usd(x.rate)+' MXN antes de IVA.',x.type==='A'?'Transportista':'Intermediario','Solicitud',null,true,false);
@@ -2832,6 +3036,7 @@ function previousTrip(){
  return {r,rows,code:v.code,name:title(v),unit:v.id,end:v.end||sts[v.st],start:legs[v.lane][0],target:legs[v.lane][1]};
 }
 function journey(m='live',who=0){
+ directoryPath(null);
  originFleet=m==='existing';modeMap=m;persona=who;selectedEvent=-1;filterType='Todos';isFollowing=false;
  mapState=originFleet?previousTrip():{r:plan(),rows:x.events,code:folio(),name:path(),unit:x.step>=2?esc(off().unit):'',end:m==='preview'?'Planeación':x.step===7?'Cerrado':['En salida','En tránsito','Espera de 24 h','Extra en revisión','Nueva cita','En destino'][x.stage],start:origin(),target:dest()};
  clearMini();root.hidden=true;desk.hidden=false;stopMenu.hidden=true;desk.classList.add('solo');desk.classList.remove('tallSheet');mapStateForPaint=mapState.r;el('orders').hidden=true;clearHistory();el('notice').textContent='';
@@ -2903,6 +3108,10 @@ function fleetBack(individual=false){
 }
 function submitReq(){
  if(!valid())return;
+ if(x.type==='B'){
+  const c=ref('clients',x.clientId);if(!c||c.state)return err('Elige un cliente activo para preparar el viaje.');
+  x.clientLabel=c.name;
+ }
  for(let k of ['mode','load','dest','trade','pack'])x[k]=+el(k).value-1;
  x.weight=+el('weight').value;if(x.load===1)x.temp=+el('temp').value;
  if([x.mode,x.load,x.dest,x.trade,x.pack].some(i=>i<0))return err('Falta completar la información marcada como «Por confirmar».');
@@ -2917,36 +3126,45 @@ function submitReq(){
 function controls(ev){
  const a=ev.target.closest('[data-hub]');if(!a)return;
  const [k,id]=a.dataset.hub.split('-'),n=Number(id);
+ if(k==='directory')return directory();
+ if(k==='addClient')return editRecord('clients',0,c=>{if(!c.state)selectParty(x,c.id);x.confirmed=false;renderStep(false)});
+ if(k==='addStaff')return editRecord('team',0,d=>{if(!d.state)x.leadId=d.id;renderStep(false)});
+ if(k==='addProvider')return editRecord('providers',0,p=>{if(!p.state)return editRecord('trucks',0,()=>renderStep(),{provider:p.id,equipment:kind()});renderStep()});
  if(k==='rapido')return entrada();
  if(k==='help')return guide();
  if(k==='compose'){if(view!=='rapido'||pendingPlan)return entrada(true);return enterMessage()}
  if(k==='home')return showHome();
  if(k==='expense'){x=trips.find(t=>t.id===n);return renderStep()}
- if(k==='fleet')return fleetBack();
+ if(k==='fleet'){directoryPath(null);return fleetBack()}
  if(k==='existing')return journey('existing',role);
  if(k==='newA'||k==='newB'){x=fresh(k.at(-1));trips.push(x);return renderStep()}
  if(k==='resume'){x=trips.find(t=>t.id===n);return x.step===6?journey():renderStep()}
- if(k==='read'){if(!el('textmsg').reportValidity())return;x.msg=el('textmsg').value;analyze();x.confirmed=false;return renderStep(false)}
+ if(k==='read'){if(!el('textmsg').reportValidity())return;x.msg=el('textmsg').value;analyze();x.piece=false;x.confirmed=false;return renderStep(false)}
  if(k==='hist'){x.hist=!x.hist;return renderStep(false)}
  if(k==='publish')return submitReq();
  if(k==='preview')return journey('preview',x.step===4?1:0);
  if(k==='live'||k==='customerMap')return journey('live',k==='customerMap'?1:0);
- if(k==='newtruck')return regTruck();
- if(k==='newdriver')return regDriver();
+ if(k==='newtruck')return x.type==='B'?editRecord('trucks',0,()=>renderStep(),{equipment:kind()}):regTruck();
+ if(k==='newdriver')return x.type==='B'?editRecord('crew',0,()=>renderStep(),{provider:off().provider,lic:permit(kind())}):regDriver();
  if(k==='cancelReg')return renderStep();
  if(k==='choose'&&!issue(options()[n]))choose(n);
  if(k==='person'&&!deny(people()[n]))driver(n);
- if(k==='editRequest'){x.step=0;x.confirmed=false;x.custom=null;tickLog(370,'Solicitud en revisión','Se revisará la carga antes de pedir nuevas ofertas.','Cliente')}
- if(k==='change'){x.step=1;x.operator=null;tickLog(388,'Reasignación abierta','Revisar disponibilidad con la red.','Tráfico','Solicitud',null,false)}
- if(k==='changeDriver')x.step=2;
+ if(k==='editRequest'){x.approved=false;x.docs=[];x.chosen=null;x.assigned=null;x.step=0;x.confirmed=false;x.custom=null;tickLog(370,'Solicitud en revisión','Se revisará la carga antes de pedir nuevas ofertas.','Cliente')}
+ if(k==='change'){x.chosen=null;x.assigned=null;x.step=1;x.operator=null;tickLog(388,'Reasignación abierta','Revisar disponibilidad con la red.','Tráfico','Solicitud',null,false)}
+ if(k==='changeDriver'){x.assigned=null;x.step=2;}
  if(k==='saveTruck'){
  if(!valid())return;
  x.custom={carrier:el('org').value,unit:el('vehicle').value,price:+el('priceOffer').value,minutes:+el('minute').value,equipment:+el('equipment').value,cap:+el('cap').value};
  tickLog(370,'Nueva oferta registrada',esc(x.custom.carrier)+' · '+usd(x.custom.price),'Transportista','Solicitud',null,x.type==='A',false)
  }
  if(k==='saveOp'){if(!valid())return;x.operator={name:el('opName').value,lic:+el('lic').value,ok:el('vig').checked&&el('rest').checked};tickLog(380,'Operador registrado','Expediente de prueba para revisión.','Transportista','Documentos',null,false)}
- if(k==='send'){if(!valid())return;if(x.rate<off().price)return err('En este piloto el precio no puede quedar por debajo de la compra.');send()}
+ if(k==='send'){if(!valid())return;if(x.rate<off().price)return err('En este piloto el precio no puede quedar por debajo de la compra.')}
  if(k==='reprice'){x.step=x.type==='B'?3:1;tickLog(399,'Ajuste solicitado','Se devuelve la cotización para revisión.','Cliente')}
+ if(['approve','dispatch','send'].includes(k)&&dispatchProblem()){
+  err(k==='approve'?'El equipo de tráfico debe confirmar de nuevo la disponibilidad antes de aceptar.':dispatchProblem()+' Revisa la asignación para continuar.');
+  el('oops').insertAdjacentHTML('beforeend',B('editRequest','Volver a planear','','rotate-ccw'));return
+ }
+ if(k==='send')send();
  if(k==='approve')approve();
  if(k==='complete'){docs().forEach((_,i)=>{if(!x.docs[i])mark(i,true)});return renderStep(false)}
  if(k==='dispatch'){
@@ -2990,10 +3208,13 @@ function controls(ev){
 document.addEventListener('click',controls);
 root.addEventListener('change',e=>{
  const k=e.target.id,val=+e.target.value;
- if(k==='preset'){x.preset=val;x.msg=initial[val];x.parsed=false;x.confirmed=false;return renderStep(false)}
+ if(k==='whoClient'){selectParty(x,val);x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true});return}
+ if(k==='whoLead'){x.leadId=val;return}
+ if(k==='checkPiece'){x.piece=e.target.checked;x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true});return}
+ if(k==='preset'){x.piece=false;x.preset=val;x.msg=initial[val];x.parsed=false;x.confirmed=false;return renderStep(false)}
  if(k.startsWith('docv')){mark(+k.slice(4),e.target.checked);renderStep(false);el(k).focus({preventScroll:true});return}
  if(['mode','load','pack','dest','trade'].includes(k)){
-   x[k]=val-1;x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true})
+   x[k]=val-1;if(k==='load')x.piece=false;x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true})
  }
 });
 root.addEventListener('input',e=>{
@@ -3003,7 +3224,7 @@ root.addEventListener('input',e=>{
   if(x.parsed){x.parsed=false;const pos=e.target.selectionStart;renderStep(false);el(k).focus({preventScroll:true});el(k).setSelectionRange(pos,pos)}
  }
  if(k==='agreed')x.confirmed=e.target.checked;
- if(['pallets','volume','length','width','height','danger'].includes(k)){x[k]=k==='danger'?val:val?+val:'';x.confirmed=false;el('agreed').checked=false}
+ if(['pL','pW','pH','pallets','volume','length','width','height','danger'].includes(k)){x[k]=k==='danger'?val:val?+val:'';x.confirmed=false;el('agreed').checked=false}
  if(k==='temp'||k==='weight'){x[k]=val?+val:'';x.confirmed=false;el('agreed').checked=false}
  if(k==='mayWait'||k==='sell'||k.startsWith('cost')){
   if(k==='mayWait')x.mayWait=e.target.checked;else if(k==='sell')x.rate=+val;else x.costs[+k.slice(4)]=+val;
@@ -3012,8 +3233,322 @@ root.addEventListener('input',e=>{
  if(k.startsWith('add')){x.delay[+k.slice(3)]=+val;el('diff').innerHTML=funding();el('shortDiff').innerHTML=compactTotals(true)}
 });
 window.addEventListener('resize',()=>{if(desk.classList.contains('tallSheet')&& (innerWidth>720||innerWidth>innerHeight)){desk.classList.remove('tallSheet');timeline();frame()}});
+// Catálogos privados de la sesión. El marketplace simula ofertas externas por separado.
+const book={
+ clients:[
+ {id:1,name:'Alimentos Estero',city:'Guadalajara',contact:'Laura Campos',channel:'WhatsApp',lead:1,state:0},
+ {id:2,name:'Comercial Loma',city:'Ciudad de México',contact:'Daniel Ríos',channel:'Correo',lead:2,state:0},
+ {id:3,name:'Pacífico Industrial',city:'Colima',contact:'Sofía Ruiz',channel:'Teléfono',lead:1,state:0},
+ {id:4,name:'Distribuidora Atlas',city:'Zapopan',contact:'Alberto Díaz',channel:'Correo',lead:2,state:1}],
+ providers:carriers.map((name,i)=>({id:i+1,name,city:['Manzanillo','Colima','Guadalajara'][i],contact:['Juan Ruiz','Olga Arias','Diego López'][i],kind:'Asociado',state:0})),
+ trucks:[],
+ crew:[],
+ team:[
+ {id:1,name:'Valeria Ortiz',job:'Coordinación de tráfico',city:'Manzanillo',shift:'Matutino',state:0},
+ {id:2,name:'Mateo Lara',job:'Operaciones',city:'Guadalajara',shift:'Vespertino',state:0},
+ {id:3,name:'Irene Luna',job:'Administración',city:'Manzanillo',shift:'Matutino',state:0}],
+};
+const ref=(key,id)=>book[key].find(r=>r.id===id);
+const datestring=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const inDays=days=>{const date=new Date();date.setDate(date.getDate()+days);return datestring(date)};
+const sizes=[[12.03,2.35,2.39],[15.9,2.46,2.65],[7.2,2.42,2.55],[15.4,2.42,2.54],[12.8,3.6,3.25],[10.5,2.42,2.55],[11.58,2.29,2.54]];
+const unitNames=['Portacontenedor 40′','Caja seca','Torton · caja seca','Caja refrigerada','Cama baja','Caja especializada','Contenedor refrigerado'];
+const measures=u=>[u.l,u.w,u.h].join(' × ')+' m';
+const volume=u=>Math.round(u.l*u.w*u.h*10)/10;
+const isCold=u=>[3,6].includes(u.equipment);
+for(const [name,provider,equipment,cap,state=0] of [
+ ['SIE-19',1,6,21],['CED-42',2,6,21],['VAL-08',3,6,14],
+ ['SIE-14',1,0,24],['CED-08',2,0,23],['SIE-26',1,1,25],['SIE-32',1,2,12],
+ ['SIE-06',1,3,22],['SIE-45',1,4,32],['SIE-09',1,5,20],['VAL-21',3,1,22,1]]){
+ const [l,w,h]=sizes[equipment];
+ book.trucks.push({id:book.trucks.length+1,name,provider,equipment,cap,l,w,h,state,plates:'DEMO-'+name,boxId:equipment===2?'':'REM-'+name,gps:['Wialon','Samsara','Geotab'][provider-1],price:'',mins:[45,15,90][provider-1],cold:-22})
+}
+for(const [name,provider,lic,state=0,days=260] of [
+ ['María Vega',1,0],['Raúl Soto',1,2],['Luis Torres',1,1],['Ana Solís',1,0,1],
+ ['Omar Luna',2,0],['Alan López',3,0],['Elena Cruz',3,0,0,-5]]){
+ book.crew.push({id:book.crew.length+1,name,provider,lic,state,expires:inDays(days),rested:true})
+}
+function reserved(key,r,exclude){
+ if(!['trucks','crew'].includes(key))return;
+ return trips.find(t=>t!==exclude&&t.type==='B'&&t.step>=5&&t.step<7&&
+  (key==='trucks'?t.chosen?.truckId:t.assigned?.crewId)===r.id)
+}
+function unavailable(key,r,exclude){
+ if(!r)return 'Sin registro';
+ if(r.state!==0)return statesFor(key)[r.state];
+ if(r.provider&&ref('providers',r.provider)?.state!==0)return 'Transportista inactivo';
+ if(key==='crew'){
+  if(r.expires<datestring(new Date()))return 'Licencia vencida';
+  if(!r.rested)return 'Descanso pendiente'
+ }
+ const t=reserved(key,r,exclude);return t?(t.step===5?'Reservado · ':'En viaje ')+codeFor(t):''
+}
+const statesFor=k=>k==='trucks'?['Disponible','Mantenimiento','Inactiva']:k==='crew'?['Disponible','En descanso','Inactivo']:['Activo','Inactivo'];
+const fold=v=>String(v).trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function lookupClient(text){
+ const terms=s=>' '+fold(s).replace(/[^a-z0-9]+/g,' ').trim()+' ';
+ const names=book.clients.filter(v=>terms(v.name).trim()&&terms(text).includes(terms(v.name)));
+ return names.length===1&&names[0].state===0?names[0]:null
+}
+function selectParty(t,id){
+ const c=ref('clients',id);
+ t.clientId=c?.id||0;t.clientLabel=c?.name||'Cliente por elegir';
+ const lead=ref('team',c?.lead);t.leadId=lead?.state===0?lead.id:0
+}
+function choice(id,label,arr,current,blank=''){
+ const opt=blank?'<option value="0">'+blank+'</option>':'';
+ return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}" required>${opt}${arr.map(v=>`<option value="${v.id}" ${current===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>`
+}
+function parties(){
+ const clients=book.clients.filter(a=>!a.state),team=book.team.filter(a=>!a.state);
+ return `<div class="formrow">${choice('whoClient','Cliente',clients,x.clientId,'Elegir cliente')+choice('whoLead','Responsable interno',team,x.leadId,'Sin asignar')}</div>
+ <div class="dirInline">${B('addClient','Registrar cliente','textLink','plus')}${B('addStaff','Registrar empleado','textLink','plus')}</div>`
+}
+const coord=t=>ref('team',t.leadId)?.name||'Sin asignar';
+function offersFromBook(){
+ const k=kind();
+ return book.trucks.filter(u=>u.equipment===k).map(u=>({
+  truckId:u.id,carrier:ref('providers',u.provider).name,provider:u.provider,
+  unit:u.name,equipment:u.equipment,cap:u.cap,minutes:u.mins,price:u.price||ratesFor()+([0,1300,-1800][u.provider-1]||0)
+ }))
+}
+function crewFromBook(offer){
+ return book.crew.filter(d=>d.provider===offer.provider).map(d=>({
+  name:d.name,lic:d.lic,crewId:d.id,reason:unavailable('crew',d,x),ok:true
+ }))
+}
+function vehicleProblem(o){
+ const u=ref('trucks',o.truckId),blocked=unavailable('trucks',u,x);
+ if(blocked)return blocked;
+ if(u.equipment!==kind())return 'Revisar cambio de equipo';
+ if(x.weight>u.cap)return 'Capacidad insuficiente · '+u.cap+' t';
+ if(x.load===2&&(x.length>u.l||x.width>u.w||x.height>u.h))return 'La pieza excede las medidas útiles';
+ if(x.mode===1&&x.volume>volume(u))return 'Volumen insuficiente';
+ if(isCold(u)&&x.temp<u.cold)return 'La unidad no alcanza la temperatura solicitada';
+ if(x.piece&&(x.pL>u.l||x.pW>u.w||x.pH>u.h))return 'La pieza excede las medidas útiles';
+ return ''
+}
+function dispatchProblem(){
+ if(x.type!=='B')return '';
+ if(unavailable('clients',ref('clients',x.clientId)))return 'El cliente ya no está activo.';
+ if(x.leadId&&unavailable('team',ref('team',x.leadId)))return 'El responsable está inactivo. Revisa su disponibilidad en Mi red.';
+ const o=x.chosen;
+ if(o?.truckId){
+  const u=ref('trucks',o.truckId),reason=vehicleProblem(o);
+  if(reason)return reason;
+  if(u.provider!==o.provider||u.name!==o.unit||u.mins>120||u.plates!==o.plates||u.boxId!==o.boxId)return 'La unidad cambió. Revisa la asignación.';
+ }
+ if(x.assigned?.crewId){
+  const d=ref('crew',x.assigned.crewId),reason=unavailable('crew',d,x);
+  if(reason)return reason;
+  if(d.provider!==o.provider||d.lic!==x.assigned.lic||d.name!==x.assigned.name)return 'El expediente del chofer cambió. Revisa la asignación.'
+ }
+ return ''
+}
+const dirConfig={
+ clients:['Clientes','cliente','user-round',['Cliente','Contacto','Ciudad','Responsable','Estado'],'Cliente, contacto o ciudad','Asigna un responsable y prepara viajes con los datos del cliente.'],
+ providers:['Transportistas','transportista','layers',['Empresa','Contacto','Base','Unidades','Choferes','Estado'],'Empresa, contacto o base','Consulta flotas propias y asociadas. Cada unidad y chofer pertenece a una empresa.'],
+ trucks:['Unidades','unidad','truck',['Unidad','Transportista','Equipo','Carga útil','Largo × ancho × alto','Estado'],'Unidad, placas o equipo','Las medidas corresponden al espacio útil de la configuración registrada.'],
+ crew:['Choferes','chofer','user-round',['Chofer','Transportista','Licencia','Vigencia','Estado'],'Chofer, empresa o licencia','Revisa disponibilidad, descanso y vigencia antes de asignar un chofer.'],
+ team:['Personal','empleado','inbox',['Empleado','Puesto','Sede','Turno','Clientes','Estado'],'Empleado, sede o puesto','Equipo interno de la empresa. Designa responsables de clientes y viajes.']
+};
+function cargoFilter(){
+ return `<details class="sizeFilter"><summary>${ico('weight')} Filtrar por peso y medidas <span id="hasSize"></span></summary>
+ <div class="sizeInputs">${['Peso (t)','Largo (m)','Ancho (m)','Alto (m)'].map((title,i)=>`<div class="field"><label for="fit_${i}">${title}</label><input type="number" inputmode="decimal" step="0.01" min="0" id="fit_${i}" placeholder="Sin mínimo"></div>`).join('')}</div>
+ <small>Compara una pieza en la orientación indicada. Revisa también el tipo de equipo, la sujeción y la ruta.</small></details>`
+}
+let dirKey='clients',dirQuery='',dirStatus='',dirOwner=0;
+const dirKeys=Object.keys(dirConfig);
+const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
+function directoryPath(key){
+ if(!/^https?:$/.test(location.protocol))return;
+ const slug=directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!directoryPaths.includes(location.hash.slice(1)))return;
+ history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
+}
+function openFromLink(){
+ const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
+ if(!key)return false;
+ if(editor.open)editor.close();
+ directory(key);return true
+}
+const countFor=(k,id)=>book[k].filter(v=>v.provider===id).length;
+function statusPill(key,r){
+ const reason=unavailable(key,r),cls=!reason?'mint':reason.startsWith('En viaje')?'blue':reason.startsWith('Inactiv')?'muted':'amber';
+ return `<span class="stateTag ${cls}">${esc(reason||statesFor(key)[0])}</span>`
+}
+function cells(k,r){
+ const company=ref('providers',r.provider)?.name;
+ if(k==='clients')return [r.name,r.contact,r.city,ref('team',r.lead)?.name||'Sin asignar'];
+ if(k==='providers')return [r.name,r.contact,r.city,countFor('trucks',r.id),countFor('crew',r.id)];
+ if(k==='trucks')return [r.name,company,unitNames[r.equipment],r.cap+' t',measures(r)];
+ if(k==='crew')return [r.name,company,drivers[r.lic],r.expires.split('-').reverse().join('/')];
+ return [r.name,r.job,r.city,r.shift,book.clients.filter(v=>v.lead===r.id).length]
+}
+function smallLine(k,r){
+ return k==='trucks'?r.plates:k==='clients'?r.channel:k==='providers'?r.kind:k==='crew'?(r.rested?'Descanso revisado':'Revisar descanso'):'Equipo interno'
+}
+function directory(key='clients',owner=0,keep=false,message=''){
+ const ix=dirKeys.indexOf(key);
+ if(ix<0)return;
+ if(!keep){dirQuery='';dirStatus='';dirOwner=owner}
+ dirKey=key;view='directory';directoryPath(key);
+ const [title,singular,icon,cols,placeholder,help]=dirConfig[key];
+ const group=key==='trucks'||key==='crew',pool=book[key],ok=pool.filter(r=>!unavailable(key,r)).length;
+ const add=(key==='trucks'?'Nueva ':'Nuevo ')+singular;
+ const filters=['Todos',group?'Disponibles':'Activos',group?'No disponibles':'Inactivos'];
+ showHub(`<div class="net">
+ <div class="hh lineh spread"><div><div class="eyebrow">Administración</div><h1 id="htitle" tabindex="-1">Mi red</h1></div>
+ <span class="privateNote">${ico('lock-keyhole')} Datos ficticios · Solo esta sesión</span></div>
+ <div role="group" class="dirTabs" aria-label="Catálogos">${dirKeys.map((k,i)=>`<button type="button" data-dir="tab" data-arg="${i}" aria-pressed="${k===key}">${ico(dirConfig[k][2])}<span>${dirConfig[k][0]}</span><b>${book[k].length}</b></button>`).join('')}</div>
+ <section class="panel netBody">
+ <div class="lineh spread netTitle"><div><h2 id="dirTitle">${title}</h2><p>${help}</p></div>
+ <button class="primary" type="button" data-dir="new">${ico('plus')} ${add}</button></div>
+ <div id="dsaved" role="status"></div>
+ <div class="dirSearch"><label class="findTrip">${ico('search')}<span class="vh">Buscar en ${title}</span><input type="search" id="dirSearch" autocomplete="off" value="${esc(dirQuery)}" placeholder="${placeholder}"></label>
+ ${group?choice('dirOwner','Transportista',book.providers,dirOwner,'Todos'):''}
+ <div class="field"><label for="dirStatus">Estado</label><select id="dirStatus">${filters.map((v,i)=>`<option value="${i||''}" ${String(i||'')===dirStatus?'selected':''}>${v} (${[pool.length,ok,pool.length-ok][i]})</option>`).join('')}</select></div></div>
+ ${key==='trucks'?cargoFilter():''}
+ <div class="dirCount"><small id="dirCount" role="status"></small><button type="button" data-dir="clear" class="textLink" hidden>Limpiar filtros</button></div>
+ <div id="dirRows" class="dirRows" role="region" aria-labelledby="dirTitle" tabindex="0"></div></section>
+ </div>`);
+ root.querySelectorAll('.sizeInputs input').forEach(i=>i.oninput=refreshDirectory);
+ el('dirSearch').oninput=e=>{dirQuery=e.target.value;refreshDirectory()};
+ el('dirStatus').onchange=e=>{dirStatus=e.target.value;refreshDirectory()};
+ if(group)el('dirOwner').onchange=e=>{dirOwner=+e.target.value;refreshDirectory()};
+ el('dsaved').textContent=message;refreshDirectory()
+}
+function refreshDirectory(){
+ const k=dirKey,[title,,,headers]=dirConfig[k];
+ const sizes=[...root.querySelectorAll('.sizeInputs input')].map(i=>i.value?+i.value:0),filtered=sizes.some(n=>n!==0);
+ if(el('hasSize'))el('hasSize').textContent=filtered?'· Activo':'';
+ const list=book[k].filter(r=>sizes.every((n,j)=>n>=0&&n<=[r.cap,r.l,r.w,r.h][j])&&(!dirOwner||r.provider===dirOwner)&&(!dirStatus||Boolean(unavailable(k,r))===(dirStatus==='2'))&&fold([...cells(k,r),smallLine(k,r),r.boxId||'',r.gps||''].join(' ')).includes(fold(dirQuery)));
+ el('dirCount').textContent=list.length+' de '+book[k].length+' registros';
+ root.querySelector('[data-dir=clear]').hidden=!(filtered||dirOwner||dirQuery||dirStatus);
+ el('dirRows').innerHTML=list.length?`<table class="dirTable"><caption class="vh">${title} de mi red</caption><thead><tr>${[...headers,'Acciones'].map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${list.map(r=>{
+  const [name,...rest]=cells(k,r);
+  return `<tr><th scope="row"><div class="netName"><span class="netIcon">${k==='trucks'?ico('truck'):esc(name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())}</span><div><button type="button" data-dir="view" data-arg="${r.id}">${esc(name)}</button><small>${esc(smallLine(k,r))}</small></div></div></th>
+  ${rest.map((val,i)=>`<td data-key="${headers[i+1]}">${esc(val)}</td>`).join('')}
+  <td data-key="Estado">${statusPill(k,r)}</td><td class="dirAction"><button type="button" data-dir="edit" data-arg="${r.id}" aria-label="Editar ${esc(name)}">${ico('square-pen')} Editar</button><button type="button" data-dir="view" data-arg="${r.id}" aria-label="Ver ficha de ${esc(name)}">Ver ${ico('chevron-right')}</button></td></tr>`
+ }).join('')}</tbody></table>`:'<div class="empty"><h3>Sin coincidencias</h3><p>Prueba otro nombre o limpia los filtros.</p></div>';
+ el('dirRows').scrollTop=0
+}
+
+const editor=document.createElement('dialog');
+editor.id='netEditor';editor.setAttribute('aria-labelledby','netHeading');document.body.append(editor);
+function displayRecord(key,id){
+ const r=ref(key,id),[title,,,headers]=dirConfig[key],vals=cells(key,r);
+ const links=trips.filter(t=>key==='clients'?t.clientId===id:key==='crew'?t.assigned?.crewId===id:key==='trucks'?t.chosen?.truckId===id:key==='team'?t.leadId===id:t.chosen?.provider===id);
+ const extra=key==='trucks'?pair('Placas',esc(r.plates))+pair('Remolque',esc(r.boxId||'Integrado'))+pair('Volumen geométrico',volume(r)+' m³')+pair('GPS de referencia',esc(r.gps))+(isCold(r)?pair('Temperatura mínima',r.cold+' °C'):'')+pair('Preparación',r.mins+' min')+pair('Costo de prueba',r.price?usd(r.price)+' MXN':'Según la ruta'):
+ key==='clients'?pair('Canal',esc(r.channel)):key==='crew'?pair('Descanso confirmado',r.rested?'Sí':'No'):key==='providers'?pair('Relación',esc(r.kind)):'';
+ const action=(label,k)=>`<button type="button" class="primary" data-jump="${k}">${label}${ico('arrow-right')}</button>`;
+ let related=key==='providers'?action('Ver unidades','trucks')+action('Ver choferes','crew'):key==='clients'&&!r.state?action('Preparar plan','plan'):'';
+ editor.innerHTML=`<div class="netModal"><div class="netModalTitle"><span class="eyebrow">${title}</span><button type="button" data-close>Cerrar</button></div>
+ <div class="netLabel"><h2 id="netHeading">${esc(r.name)}</h2>${statusPill(key,r)}</div>
+ <div class="netInfo">${vals.slice(1).map((v,i)=>pair(headers[i+1],esc(v))).join('')+extra}</div>
+ ${links.length?`<div class="linked"><h3>Viajes vinculados</h3>${links.map(t=>`<button type="button" data-trip="${t.id}">${codeFor(t)} · ${phaseName(t)} ${ico('chevron-right')}</button>`).join('')}</div>`:''}
+ <div class="netActions"><button type="button" data-edit>${ico('square-pen')} Editar</button>${related}</div></div>`;
+ editor.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;editor.close();
+  if(b.hasAttribute('data-edit'))return editRecord(key,id);
+  if(b.dataset.trip){x=trips.find(t=>t.id===+b.dataset.trip);return x.step===6?journey():renderStep()}
+  const next=b.dataset.jump;
+  if(next==='plan'){x=fresh('B');selectParty(x,id);trips.push(x);return renderStep()}
+  if(next)directory(next,id)
+ };
+ editor.showModal()
+}
+function editRecord(key,id=0,after=null,defaults={}){
+ const group=key==='trucks'||key==='crew',old=ref(key,id),rec=old||{state:0,...defaults};
+ const format=dirConfig[key],label=old?'Editar '+format[1]:(key==='trucks'?'Nueva ':'Nuevo ')+format[1];
+ const tx=(k,t,required=true)=>`<div class="field"><label for="reg_${k}">${t}</label><input id="reg_${k}" name="${k}" type="text" maxlength="55" ${required?'required pattern=".*\\S.*"':''} value="${esc(rec[k]||'')}"></div>`;
+ const picker=(k,t,values,initial=0)=>sel('reg_'+k,t,values,rec[k]??initial);
+ const rel=(field,label,group,empty)=>choice('reg_'+field,label,book[group].filter(a=>!a.state||a.id===rec[field]),rec[field],empty);
+ const counter=(k,t,value,min,max,step=1)=>num('reg_'+k,t,rec[k]??value,min,max,step);
+ let fields=tx('name',({clients:'Nombre comercial',providers:'Nombre del transportista',trucks:'Número económico',crew:'Nombre del chofer',team:'Nombre del empleado'})[key]);
+ let meta='';
+ if(group)fields+=rel('provider','Transportista','providers','Selecciona una empresa');
+ if(key==='clients'||key==='providers')fields+=tx('city',key==='clients'?'Ciudad de destino habitual':'Ciudad base')+tx('contact','Contacto de operación');
+ const sets={channel:['WhatsApp','Correo','Teléfono'],kind:['Asociado','Flota propia'],shift:['Matutino','Vespertino','Nocturno','Mixto'],gps:['Sin conexión','Wialon','Samsara','Geotab','Traccar','Otro']};
+ const optionsText=(k,t)=>sel('reg_'+k,t,sets[k],Math.max(0,sets[k].indexOf(rec[k])));
+ if(key==='clients')fields+=optionsText('channel','Canal preferido')+rel('lead','Responsable interno','team','Sin asignar');
+ if(key==='providers')fields+=optionsText('kind','Relación con mi empresa');
+ if(key==='team')fields+=tx('job','Puesto')+tx('city','Sede')+optionsText('shift','Turno');
+ if(key==='crew')fields+=picker('lic','Licencia registrada',drivers)+`<div class="field"><label for="reg_expires">Vencimiento de licencia</label><input type="date" name="expires" id="reg_expires" required value="${rec.expires||''}"></div>`;
+ if(key==='trucks'){
+  const kind=rec.equipment??0,[l,w,h]=sizes[kind];
+  fields+=tx('plates','Placas de ejemplo')+tx('boxId','Remolque o caja (opcional)',false)+picker('equipment','Configuración',unitNames)+optionsText('gps','Proveedor GPS de referencia');
+  meta=`<fieldset class="netSize"><legend>Capacidad de carga</legend>
+  <p>Confirma el espacio útil del equipo armado. Las sugerencias son ilustrativas.</p>
+  <div class="netThree">${counter('l','Largo (m)',l,.01,100,.01)+counter('w','Ancho (m)',w,.01,15,.01)+counter('h','Alto (m)',h,.01,15,.01)}</div>
+  <div class="netTwo">${counter('cap','Carga útil (t)',capacity(kind),.1,32,.1)}<div id="tempWrap">${counter('cold','Mínima (°C)',-22,-55,0)}</div></div>
+  <div class="sizeNote" id="sizeNote"></div>
+  </fieldset><div class="netTwo">${counter('mins','Preparación (min)',30,0,600)}
+  <div class="field"><label for="reg_price">Costo fijo de prueba (MXN)</label><input type="number" name="price" id="reg_price" min="100" max="400000" step="1" inputmode="numeric" placeholder="Según la ruta" value="${rec.price||''}"></div></div>`
+ }
+ fields+=picker('state','Estado',statesFor(key));
+ if(key==='crew')meta=check('reg_rested','Descanso y disponibilidad verificados para la cita de prueba.',!!rec.rested);
+ editor.innerHTML=`<form class="netModal" autocomplete="off">
+ <div class="netModalTitle"><div><span class="eyebrow">Mi red · ${format[0]}</span><h2 id="netHeading">${label}</h2></div><button type="button" data-close>Cancelar</button></div>
+ <p class="netWarning">Usa datos ficticios. Los registros se borran al recargar la página.</p>
+ <div class="netTwo">${fields}</div>${meta}
+ <div id="regError" role="alert"></div><div class="netActions"><button type="submit" class="primary">${ico('save')} ${old?'Guardar cambios':'Guardar '+format[1]}</button></div></form>`;
+ const f=editor.querySelector('form'),v=k=>el('reg_'+k),msg=el('regError');
+ editor.onclick=e=>{if(e.target.closest('[data-close]'))editor.close()};
+ const checkSize=()=>{
+  const type=+v('equipment').value,hasCold=isCold({equipment:type});
+  el('tempWrap').hidden=!hasCold;v('cold').disabled=!hasCold;
+  el('sizeNote').textContent=volume({l:+v('l').value,w:+v('w').value,h:+v('h').value})+' m³ geométricos · Tope del ejemplo '+capacity(type)+' t'
+ };
+ if(key==='trucks'){
+  checkSize();
+  v('equipment').onchange=()=>{
+   const type=+v('equipment').value;
+   ['l','w','h'].forEach((a,i)=>{v(a).value=sizes[type][i]});v('cap').value=capacity(type);checkSize()
+  }
+ }
+ f.oninput=()=>{msg.textContent='';if(key==='trucks')checkSize()};
+ f.onsubmit=e=>{
+  e.preventDefault();
+  const read=k=>v(k).value.trim(),fail=(k,t)=>{msg.textContent=t;v(k).focus();v(k).setCustomValidity(t);v(k).reportValidity();v(k).setCustomValidity('')};
+  const item={id:old?.id||Math.max(0,...book[key].map(r=>r.id))+1,name:read('name'),state:+read('state')};
+  if(book[key].some(r=>r!==old&&fold(r.name)===fold(item.name)))return fail('name','El nombre o identificador ya existe en este catálogo.');
+  if(group){item.provider=+read('provider');if(!item.provider)return fail('provider','Elige un transportista registrado.')}
+  for(const k of ['contact','city','job','plates','boxId','expires'])if(v(k))item[k]=read(k);
+  for(const k of ['lead','equipment','cap','l','w','h','mins','lic','cold'])if(v(k))item[k]=+read(k);
+  for(const k of Object.keys(sets))if(v(k))item[k]=sets[k][+read(k)];
+  if(key==='crew')item.rested=v('rested').checked;
+  if(old&&reserved(key,old)&&reserved(key,old).step===6&&(old.name!==item.name||old.provider!==item.provider||old.plates!==item.plates||old.equipment!==item.equipment||old.lic!==item.lic)){
+   return fail('name','Hay un viaje en curso. Conserva la identidad, empresa y configuración hasta el cierre.')
+  }
+  if(key==='trucks'){
+   item.price=read('price')?+read('price'):'';
+   if(book.trucks.some(r=>r!==old&&fold(r.plates)===fold(item.plates)))return fail('plates','Estas placas ya están registradas.');
+   if(item.cap>capacity(item.equipment))return fail('cap','En este ejemplo la capacidad máxima es de '+capacity(item.equipment)+' t.');
+  }
+  if(old)Object.assign(old,item);else book[key].unshift(item);
+  editor.close();
+  if(after)return after(item);
+  directory(key,0,false,(old?'Se actualizó ':'Se registró ')+item.name+'.');
+  const button=root.querySelector('[data-dir="view"][data-arg="'+item.id+'"]');
+  button?.focus({preventScroll:true});button?.scrollIntoView({block:'nearest'})
+ };
+ editor.showModal();editor.scrollTop=0;v('name').focus({preventScroll:true})
+}
+root.addEventListener('click',event=>{
+ const b=event.target.closest('[data-dir]');if(!b)return;
+ const n=+b.dataset.arg;
+ switch(b.dataset.dir){
+ case 'tab':directory(dirKeys[n]);root.querySelector('[data-dir=tab][aria-pressed=true]').focus({preventScroll:true});break;
+ case 'clear':directory(dirKey);el('dirSearch').focus({preventScroll:true});break;
+ case 'new':editRecord(dirKey,0,null,dirOwner?{provider:dirOwner}:{});break;
+ case 'view':displayRecord(dirKey,n);break;
+ case 'edit':editRecord(dirKey,n);break
+ }
+});
+
 let spotlight=84,mini=null;
-const codeFor=t=>'MX-'+String(t.id).padStart(3,'0'),clientFor=t=>t.type==='A'?'Comercial Loma':'Alimentos Estero';
+const codeFor=t=>'MX-'+String(t.id).padStart(3,'0'),clientFor=t=>t.clientLabel||'Cliente por elegir';
 const held=t=>t.step===6&&[2,3].includes(t.stage);
 const phaseName=t=>t.step===7?'Cerrado':t.step===6?['En salida','En tránsito','Espera de 24 h','Gasto en revisión','Nueva cita','En destino'][t.stage]:['Borrador',t.type==='A'?'Con ofertas':'Propuesta privada','Asignación','Presupuesto','Por aceptar','Documentación'][t.step];
 const stateTag=t=>`<span class="stateTag ${held(t)?'amber':t.step===6?'mint':t.step===7?'muted':'blue'}">${phaseName(t)}</span>`;
@@ -3023,14 +3558,15 @@ function recent(data=trips,limit=Infinity){
  return `<div class="board"><div class="feed headrow" aria-hidden="true"><span>Viaje</span><span>Ruta</span><span>Cliente</span><span>Carga</span><span>Estado</span><span></span></div>${sortedTrips(data).slice(0,limit).map(t=>`<button class="feed" type="button" data-hub="resume-${t.id}">
  <span class="fcode">${ico(t.step===6?'truck':t.step===7?'circle-check':'package')}${codeFor(t)}</span>
  <strong>Manzanillo ${ico('arrow-right')} ${namesD[t.dest]||'Por definir'}</strong>
- <span>${clientFor(t)}</span><span>${t.weight||'—'} t · ${t.mode===1?'LTL':t.mode===0?'FTL':'Por definir'}</span>
+ <span>${esc(clientFor(t))}</span><span>${t.weight||'—'} t · ${t.mode===1?'LTL':t.mode===0?'FTL':'Por definir'}</span>
  <span>${stateTag(t)}</span><span class="enter">${ico('chevron-right')}</span></button>`).join('')}</div>`
 }
 function guide(){
  dialog('Recorre ShippiHub',`<div class="guide">
  <div><b>1. Resuelve una espera</b><p>Entra al viaje MX-084. Toca un evento para ver el recorrido hasta ese momento. Cambia a Cliente para comprobar qué información recibe.</p></div>
  <div><b>2. Cotiza con tu red</b><p>Prueba el pedido precargado, ajusta el precio y revisa la propuesta como cliente. Para simular una licitación, elige Publicar carga.</p></div>
- <div><b>3. Explora la flota</b><p>El mapa general trae otra flota de ejemplo con datos simulados. Elige una unidad para consultar paradas y avisos.</p></div>
+ <div><b>3. Organiza Mi red</b><p>Da de alta clientes, transportistas, unidades, choferes y personal. Abre la ficha de un cliente para iniciar un plan.</p></div>
+ <div><b>4. Explora la flota</b><p>El mapa general trae otra flota de ejemplo con datos simulados. Elige una unidad para consultar paradas y avisos.</p></div>
  <small>Usa datos ficticios. Al recargar se reinician los viajes. Aquí no se envían mensajes, se autoriza transporte ni se hacen pagos reales.</small></div>`,'Ir al viaje MX-084',()=>{x=trips.find(t=>t.id===84);x.step===6?journey():renderStep()})
 }
 function enterMessage(){root.classList.add('composing');
@@ -3079,7 +3615,7 @@ function spotlightCard(){
  <div class="mapSlice">${atlas()}<button type="button" class="mapOpen" data-hub="resume-${t.id}" aria-label="Abrir mapa e historial de ${codeFor(t)}, Manzanillo a ${namesD[t.dest]}"></button>
  <div class="mStatus">${stateTag(t)}</div><div class="mKm">${ico('route')} ${norm[t.dest?6:0].km} km</div></div>
  <div class="spotFoot">
- <div class="spotMsg"><b>${held(t)?ico('clock-3'):ico('truck')}${body}</b><small>${held(t)?usd(money)+' en viáticos · '+usd(Math.max(0,money-t.costs[4]))+' sobre la reserva':clientFor(t)+' · '+t.weight+' t · '+(t.mode?'LTL':'FTL')}</small></div>
+ <div class="spotMsg"><b>${held(t)?ico('clock-3'):ico('truck')}${body}</b><small>${held(t)?usd(money)+' en viáticos · '+usd(Math.max(0,money-t.costs[4]))+' sobre la reserva':esc(clientFor(t))+' · '+t.weight+' t · '+(t.mode?'LTL':'FTL')}</small></div>
  ${held(t)?B('expense-'+t.id,st===2?'Revisar viáticos':'Revisar gasto','reviewBtn'):B('resume-'+t.id,t.step===7?'Ver cierre':'Ver historial','reviewBtn')}</div>`;
  el('spotPick').onchange=e=>{spotlight=+e.target.value;spotlightCard();el('spotPick').focus({preventScroll:true})};
  drawMini(t.dest,progress)
@@ -3150,7 +3686,8 @@ function qSetup(){
  const prev=x; x=fresh('B');seq--;x.msg=t;analyze();x.msg=original;
  const missing=[];
  if(!x.hasOrigin||!/\b(?:de|del|desde|origen)\s+(?:(?:el |un )?(?:patio|puerto|terminal) (?:de )?)?manzanillo\b/.test(t))missing.push('origen en Manzanillo');
- if(!/alimentos estero/.test(t))missing.push('cliente de ejemplo Alimentos Estero');
+ const customer=lookupClient(t);selectParty(x,customer?.id);
+ if(!customer)missing.push('un cliente activo de Mi red. Elige uno en el formulario si el nombre no es claro');
  if(x.dest<0||(/guadalajara|gdl/.test(t)&&/ciudad de mexico|cdmx/.test(t)))missing.push('destino único, Guadalajara o CDMX');
  if(x.weight===''||x.weight<=0||x.weight>32)missing.push('peso de carga válido en toneladas');
  if(x.trade<0||(/nacional/.test(t)&&/importa/.test(t)))missing.push('operación nacional o importación');
@@ -3165,16 +3702,16 @@ function qSetup(){
  if(!m||!v||+m[1]<1||!Number(v[1].replace(',','.')))missing.push('tarimas y volumen en m³');
  else{x.pallets=Number(m[1]);x.volume=Number(v[1].replace(',','.'))}
  }
- if(pickBest()===undefined)missing.push('capacidad de la red');
+ if(pickBest(true)===undefined)missing.push('unidad y chofer disponibles en Mi red');
  pendingPlan=x;x=prev;
  if(missing.length){
- el('qpanel').innerHTML=`<div class="qpreview">${qBtn('edit','Editar pedido','arrow-left','naked')}<span class="eyebrow">Revisión necesaria</span><h2 id="qTitle" tabindex="-1">Antes de dar precio</h2><p>Este atajo necesita confirmar algunos datos. Corrige el pedido o continúa con la revisión manual.</p><ul class="missingQ">${missing.map(s=>'<li>'+s+'</li>').join('')}</ul>${qBtn('manual','Revisar en el formulario','list-checks','primary')}<small>El piloto usa el cliente de prueba Alimentos Estero y un horario fijo. No se envió ninguna propuesta.</small></div>`;
+ el('qpanel').innerHTML=`<div class="qpreview">${qBtn('edit','Editar pedido','arrow-left','naked')}<span class="eyebrow">Revisión necesaria</span><h2 id="qTitle" tabindex="-1">Antes de dar precio</h2><p>Este atajo necesita confirmar algunos datos. Corrige el pedido o continúa con la revisión manual.</p><ul class="missingQ">${missing.map(s=>'<li>'+s+'</li>').join('')}</ul>${qBtn('manual','Revisar en el formulario','list-checks','primary')}<small>El piloto reconoce nombres del catálogo y un horario fijo. No se envió ninguna propuesta.</small></div>`;
  }else{
- x=pendingPlan;x.offer=pickBest();initialBudget();x.driver=people().findIndex(op=>!deny(op));x.confirmed=true;
+ x=pendingPlan;x.offer=pickBest(true);initialBudget();x.driver=people().findIndex(op=>!deny(op));x.confirmed=true;
  const price=x.rate;
  el('qpanel').innerHTML=`<form id="qForm" class="qpreview" aria-labelledby="qTitle">
  <div class="qbetween">${qBtn('edit','Editar pedido','arrow-left','naked')}${badge('Borrador interno')}</div>
- <div><h2 id="qTitle" tabindex="-1">${path()}</h2><p>${desc()}</p><small>Día 1 · 08:00 → ${tm(arrival())} · Referencia vial de ${plan().km} km</small></div>
+ <div><h2 id="qTitle" tabindex="-1">${path()}</h2><p>${client()} · ${desc()}</p><small>Día 1 · 08:00 → ${tm(arrival())} · Referencia vial de ${plan().km} km</small></div>
  <div class="qpicked"><b>${esc(off().carrier)} · ${esc(off().unit)}</b><small>${configs[kind()]} · ${off().cap} t disponibles</small><small>${esc(people()[x.driver].name)} · ${drivers[people()[x.driver].lic]}</small></div>
  <div>${pair('Compra de transporte',usd(off().price))+pair('Anticipo incluido',usd(advance()))}
  ${num('qPrice','Precio al cliente en MXN',price,off().price)}
@@ -3193,7 +3730,7 @@ function quoteDraft(manual){
  x=pendingPlan;x.id=++seq;trips.push(x);pendingPlan=null;
  if(manual){x.step=0;x.confirmed=false;return renderStep()}
  let rate=+el('qPrice').value;
- publish();choose(x.offer);driver(x.driver);x.rate=rate;send();renderStep()
+ const assignedIndex=x.driver;publish();choose(x.offer);driver(assignedIndex);x.rate=rate;send();renderStep()
 }
 function dictar(){
  if(!speechEngine)return;
@@ -3228,7 +3765,8 @@ function marginLabel(rate,buy){return usd(rate-buy)+' · '+((rate-buy)/rate*100)
 function offForPending(){let previous=x;x=pendingPlan;let n=off().price;x=previous;return n}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hub]'))stopRecord()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRecord()});
-entrada();
+window.addEventListener('hashchange',()=>{if(location.hash==='#htitle')return;stopRecord();if(!openFromLink()&&!location.hash)entrada()});
+if(!openFromLink())entrada();
 
 
 
