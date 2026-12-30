@@ -1972,6 +1972,145 @@ body:has(#netEditor[open]){overflow-y:hidden}
  #hub .netTitle button{gap:3px}
  #hub .netTitle button .ic{display:none}
 }
+
+/* Expedientes y facturación */
+.flowHome,.adminBar,.billBack,.controlFilters,.controlFilters label,.checkLinks,.stampOk,.billBanner,.billBanner span,.checkFile>div{display:flex;align-items:center;gap:10px}
+#hub .fast .qintro{margin-bottom:2px}
+#hub .flowHome{margin-bottom:13px;gap:18px}
+#hub .flowHome button,#hub .adminBar button{background:none;border:0;border-radius:0;color:#50647a;min-height:44px;padding:6px 1px;font-weight:650;font-size:14px}
+#hub .flowHome button:hover,#hub .adminBar button:hover{color:var(--green)}
+#hub .flowHome b{border-radius:6px;background:#ffedcf;color:#8e5106;padding:2px 7px}
+#hub.composing .flowHome,#hub.drafting .flowHome{display:none}
+#hub .adminBar{gap:24px;border-bottom:1px solid var(--stroke);margin:-10px 0 22px}
+#hub .adminBar button{border-bottom:3px solid transparent}
+#hub .adminBar button.picked{border-color:var(--green);color:var(--green)}
+#hub .adminBar .ic,#hub .flowHome .ic{height:17px;width:17px}
+.controlStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+#hub .controlStats button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;justify-items:start;text-align:left;gap:3px 14px;padding:18px 20px;border:1px solid var(--stroke);border-radius:15px;min-width:0;font-size:14px;font-weight:550;color:#52687e}
+#hub .controlStats .ic{grid-row:1/-1;width:38px;height:38px;padding:9px;border-radius:11px;background:#edf3f9;color:#466583}
+#hub .controlStats :nth-child(2) .ic{background:#fce6e6;color:#a33335}
+#hub .controlStats :nth-child(3) .ic{background:#fff0d3;color:#9f5b0b}
+#hub .controlStats button b{font-size:25px;line-height:1.1;color:var(--deep)}
+#hub .controlStats button.picked{background:var(--deep);color:#d6e5f1;border-color:transparent}
+#hub .controlStats button.picked b{color:white}
+#hub .controlStats button.picked .ic{color:#83e5cf;background:#ffffff14}
+#hub .controlStats button:hover{border-color:var(--green)}
+#hub .controlBody{padding:0;margin-bottom:16px;--inset:24px}
+#hub .controlBody>.lineh{padding:20px var(--inset);flex-wrap:wrap;gap:12px}
+#hub .controlFilters label:has(input){border:1px solid #bccbd9;padding:0 12px;border-radius:10px}
+#hub .controlFilters label:focus-within{outline:2px solid var(--green)}
+#hub .controlFilters input{width:225px;border:0;background:none;padding:0;min-height:43px;outline:0;font-size:14px}
+#hub .controlFilters .field label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#hub .controlFilters .field{margin:0;gap:0}
+#hub .controlFilters select{font-size:14px;min-height:45px}
+#hub .controlRow,.controlHead{display:grid;width:100%;padding:15px var(--inset);text-align:left;align-items:center;gap:12px 20px;font-size:14px;border:0;border-top:1px solid #e6ebf1;line-height:1.4;border-radius:0;background:none;font-weight:500;color:var(--deep);min-width:0}
+#hub .controlRow:hover{background:#f0f9f8}
+#hub .controlRow:last-child{border-radius:0 0 16px 16px}
+#hub .controlRow .ic{height:17px;width:17px;color:#668298}
+#hub .controlRow span{overflow-wrap:anywhere}
+#hub .controlRow small,.stampOk small{display:block;margin-top:3px;color:#546b81;font-size:13px}
+#hub .controlRow .stateTag{justify-self:start;min-height:25px}
+.stateTag.red{background:#ffebeb;color:#a33335}
+#hub .controlHead{background:#f4f7fa;color:#51677e;font-size:12px;font-weight:700;padding-block:12px}
+.fileLine,.billingLine{grid-template-columns:1.15fr 1.65fr 1fr .85fr 18px}
+#hub .savedFile:not(:empty),#contactLog p{font-size:14px;color:#006956;background:#e1f7ee;padding:11px 18px;line-height:1.55}
+#hub .noneControl{padding:24px}
+#hub .checkLinks{flex-wrap:wrap;gap:0 14px}
+#hub .checkLinks button{padding:5px 0;font-size:13px}
+#hub .clearance{background:#f1f6fa;border-radius:12px;padding:15px}
+.checkFile{border-top:1px solid var(--stroke);padding-top:14px;display:grid;gap:11px}
+.checkFile>div,.billBack,.billBanner{justify-content:space-between}
+.checkFile>div{flex-wrap:wrap}
+.checkFile .chk input{height:19px;width:19px}
+#netEditor .checkFile label{font-size:14px}
+#netEditor .checkFile .field{min-width:160px}
+#netEditor .controlForm input:user-invalid,#hub #coverTo:user-invalid{border:2px solid #b23139}
+#netEditor .controlForm p,#netEditor .controlForm small{line-height:1.5}
+#netEditor .controlForm details p{font-size:14px}
+#netEditor .controlForm summary{cursor:pointer}
+#hub .billBanner{border-radius:18px;background:#102f47;color:white;gap:24px;padding:26px 30px;margin-bottom:22px}
+#hub .billBanner span{color:#bee2e4;font-size:14px;font-weight:600}
+#hub .billBanner strong{display:block;font-size:clamp(25px,2.6vw,34px);margin-block:6px}
+#hub .billBanner small,#hub .billBanner p{color:#ccdae9;font-size:14px;line-height:1.5}
+#hub .billBanner h2{font-size:18px;color:white;margin-bottom:4px}
+#hub .billBanner>div:nth-child(2){max-width:390px}
+#hub .billBanner button{background:#87e3c9;color:#0c3440;border:0;flex-shrink:0}
+#hub .billBanner button:hover{background:#c0f9e9}
+#hub .billBack{margin:-8px 0 14px;flex-wrap:wrap;gap:3px 9px}
+#hub .billBack button{padding:0}
+#hub .taxDetails{padding-top:15px;border-top:1px solid var(--stroke)}
+#hub .taxDetails summary{margin-bottom:10px}
+#hub .controlPage .cost{gap:10px}
+#hub .controlPage .cost b{overflow-wrap:anywhere;text-align:right}
+#hub .controlPage .totalBill .cost{border-top:1px solid var(--stroke);padding-top:12px;font-size:19px;font-weight:bold}
+#hub .controlPage .totalBill b{color:var(--green)}
+#hub .stampOk{background:#e3f8ef;padding:14px 16px;border-radius:12px;color:#046557}
+#hub .stampOk .ic{width:22px;height:22px;flex:none}
+#desk .topTrip .privateChat{background:none;border:0;color:var(--green);min-height:40px;padding:4px 0;display:inline-flex;justify-content:flex-start;gap:8px;align-items:center;font-size:14px}
+@media(max-width:960px){
+ #hub .controlStats button{padding:14px;gap:4px 8px}
+ #hub .controlStats button .ic{width:30px;height:30px;padding:6px}
+ #hub .billBanner{flex-wrap:wrap;gap:18px}
+ #hub .controlBody{--inset:16px}
+ #hub .controlRow,#hub .controlHead{column-gap:10px}
+}
+@media(max-width:760px){
+ #hub .controlStats{grid-template-columns:1fr 1fr;gap:9px}
+ #hub .controlStats button{font-size:13px;padding:12px 10px}
+ #hub .controlStats button b{font-size:21px}
+ #hub .controlHead{display:none}
+ #hub .controlRow{grid-template-columns:minmax(0,1fr) auto 16px;gap:6px 8px;font-size:14px}
+ #hub .controlRow>span:first-child{grid-column:1/3;grid-row:1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-right:88px;min-height:26px}
+ #hub .controlRow>span:nth-child(2){grid-column:1;grid-row:2}
+ #hub .controlRow>span:nth-child(3){grid-column:2;grid-row:2;text-align:right;font-size:13px}
+ #hub .controlRow>span:nth-child(4){grid-column:2;grid-row:1;justify-self:end;font-size:11px;padding:4px 7px}
+ #hub .controlRow>.ic{grid-column:3;grid-row:1/3}
+ #hub .controlRow small{margin:0;font-size:12px}
+ #hub .controlFilters{width:100%;display:grid;grid-template-columns:1fr minmax(128px,35%)}
+ #hub .controlFilters input,#hub .controlFilters select{width:100%;min-width:0;font-size:16px}
+ #hub .controlFilters label{min-width:0}
+ #hub .adminBar{margin-top:-5px;gap:0;justify-content:space-between}
+ #hub .adminBar button{font-size:13px}
+ #hub .billBanner{display:grid;gap:14px;padding:20px}
+ #hub .billBack button{font-size:13px}
+ #hub .controlPage .cost{font-size:14px;flex-wrap:wrap}
+ #hub .controlPage select{white-space:normal;height:auto;font-size:16px}
+}
+@media(max-width:540px){
+ #hub .controlFilters{grid-template-columns:minmax(0,1fr)}
+ #hub .controlFilters .field{min-width:0}
+ #hub .adminBar .ic{display:none}
+ #hub .controlBody{--inset:13px}
+ #hub .flowHome button{font-size:13px}
+ #hub .flowHome{margin-bottom:8px}
+ #hub .controlPage .hh .demoTag{display:none}
+}
+@media(max-width:370px){
+ #hub .controlStats button .ic{display:none}
+ #hub .controlStats button{grid-template-columns:1fr}
+ #hub .controlRow{grid-template-columns:1fr auto}
+ #hub .controlRow>.ic{display:none}
+ #hub .controlRow>span:first-child{padding-right:85px}
+ #hub .controlRow>span:nth-child(3){max-width:101px}
+ #hub .controlRow>span:nth-child(4){grid-column:1/3}
+ #hub .controlRow>span:first-child small{display:none}
+}
+#hub .roleWarning{padding:14px;background:#fff4e1;color:#704818;border-radius:10px}
+#hub .adminBar{margin-top:0}
+@media(max-width:805px){#hub .issuedGrid aside{grid-row:1}}
+@media(min-width:806px){#hub .controlPage .hh{margin-top:18px}}
+#hub .documentGuide{margin:-4px 0 18px;color:var(--green);font-size:14px}
+#hub .documentGuide summary{cursor:pointer;font-weight:650}
+#hub .documentGuide dl{display:grid;gap:4px;margin:14px 0 12px}
+#hub .documentGuide dd{margin:0 0 8px;color:var(--deep)}
+#hub .documentGuide dt{font-weight:bold}
+#hub .documentGuide a{color:var(--green);text-decoration:underline}
+#hub .documentGuide p{font-size:14px;line-height:1.5;margin-top:5px}
+#netEditor .fileTarget{background:#f0f8f7;box-shadow:0 0 0 10px #f0f8f7;border-top-color:transparent;border-radius:6px}
+#netEditor .checkFile{padding:10px 0}
+#netEditor .controlForm .netActions{position:sticky;bottom:0;background:white;padding:12px 0;box-shadow:0 12px 0 white}
+#netEditor .controlForm{scroll-padding-bottom:80px}
+#netEditor .controlForm input{scroll-margin-bottom:85px}
 </style>
 </head>
 <body>
@@ -2684,6 +2823,7 @@ function options(){
 const off=()=>x.chosen||options()[x.offer];
 function issue(o){
  if(!o)return 'Unidad sin registro';
+ if(o.external&&(!o.confirmed||o.until<through(x)))return 'Expediente externo por revisar';
  if(o.truckId){const problem=vehicleProblem(o);if(problem)return problem}
  if(o.equipment!==kind())return 'La configuración no coincide con el plan';
  if(x.mode===1&&(x.pallets>(o.equipment===2?10:26)||x.volume>(o.equipment===2?40:85)))return 'El espacio de ejemplo no cubre tarimas o volumen';
@@ -2699,6 +2839,7 @@ function people(){
 }
 function deny(p){
  if(!p||p.reason)return p?.reason||'Chofer no disponible';
+ if(p.until!==undefined&&p.until<through(x))return 'La licencia no cubre el viaje';
  return !p.ok?'Pendiente de vigencia, disponibilidad o descanso':!((p.lic===permit(kind()))||(kind()===2&&p.lic===0))?'Sin habilitación verificada para este equipo y carga':''
 }
 function docs(){
@@ -2752,7 +2893,7 @@ function leaveMap(){
 function showHub(content,top=true){
  if(view!=='directory')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
- root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
+ root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN antes de IVA, salvo desglose fiscal · Los cambios duran hasta recargar la página.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
  if(top){window.scrollTo(0,0);el('htitle')?.focus({preventScroll:true})}
 }
@@ -2812,13 +2953,14 @@ function requestView(){
 function offerPage(){
  const a=x.type==='A';
  return `<div class="grid"><section class="panel stack">
+ ${a?'<small>Las ofertas de muestra incluyen la revisión externa de permisos, unidad y pólizas para el viaje.</small>':`<div class="field"><label for="coverTo">Cobertura necesaria hasta el regreso</label><input type="date" required id="coverTo" value="${through(x)}" min="${inDays(0)}" max="2099-12-31"><small>Salida hoy · incluye un día de margen por demora. Ajusta la fecha según la ruta.</small></div>`}
  <div class="lineh spread"><h2>${a?'Propuestas recibidas':'Capacidad de mi red'}</h2>${badge(options().filter(o=>!issue(o)).length+' viables')}</div>
  ${!a?`<small>${client()} · Responsable interno · ${esc(coord(x))}</small>`:''}
  <p>${a?'El cliente elige la oferta. Solo se muestran propuestas ficticias.':'Se comparan las unidades de Mi red con el equipo solicitado. Revisa la carga útil y el espacio disponible.'}</p>
  ${options().map((o,i)=>`<div class="offer ${issue(o)?'bad':''} ${!issue(o)&&i===pickBest()?'top':''}"><div class="spread lineh"><h3>${esc(o.carrier)}</h3><strong>${usd(o.price)}</strong></div>
  <small>${esc(o.unit)} · ${configs[o.equipment]} · ${o.cap} t de capacidad${o.truckId?' · '+measures(ref('trucks',o.truckId)):''}</small>
  ${o.truckId&&!issue(o)&&!crewFromBook(o).some(d=>!deny(d))?badge('Falta un chofer compatible','alert'):''}
- <div class="spread lineh">${issue(o)?badge(issue(o),'alert'):`<span>${i===pickBest()?badge('Menor costo')+' ':''}Lista en ${o.minutes} min</span>${B('choose-'+i,a?'Elegir oferta':'Asignar',i===pickBest()?'primary':'')}`}</div></div>`).join('')}
+ <div class="spread lineh">${issue(o)?badge(issue(o),'alert'):`<span>${i===pickBest()?badge('Menor costo')+' ':''}Lista en ${o.minutes} min</span>${B('choose-'+i,a?'Elegir oferta':'Asignar',i===pickBest()?'primary':'')}`}</div>${a?'':fileLinks(o)}</div>`).join('')}
  ${options().length?'':box('Falta equipo en tu red','Registra una unidad con la configuración solicitada.','warn')}
  ${B('newtruck',a?'Simular oferta de un transportista':'Registrar unidad en mi red','','truck')}
  ${a?'':B('addProvider','Registrar transportista','quiet','plus')}
@@ -2832,6 +2974,9 @@ function regTruck(){
  ${field('org','Nombre comercial','Fletes Océano')+field('vehicle','Identificador de unidad','OCE-12')+sel('equipment','Configuración de esta unidad',configs,kind())}
  <div class="formrow">${num('cap','Capacidad disponible (t)',capacity(kind()),.1,32,.1)+num('priceOffer','Oferta total (MXN)',ratesFor()-400,100)} </div>
  ${num('minute','Minutos para estar lista',30,0,600)}
+ <div class="field"><label for="extUntil">Cobertura del expediente hasta</label><input type="date" required min="${through(x)}" id="extUntil" value="${inDays(90)}"></div>
+ ${check('extOk','Se revisaron permiso, tarjetas, pólizas y verificaciones de esta oferta externa.')}
+
  <small>La capacidad disponible se declara después de descontar equipo y otras cargas. Es un registro de prueba por solicitud. La oferta se compara antes de asignar.</small>
  <div class="end">${B('cancelReg','Cancelar')+primary('Guardar propuesta','saveTruck')}</div></form>`)
 }
@@ -2839,6 +2984,7 @@ function regDriver(){
  view='driver';
  showHub(`${heading('Transportista · '+esc(off().carrier),'Registrar operador',esc(off().unit)+' · '+configs[kind()])}<form class="panel stack formbound">
  ${field('opName','Nombre de ejemplo','Daniel Rivera')+sel('lic','Alcance de la licencia federal',drivers,permit(kind()))}
+ <div class="field"><label for="opUntil">Vigencia de la licencia</label><input type="date" required min="${through(x)}" id="opUntil" value="${inDays(90)}"></div>
  ${check('vig','Vigencia, capacitación y aptitud verificadas.')+check('rest','Disponible para la cita y con descansos validados.')}
  <small>Validación ficticia del expediente. No ingreses números de licencia ni datos de personas reales.</small>
  <div class="end">${B('cancelReg','Cancelar')+primary('Guardar operador','saveOp')}</div></form>`)
@@ -2848,7 +2994,7 @@ function assign(){
  ${box(esc(off().carrier)+' · '+esc(off().unit),configs[kind()]+' · '+off().cap+' t disponibles. Habilitación de referencia para esta configuración, '+drivers[permit(kind())]+'.','')}
  <p>La selección compara el equipo y el alcance acreditado en este expediente de prueba. La licencia E puede tener distintas modalidades.</p>
  ${people().length?'':box('Faltan choferes','Registra un chofer para este transportista.','warn')}
- ${people().map((op,i)=>`<div class="offer ${deny(op)?'bad':''}"><div class="lineh spread"><b>${esc(op.name)}</b>${deny(op)?badge('En revisión','alert'):B('person-'+i,'Asignar','primary')}</div><small>${drivers[op.lic]}</small><p>${deny(op)||'Disponible · descanso y expediente revisados'}</p></div>`).join('')}
+ ${people().map((op,i)=>`<div class="offer ${deny(op)?'bad':''}"><div class="lineh spread"><b>${esc(op.name)}</b>${deny(op)?badge('En revisión','alert'):B('person-'+i,'Asignar','primary')}</div><small>${drivers[op.lic]}</small><p>${esc(deny(op)||'Disponible · descanso y expediente revisados')}</p>${op.crewId?fileLinks(off(),op):''}</div>`).join('')}
  <div class="buttons">${B('newdriver','Registrar operador','','user-round')+B('change','Cambiar unidad','quiet')}</div></section>
  <aside class="stack">${box('Salida condicionada','Los controles de documentos y ruta se revisan después de aceptar la tarifa. El permiso profesional por sí solo no autoriza el despacho.','warn')+routeCard()}</aside></div>`
 }
@@ -2886,14 +3032,16 @@ function docView(){
  const total=docs().length,done=x.docs.filter(Boolean).length;
  return `<div class="grid"><section class="panel stack">
  <div class="lineh spread"><h2>Expediente de salida</h2>${badge(done+' de '+total+' revisados',done===total?'':'alert')}</div>
- <p>Marca cada revisión de prueba. En producción se vincularía evidencia con fecha, vigencia y responsable.</p>
- <div>${docs().map(([h,b,o],i)=>`<div class="doc">${check('docv'+i,`<b>${h}</b><small>${b}</small><span>${o}</span>`,!!x.docs[i])}</div>`).join('')}</div>
+ <p>Confirma los requisitos del viaje. El comprobante fiscal se revisa por separado.</p>
+ ${clearancePanel()}
+ <div>${docs().map(([h,b,o],i)=>`<div class="doc">${i===2?`<b>Fiscal · ${x.bill?'Emisión simulada':'Pendiente de emitir'}</b><small>${b}</small>`:check('docv'+i,`<b>${h}</b><small>${b}</small><span>${o}</span>`,!!x.docs[i])}</div>`).join('')}</div>
  <small>Ejemplos del piloto. La lista final depende de mercancía, configuración, régimen y jurisdicción. No emite CFDI ni valida permisos reales.</small>
  </section><aside class="stack"><div class="panel stack">
- <h2>${done===total?'Revisión completa':'Salida pendiente'}</h2>
+ <h2>${done===total&&!dispatchProblem()?'Revisión completa':'Salida pendiente'}</h2>
  <p>${esc(off().unit)} · ${esc(selectedOp().name)}</p>
- ${box(done===total?'Lista para simular despacho':'Falta verificar',docs().filter((_,i)=>!x.docs[i]).map(d=>d[0]).join(' · ')||'Todas las áreas marcaron su revisión.',done===total?'':'warn')}
- ${done===total?'':B('complete','Simular verificaciones pendientes','','list-checks')}
+ ${dispatchProblem()?box('Asignación bloqueada',esc(dispatchProblem()),'warn'):box(done===total?'Lista para simular despacho':'Falta verificar',docs().filter((_,i)=>!x.docs[i]).map(d=>d[0]).join(' · ')||'Todas las áreas marcaron su revisión.',done===total?'':'warn')}
+ ${docs().every((_,i)=>i===2||x.docs[i])?'':B('complete','Simular revisiones operativas','','list-checks')}
+ ${flow('bill:'+x.id,x.bill?'Ver factura de prueba':'Revisar y facturar','receipt',x.bill?'':'primary')}
  ${primary('Confirmar salida','dispatch','truck')+B('preview','Ruta e historial','','route')}</div>${box('Solo para la demo','Una marca equivale a una confirmación simulada. Una demora en aduana mantiene el viaje pendiente hasta resolverla.')}</aside></div>`
 }
 function incident(){
@@ -2921,10 +3069,10 @@ function endView(){
  const cost=x.type==='B'?off().price+x.extra:advance()+x.extra;
  return `<div class="grid"><section class="panel stack"><h2>Conciliación del viaje</h2>
  ${box('Entrega y evidencia recibidas',path()+' · '+timeText(arrival()+delta()+30)+'. Acuse de entrega de ejemplo.','')}
- <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total para prefactura',usd(priceFinal()))}</div>
+ <div>${pair('Cotización aceptada',usd(x.rate))+pair('Extra aceptado por el cliente',usd(customerExtra()))+pair('Total comercial antes de IVA',usd(priceFinal()))}</div>
  ${x.pass===-1?box('Cargo objetado y absorbido','Se retira el cargo de '+usd(x.extra)+' para el cliente. Se conserva la evidencia de la objeción.','warn'):''}
  <div>${x.type==='B'?pair('Compra más gastos comprobados',usd(cost))+pair('Margen bruto final',usd(priceFinal()-cost)):pair('Saldo antes de otros costos del transportista',usd(priceFinal()-cost))}</div>
- ${B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
+ ${flow('bill:'+x.id+':'+(x.pass===1&&x.extra?'extra':'base'),x.pass===1&&x.extra?'Revisar cargo aprobado':'Ver facturación','receipt')+B('live','Abrir mapa e historial completo','','history')+primary('Regresar a la bandeja','home')}</section>
  <aside class="panel stack"><h2>Liquidación del operador</h2><div>${pair('Anticipo original',usd(advance()))+pair('Reserva consumida',usd(Math.min(reserve(),x.extra)))+pair('Exceso autorizado',usd(Math.max(0,x.extra-reserve())))+pair('Total comprobado',usd(advance()+x.extra))+pair('Reserva no utilizada',usd(Math.max(0,reserve()-x.extra)))}</div><small>Los montos simulan una liquidación sin saldo pendiente. No se transfirió dinero ni se emitió una factura.</small></aside></div>`
 }
 function renderStep(top=true){
@@ -2958,7 +3106,7 @@ function selectedOp(){return x.assigned||people()[x.driver]}
 function driver(i){x.driver=i;x.assigned={...people()[i]};x.step=3;tickLog(380,'Operador asignado',esc(people()[i].name)+' · '+drivers[people()[i].lic],'Transportista','Solicitud',null,false,true)}
 function send(){
  x.step=4;tickLog(390,'Presupuesto preparado',usd(advance())+' de anticipo y '+usd(reserve())+' de reserva.','Transportista','Gastos',null,false,true);
- tickLog(395,'Cotización presentada',usd(x.rate)+' MXN antes de IVA.',x.type==='A'?'Transportista':'Intermediario','Solicitud',null,true,false);
+ tickLog(395,'Cotización presentada',usd(x.rate)+' MXN antes de IVA, salvo desglose fiscal.',x.type==='A'?'Transportista':'Intermediario','Solicitud',null,true,false);
 }
 function approve(){
  x.step=5;tickLog(400,'Precio aceptado',usd(x.rate)+' MXN. Salida sujeta a revisión.','Cliente','Solicitud',null,true,false)
@@ -3005,7 +3153,7 @@ function finish(){
  log(arrival()+delta()+30,'Entrega confirmada','Acuse de entrega de ejemplo · '+folio()+'-POD.','Receptor','Documentos',1);
  if(x.pack===0)log(arrival()+delta()+32,'Retorno de vacío programado','Se abre un movimiento de retorno separado.','Tráfico','Ruta',null,false,true);
  log(arrival()+delta()+35,'Liquidación del operador',usd(advance()+x.extra)+' comprobados.','Transportista','Gastos',null,false,true);
- log(arrival()+delta()+40,'Viaje cerrado',usd(priceFinal())+' MXN para prefactura.','Administración','Gastos',null,true,false)
+ log(arrival()+delta()+40,'Viaje cerrado',usd(priceFinal())+' MXN antes de impuestos.','Administración','Gastos',null,true,false)
 }
 function seed(){
  x=fresh('A');x.id=82;x.dest=1;x.load=0;x.trade=1;x.mode=1;x.pack=1;x.weight=4;publish();choose(0);driver(0);send();approve();docs().forEach((d,i)=>mark(i,true));depart();advanceGPS();reach(false);finish();trips.push(x);
@@ -3089,6 +3237,7 @@ function timeline(keep=false){
  <div class="spread lineh"><span class="stateTag ${/Espera|demora|Detenida|Extra/.test(end)?'amber':preview?'blue':'mint'}">${end}</span><small>${code} · Demo</small></div>
  <h1 tabindex="-1">${name.replace(' → ',' '+ico('arrow-right')+' ')}</h1>
  <div class="rolesH" role="group" aria-label="Vista del viaje">${['Operaciones','Cliente','Conductor'].map((a,i)=>tab('see-'+i,a,i===persona)).join('')}</div>
+ ${!preview&&!originFleet&&persona===0&&x.step===6?flow('contact','Contactar chofer','message-square','privateChat'):''}
  <div class="etaInfo">${etaText?'<b>'+ico('calendar-clock')+etaText+'</b>':''}<p>${info}</p></div>
  ${progressActions?'<div class="nextH">'+progressActions+'</div>':''}</div>
  <div class="pad mesh events">
@@ -3148,16 +3297,21 @@ function controls(ev){
  if(k==='newdriver')return x.type==='B'?editRecord('crew',0,()=>renderStep(),{provider:off().provider,lic:permit(kind())}):regDriver();
  if(k==='cancelReg')return renderStep();
  if(k==='choose'&&!issue(options()[n]))choose(n);
- if(k==='person'&&!deny(people()[n]))driver(n);
+ if(k==='person'&&!deny(people()[n])){
+  if(issue(x.chosen))return err(issue(x.chosen)+' · Cambia o revisa la unidad.');
+  driver(n)
+ }
+ if(k==='editRequest'&&x.bill)return err('Anula primero la emisión simulada en Facturación para volver a planear.');
  if(k==='editRequest'){x.approved=false;x.docs=[];x.chosen=null;x.assigned=null;x.step=0;x.confirmed=false;x.custom=null;tickLog(370,'Solicitud en revisión','Se revisará la carga antes de pedir nuevas ofertas.','Cliente')}
  if(k==='change'){x.chosen=null;x.assigned=null;x.step=1;x.operator=null;tickLog(388,'Reasignación abierta','Revisar disponibilidad con la red.','Tráfico','Solicitud',null,false)}
  if(k==='changeDriver'){x.assigned=null;x.step=2;}
  if(k==='saveTruck'){
  if(!valid())return;
- x.custom={carrier:el('org').value,unit:el('vehicle').value,price:+el('priceOffer').value,minutes:+el('minute').value,equipment:+el('equipment').value,cap:+el('cap').value};
+ if(!el('extOk').checked)return err('Confirma el expediente de la oferta externa.');
+ x.custom={external:true,confirmed:true,until:el('extUntil').value,carrier:el('org').value,unit:el('vehicle').value,price:+el('priceOffer').value,minutes:+el('minute').value,equipment:+el('equipment').value,cap:+el('cap').value};
  tickLog(370,'Nueva oferta registrada',esc(x.custom.carrier)+' · '+usd(x.custom.price),'Transportista','Solicitud',null,x.type==='A',false)
  }
- if(k==='saveOp'){if(!valid())return;x.operator={name:el('opName').value,lic:+el('lic').value,ok:el('vig').checked&&el('rest').checked};tickLog(380,'Operador registrado','Expediente de prueba para revisión.','Transportista','Documentos',null,false)}
+ if(k==='saveOp'){if(!valid())return;x.operator={until:el('opUntil').value,name:el('opName').value,lic:+el('lic').value,ok:el('vig').checked&&el('rest').checked};tickLog(380,'Operador registrado','Expediente de prueba para revisión.','Transportista','Documentos',null,false)}
  if(k==='send'){if(!valid())return;if(x.rate<off().price)return err('En este piloto el precio no puede quedar por debajo de la compra.')}
  if(k==='reprice'){x.step=x.type==='B'?3:1;tickLog(399,'Ajuste solicitado','Se devuelve la cotización para revisión.','Cliente')}
  if(['approve','dispatch','send'].includes(k)&&dispatchProblem()){
@@ -3166,9 +3320,9 @@ function controls(ev){
  }
  if(k==='send')send();
  if(k==='approve')approve();
- if(k==='complete'){docs().forEach((_,i)=>{if(!x.docs[i])mark(i,true)});return renderStep(false)}
+ if(k==='complete'){docs().forEach((_,i)=>{if(i!==2&&!x.docs[i])mark(i,true)});return renderStep(false)}
  if(k==='dispatch'){
- if(!docs().every((_,i)=>x.docs[i]))return err('Faltan verificaciones. La unidad sigue sin autorización de salida.');
+ if(!docs().every((_,i)=>x.docs[i])||!x.bill)return err('Faltan verificaciones. '+(!x.bill?'Revisa y simula la emisión fiscal antes de salir.':'Confirma los controles operativos.'));
  depart();return journey()
  }
  if(k==='fund'){if(!valid())return;if(sum(x.delay)<=0||!el('receipt').checked)return err('Confirma los recibos y un importe adicional mayor que cero.');fund();return renderStep()}
@@ -3208,6 +3362,10 @@ function controls(ev){
 document.addEventListener('click',controls);
 root.addEventListener('change',e=>{
  const k=e.target.id,val=+e.target.value;
+ if(k==='coverTo'){
+  if(!e.target.checkValidity()){e.target.value=through(x);return err('El regreso debe ser hoy o después.')}
+  x.coverTo=e.target.value;renderStep(false);el(k).focus({preventScroll:true});return
+ }
  if(k==='whoClient'){selectParty(x,val);x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true});return}
  if(k==='whoLead'){x.leadId=val;return}
  if(k==='checkPiece'){x.piece=e.target.checked;x.confirmed=false;renderStep(false);el(k).focus({preventScroll:true});return}
@@ -3281,7 +3439,10 @@ function unavailable(key,r,exclude){
   if(r.expires<datestring(new Date()))return 'Licencia vencida';
   if(!r.rested)return 'Descanso pendiente'
  }
- const t=reserved(key,r,exclude);return t?(t.step===5?'Reservado · ':'En viaje ')+codeFor(t):''
+ const t=reserved(key,r,exclude);
+ if(t)return (t.step===5?'Reservado · ':'En viaje ')+codeFor(t);
+ if(!exclude&&owners[key]&&rowsFor(key,r).some(f=>f.stop))return 'Revisar documentos';
+ return ''
 }
 const statesFor=k=>k==='trucks'?['Disponible','Mantenimiento','Inactiva']:k==='crew'?['Disponible','En descanso','Inactivo']:['Activo','Inactivo'];
 const fold=v=>String(v).trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -3314,7 +3475,7 @@ function offersFromBook(){
 }
 function crewFromBook(offer){
  return book.crew.filter(d=>d.provider===offer.provider).map(d=>({
-  name:d.name,lic:d.lic,crewId:d.id,reason:unavailable('crew',d,x),ok:true
+  name:d.name,lic:d.lic,crewId:d.id,reason:unavailable('crew',d,x)||fileIssue('crew',d,x),ok:true
  }))
 }
 function vehicleProblem(o){
@@ -3326,20 +3487,20 @@ function vehicleProblem(o){
  if(x.mode===1&&x.volume>volume(u))return 'Volumen insuficiente';
  if(isCold(u)&&x.temp<u.cold)return 'La unidad no alcanza la temperatura solicitada';
  if(x.piece&&(x.pL>u.l||x.pW>u.w||x.pH>u.h))return 'La pieza excede las medidas útiles';
- return ''
+ return fileIssue('providers',ref('providers',u.provider),x)||fileIssue('trucks',u,x)
 }
 function dispatchProblem(){
- if(x.type!=='B')return '';
+ if(x.type!=='B')return issue(x.chosen)||deny(x.assigned);
  if(unavailable('clients',ref('clients',x.clientId)))return 'El cliente ya no está activo.';
  if(x.leadId&&unavailable('team',ref('team',x.leadId)))return 'El responsable está inactivo. Revisa su disponibilidad en Mi red.';
  const o=x.chosen;
  if(o?.truckId){
   const u=ref('trucks',o.truckId),reason=vehicleProblem(o);
   if(reason)return reason;
-  if(u.provider!==o.provider||u.name!==o.unit||u.mins>120||u.plates!==o.plates||u.boxId!==o.boxId)return 'La unidad cambió. Revisa la asignación.';
+  if(ref('providers',u.provider).name!==o.carrier||u.provider!==o.provider||u.name!==o.unit||u.mins>120||u.plates!==o.plates||u.boxId!==o.boxId)return 'La unidad cambió. Revisa la asignación.';
  }
  if(x.assigned?.crewId){
-  const d=ref('crew',x.assigned.crewId),reason=unavailable('crew',d,x);
+  const d=ref('crew',x.assigned.crewId),reason=unavailable('crew',d,x)||fileIssue('crew',d,x);
   if(reason)return reason;
   if(d.provider!==o.provider||d.lic!==x.assigned.lic||d.name!==x.assigned.name)return 'El expediente del chofer cambió. Revisa la asignación.'
  }
@@ -3362,14 +3523,16 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!directoryPaths.includes(location.hash.slice(1)))return;
+ const slug=['documentos','facturacion'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&![...directoryPaths,'documentos','facturacion'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
  const key=dirKeys[directoryPaths.indexOf(location.hash.slice(1))];
- if(!key)return false;
  if(editor.open)editor.close();
+ if(location.hash==='#documentos'){fileCenter();return true}
+ if(location.hash==='#facturacion'){billCenter();return true}
+ if(!key)return false;
  directory(key);return true
 }
 const countFor=(k,id)=>book[k].filter(v=>v.provider===id).length;
@@ -3397,7 +3560,7 @@ function directory(key='clients',owner=0,keep=false,message=''){
  const group=key==='trucks'||key==='crew',pool=book[key],ok=pool.filter(r=>!unavailable(key,r)).length;
  const add=(key==='trucks'?'Nueva ':'Nuevo ')+singular;
  const filters=['Todos',group?'Disponibles':'Activos',group?'No disponibles':'Inactivos'];
- showHub(`<div class="net">
+ showHub(`${adminBar("net")}<div class="net">
  <div class="hh lineh spread"><div><div class="eyebrow">Administración</div><h1 id="htitle" tabindex="-1">Mi red</h1></div>
  <span class="privateNote">${ico('lock-keyhole')} Datos ficticios · Solo esta sesión</span></div>
  <div role="group" class="dirTabs" aria-label="Catálogos">${dirKeys.map((k,i)=>`<button type="button" data-dir="tab" data-arg="${i}" aria-pressed="${k===key}">${ico(dirConfig[k][2])}<span>${dirConfig[k][0]}</span><b>${book[k].length}</b></button>`).join('')}</div>
@@ -3445,6 +3608,7 @@ function displayRecord(key,id){
  let related=key==='providers'?action('Ver unidades','trucks')+action('Ver choferes','crew'):key==='clients'&&!r.state?action('Preparar plan','plan'):'';
  editor.innerHTML=`<div class="netModal"><div class="netModalTitle"><span class="eyebrow">${title}</span><button type="button" data-close>Cerrar</button></div>
  <div class="netLabel"><h2 id="netHeading">${esc(r.name)}</h2>${statusPill(key,r)}</div>
+ ${owners[key]?`<div class="netActions">${fileButton(key,id,'Documentos · '+rowsFor(key,r).filter(f=>f.ok&&!f.stop).length+' de '+rowsFor(key,r).length)}${key==='crew'?flow('driver:'+id,'Contactar chofer','message-square'):''}</div>`:''}
  <div class="netInfo">${vals.slice(1).map((v,i)=>pair(headers[i+1],esc(v))).join('')+extra}</div>
  ${links.length?`<div class="linked"><h3>Viajes vinculados</h3>${links.map(t=>`<button type="button" data-trip="${t.id}">${codeFor(t)} · ${phaseName(t)} ${ico('chevron-right')}</button>`).join('')}</div>`:''}
  <div class="netActions"><button type="button" data-edit>${ico('square-pen')} Editar</button>${related}</div></div>`;
@@ -3518,7 +3682,7 @@ function editRecord(key,id=0,after=null,defaults={}){
   for(const k of ['lead','equipment','cap','l','w','h','mins','lic','cold'])if(v(k))item[k]=+read(k);
   for(const k of Object.keys(sets))if(v(k))item[k]=sets[k][+read(k)];
   if(key==='crew')item.rested=v('rested').checked;
-  if(old&&reserved(key,old)&&reserved(key,old).step===6&&(old.name!==item.name||old.provider!==item.provider||old.plates!==item.plates||old.equipment!==item.equipment||old.lic!==item.lic)){
+  if(old&&reserved(key,old)&&reserved(key,old).step===6&&(old.boxId!==item.boxId||old.name!==item.name||old.provider!==item.provider||old.plates!==item.plates||old.equipment!==item.equipment||old.lic!==item.lic)){
    return fail('name','Hay un viaje en curso. Conserva la identidad, empresa y configuración hasta el cierre.')
   }
   if(key==='trucks'){
@@ -3526,10 +3690,11 @@ function editRecord(key,id=0,after=null,defaults={}){
    if(book.trucks.some(r=>r!==old&&fold(r.plates)===fold(item.plates)))return fail('plates','Estas placas ya están registradas.');
    if(item.cap>capacity(item.equipment))return fail('cap','En este ejemplo la capacidad máxima es de '+capacity(item.equipment)+' t.');
   }
+  checkIdentity(key,old,item);
   if(old)Object.assign(old,item);else book[key].unshift(item);
   editor.close();
   if(after)return after(item);
-  directory(key,0,false,(old?'Se actualizó ':'Se registró ')+item.name+'.');
+  directory(key,0,false,(old?'Se actualizó ':'Se registró ')+item.name+'.'+(owners[key]&&rowsFor(key,old||item).some(f=>f.stop)?' Abre el registro para revisar sus documentos.':''));
   const button=root.querySelector('[data-dir="view"][data-arg="'+item.id+'"]');
   button?.focus({preventScroll:true});button?.scrollIntoView({block:'nearest'})
  };
@@ -3621,8 +3786,354 @@ function spotlightCard(){
  drawMini(t.dest,progress)
 }
 
+// Expedientes del piloto federal. Las fechas civiles se leen en el calendario del dispositivo.
+const flow=(id,label,icon='',style='')=>`<button type="button" data-flow="${id}" class="${style}" ${style==='picked'?'aria-pressed="true"':''}>${ico(icon)}${label}</button>`;
+const dayGap=(start,end)=>{
+ if(window.Temporal?.PlainDate)return Temporal.PlainDate.from(start).until(Temporal.PlainDate.from(end)).days;
+ const utc=value=>{const [y,m,d]=value.split('-').map(Number);return Date.UTC(y,m-1,d)};
+ return Math.round((utc(end)-utc(start))/86400000)
+};
+function civil(value){
+ if(!value)return 'Sin fecha';
+ const [y,m,d]=value.split('-');
+ return d+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m-1]+' '+y
+}
+const filesFor={
+ providers:[['permit','Permiso SICT · servicio de carga','Alcance y titular',false],['fiscal','Perfil fiscal y contrato','Control interno',false]],
+ trucks:[['card','Tarjeta de circulación y placas','Identidad vehicular',false],['trailer','Tarjeta y placas del remolque','Equipo acoplado',false],['rc','Seguro de responsabilidad civil','Fin de cobertura',true],['inspection','Verificación físico-mecánica','Próxima revisión',true],['air','Verificación de emisiones','Próxima revisión',true],['special','Seguro y autorización para peligrosos','Fin de cobertura',true]],
+ crew:[['license','Licencia federal','Fin de vigencia',true],['skills','Capacitación y alcance','Revisión interna',false],['fit','Aptitud para operar','Revisión interna',false]]
+};
+const owners={providers:'Transportista',trucks:'Unidad',crew:'Chofer'};
+const fileSet=(key,r)=>filesFor[key].filter(([id])=>id==='trailer'?r.equipment!==2:id==='special'?r.equipment===5:true);
+function initFile(key,r,sample=false){
+ r.file={};r.audit=[];
+ for(const [id,,,dated] of fileSet(key,r)){
+  r.file[id]={ok:sample,date:sample&&dated?inDays(({inspection:96,rc:138,air:70})[id]||175):''}
+ }
+}
+for(const k of Object.keys(owners))book[k].forEach(r=>initFile(k,r,true));
+ref('trucks',1).file.rc.date=inDays(6);
+ref('trucks',2).file.air.date=inDays(14);
+ref('trucks',3).file.inspection.date=inDays(-3);
+ref('trucks',5).file.rc.date=inDays(0);
+ref('trucks',6).file.inspection.date=inDays(27);
+ref('trucks',11).file.card.ok=false;
+ref('crew',3).expires=inDays(10);
+function rowsFor(key,r){
+ return fileSet(key,r).map(([id,title,note,dated])=>{
+  const data=r.file[id]||{},date=id==='license'?r.expires:data.date;
+  const days=date?dayGap(inDays(0),date):Infinity;
+  const missing=!data.ok||(dated&&!date),stop=missing||days<0;
+  const expiry=['license','rc','special'].includes(id);
+  const status=missing?'Sin revisar':days<0?(expiry?'Vencido':'Atrasada'):days===0?(expiry?'Vence hoy':'Revisar hoy'):days<=30?'En '+days+(days===1?' día':' días'):expiry?'Vigente':'Revisado';
+  const reminder=!stop&&days<=30?(days===0?'Último día':'Aviso de '+(days<=7?7:days<=15?15:30)+' días'):'';
+  return {r,key,id,title,note,dated,date,days,reminder,ok:data.ok,stop,status,tone:stop?'red':days<=30?'amber':'mint'}
+ })
+}
+const allFiles=()=>Object.keys(owners).flatMap(k=>book[k].flatMap(r=>rowsFor(k,r)));
+const fileAlerts=()=>allFiles().filter(f=>f.tone!=='mint').length;
+const through=t=>t.coverTo&&t.coverTo>=inDays(0)?t.coverTo:inDays(1);
+function fileIssue(key,r,t){
+ if(!r)return 'Sin registro';
+ const hit=rowsFor(key,r).find(f=>f.stop||f.date&&f.date<through(t));
+ return hit?hit.title+' · '+(hit.stop?hit.status:['inspection','air'].includes(hit.id)||!hit.dated?'revisar antes del regreso':'vence antes del regreso'):''
+}
+function checkIdentity(key,old,item){
+ if(!owners[key])return;
+ if(!old)return initFile(key,item);
+ if(['name','provider','lic','plates','boxId','equipment','kind'].some(k=>old[k]!==item[k])){
+  initFile(key,item);
+ }else if(key==='crew'&&item.expires!==old.expires)old.file.license.ok=false
+}
+const fileButton=(k,id,label='Revisar expediente')=>flow('file:'+k+':'+id,label,'file-text','textLink');
+function fileLinks(o,d=null){
+ if(!o.truckId)return '<small>Mercado abierto · expediente externo de prueba, independiente de Mi red.</small>';
+ const list=d?[['crew',d.crewId]]:[['providers',o.provider],['trucks',o.truckId]];
+ return '<div class="checkLinks">'+list.map(([k,id])=>{
+  const r=ref(k,id),warn=rowsFor(k,r).find(f=>f.days<=30),problem=fileIssue(k,r,x);
+  return fileButton(k,id,owners[k]+(problem?' · Revisar':warn?' · '+warn.status:' · Verificado'))
+ }).join('')+'</div>'
+}
+function adminBar(active){
+ return `<div class="adminBar" role="group" aria-label="Administración">${[['net','Mi red','layers'],['docs','Documentos','file-check-2'],['bills','Facturación','receipt']].map(([id,text,icon])=>flow(id,text,icon,id===active?'picked':'')).join('')}</div>`
+}
+const badgeFile=f=>`<span class="stateTag ${f.tone}">${f.status}</span>`;
+let fileFilter=0,fileQuery='',fileOwner=0,filesToday=inDays(0);
+function syncDay(){
+ const today=inDays(0);
+ if(today===filesToday||editor.open||document.hidden)return;
+ filesToday=today;
+ if(view==='directory'&&el('fileRows'))fileCenter(false,'Avisos actualizados para hoy.');
+ if(view==='rapido'&&root.querySelector('.flowHome b'))root.querySelector('.flowHome b').textContent=fileAlerts()
+}
+document.addEventListener('visibilitychange',syncDay);
+setInterval(syncDay,60000);
+function guideFiles(){
+ return `<details class="documentGuide"><summary>Qué revisar en cada expediente</summary>
+ <dl><dt>Transportista · Compras y tráfico</dt><dd>Permiso federal y modalidad de servicio. Confirma titular, alcance y cobertura de carga especializada. El contrato y el perfil fiscal son controles internos.</dd>
+ <dt>Unidad y remolque · Flota</dt><dd>Placas, tarjetas, identificación y póliza de responsabilidad civil. Revisa dictamen físico-mecánico y emisiones conforme al vehículo, combustible, calendario y exenciones. La cobertura de mercancía se revisa por separado.</dd>
+ <dt>Chofer · Tráfico</dt><dd>Licencia vigente y alcance. B para carga ordinaria, C para unitarios de dos o tres ejes y E según autorización para dobles o peligrosos. Confirma capacitación, aptitud y bitácora de horas de servicio. Evita guardar historias clínicas.</dd>
+ <dt>Viaje · Despacho</dt><dd>Define quién factura y revisa Carta Porte si aplica. Confirma liberación y acceso en puerto, remesas LTL, temperatura, permisos especiales o documentos de seguridad según la carga.</dd></dl>
+ <p>Perfil federal de ejemplo. Las reglas locales y las condiciones de cada terminal se revisan aparte. Las fechas son ficticias y se calculan en este dispositivo.</p>
+ <p><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LCPAF.pdf" target="_blank" rel="noopener noreferrer">Ley federal</a> · <a href="https://sidof.segob.gob.mx/notas/docFuente/5427046" target="_blank" rel="noopener noreferrer">Categorías de licencia</a> · <a href="https://wwwmat.sat.gob.mx/consultas/68823/complemento-carta-porte-" target="_blank" rel="noopener noreferrer">Carta Porte del SAT</a></p></details>`
+}
+function fileCenter(reset=true,message=''){
+ if(reset){fileFilter=0;fileQuery='';fileOwner=0}
+ view='directory';directoryPath('documentos');
+ const all=allFiles();
+ const count=fn=>all.filter(fn).length;
+ showHub(`<div class="controlPage">${adminBar('docs')}
+ <div class="hh lineh spread">${heading('Mi red  /  Control documental','Documentos y vencimientos','Transporte federal de carga · '+civil(inDays(0)))}<span class="demoTag">Avisos en esta sesión</span></div>
+ <div class="controlStats" role="group" aria-label="Filtrar por vigencia">
+ ${[['Por atender',fileAlerts(),'bell-ring'],['Bloqueos',count(f=>f.stop),'lock-keyhole'],['Próximos 30 días',count(f=>f.tone==='amber'),'calendar-clock'],['Todos',all.length,'layers']].map(([label,v,ic],i)=>flow('filter:'+i,'<span>'+label+'</span><b>'+v+'</b>',ic,i===fileFilter?'picked':'')).join('')}</div>
+ ${guideFiles()}
+ <section class="panel controlBody"><div class="lineh spread"><h2>Expedientes</h2><div class="controlFilters">
+ <label>${ico('search')}<input type="search" placeholder="Nombre, unidad o documento" aria-label="Buscar documento" id="fileQuery" value="${esc(fileQuery)}"></label>
+ ${sel('fileOwner','Tipo de registro',['Todos los tipos',...Object.values(owners)],fileOwner)}</div></div>
+ <div role="status" class="savedFile">${esc(message)}</div><div id="fileRows"></div></section>
+ <p>Alertas a 30, 15 y 7 días, y el día de vencimiento. Los plazos de ejemplo incluyen revisiones internas. Confirma el calendario aplicable con el responsable de tráfico.</p></div>`);
+ el('fileQuery').oninput=e=>{fileQuery=e.target.value;renderFiles()};
+ el('fileOwner').onchange=e=>{fileOwner=+e.target.value;renderFiles()};
+ renderFiles()
+}
+function renderFiles(){
+ const matches=allFiles().filter(f=>
+  [f.tone!=='mint',f.stop,f.tone==='amber',true][fileFilter]&&
+  (!fileOwner||f.key===Object.keys(owners)[fileOwner-1])&&
+  fold(f.r.name+' '+f.title+' '+(ref('providers',f.r.provider)?.name||'')).includes(fold(fileQuery))
+ ).sort((a,b)=>Number(b.stop)-Number(a.stop)||a.days-b.days);
+ el('fileRows').innerHTML=`<div class="controlHead fileLine"><span>Registro</span><span>Documento</span><span>Fecha de control</span><span>Estado</span></div>`+
+ (matches.map(f=>`<button type="button" class="controlRow fileLine" data-flow="file:${f.key}:${f.r.id}:${f.id}">
+ <span><b>${esc(f.r.name)}</b><small>${owners[f.key]}</small></span><span>${f.title}<small>${f.note}</small></span>
+ <span>${f.date?civil(f.date):f.dated?'Falta fecha':'Sin fecha fija'}${f.reminder?'<small>'+f.reminder+'</small>':''}</span>${badgeFile(f)}${ico('chevron-right')}</button>`).join('')||'<p class="noneControl">Sin documentos para estos filtros.</p>')
+}
+function openControl(title,sub,body){
+ if(editor.open)editor.close();
+ editor.onclick=e=>{if(e.target.closest('[data-close]'))editor.close()};
+ editor.innerHTML=`<form class="netModal controlForm"><div class="netModalTitle"><div><span class="eyebrow">${esc(sub)}</span><h2 id="netHeading">${esc(title)}</h2></div><button type="button" data-close>Cerrar</button></div>${body}</form>`;
+ editor.showModal();editor.scrollTop=0;
+ return editor.querySelector('form')
+}
+function reviewFile(key,id,target){
+ const r=ref(key,id),rows=rowsFor(key,r);
+ openControl(r.name,owners[key]+' / Documentación',`<p class="netWarning">Confirma cada revisión ficticia. Para simular una renovación, cambia la fecha y marca la revisión. Usa solo datos de ejemplo.</p>
+ ${rows.map(f=>`<div class="checkFile" id="row_${f.id}"><div><b>${f.title}</b>${badgeFile(f)}</div><div>
+ <div class="field"><label for="date_${f.id}">${f.dated?f.note:'Próxima revisión (opcional)'}</label><input type="date" min="2000-01-01" max="2099-12-31" id="date_${f.id}" value="${esc(f.date||'')}" ${f.id==='license'?'required':''}></div>
+ ${check('ok_'+f.id,'Revisado',f.ok)}</div></div>`).join('')}
+ ${r.audit.length?'<details><summary>Historial de cambios</summary>'+r.audit.map(l=>'<p>'+esc(l)+'</p>').join('')+'</details>':''}
+ <div class="netActions"><button type="submit" class="primary">${ico('save')} Guardar revisión</button></div>`);
+ const form=editor.querySelector('form');
+ rows.forEach(f=>{
+  const date=el('date_'+f.id),ok=el('ok_'+f.id);
+  ok.onchange=()=>date.required=f.dated&&ok.checked||f.id==='license';ok.onchange();
+  date.oninput=()=>{ok.checked=false;ok.onchange()}
+ });
+ if(target){el('row_'+target)?.scrollIntoView({block:'center'});el('row_'+target)?.classList.add('fileTarget')}
+ form.onsubmit=e=>{
+  e.preventDefault();
+  for(const f of rows){
+   const ok=el('ok_'+f.id).checked,date=el('date_'+f.id)?.value||'';
+   if(f.id==='license')r.expires=date;
+   if(ok!==f.ok||date!==f.date)r.audit.unshift(civil(inDays(0))+' · Operaciones · '+f.title+' · '+(ok?'Revisado':'Pendiente')+(date?' · '+civil(date):''));
+   r.file[f.id]={ok,date}
+  }
+  editor.close();
+  if(view==='steps')return renderStep(false);
+  if(el('fileRows'))return fileCenter(false,'Se actualizó el expediente de '+r.name+'.');
+  directory(dirKey,dirOwner,true,'Expediente actualizado · '+r.name)
+ }
+}
+function clearancePanel(){
+ const problem=dispatchProblem();
+ return `<div class="clearance"><b>${problem?'Revisar asignación':'Cobertura revisada'} · hasta ${civil(through(x))}</b>
+ ${fileLinks(off())}${x.type==='B'?fileLinks(off(),x.assigned):''}
+ ${problem?B('editRequest','Volver a planear','','rotate-ccw'):''}</div>`
+}
 
-seed();
+// Una factura de flete por viaje. El adicional autorizado se concilia aparte.
+const moneyMx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const pesos=n=>Math.round(n*100)/100;
+const invoiceOf=(t,extra)=>extra?t.supplement:t.bill;
+const authorizedExtra=t=>t.step===7&&t.pass===1&&t.extra>0;
+const issuer=t=>t.type==='B'?'Operadora Pacífico · demo':t.chosen.carrier;
+const methodNames=['PPD · Pago diferido o en parcialidades','PUE · Transferencia ya recibida'];
+const taxCases=['Autotransporte · IVA 16% y retención 4%','IVA 16% · sin retención en el ejemplo'];
+function estimateBill(t,extra,tax){
+ const base=pesos(extra?t.extra:t.rate),vat=pesos(base*.16),withheld=tax?0:pesos(base*.04);
+ return {base,vat,withheld,total:pesos(base+vat-withheld)}
+}
+function recordBill(t,extra,tax,method,seconds){
+ const values=estimateBill(t,extra,tax);
+ const invoice={...values,tax,method,seconds,issuedBy:issuer(t),customer:clientFor(t),label:'DEMO-'+t.id+(extra?'-A':'-F')+(t.voids?'-R'+t.voids:''),payments:[],due:method?0:values.total};
+ if(extra)t.supplement=invoice;
+ else{t.bill=invoice;t.docs[2]=true}
+ return invoice
+}
+function seedBills(){
+ for(const t of trips.filter(t=>t.step>=6))recordBill(t,false,0,t.id===82?1:0,null);
+ const prior=x,last=seq;
+ x=fresh('A');x.id=81;selectParty(x,3);x.trade=1;x.pack=1;x.weight=12;
+ x.custom={...options()[0],unit:'BAJ-28'};
+ publish();choose(3);x.operator={name:'Julia Lara',lic:0,ok:true};driver(4);send();approve();
+ docs().forEach((d,i)=>{if(i!==2)mark(i,true)});
+ trips.push(x);seq=last;x=prior
+}
+const billStatus=inv=>!inv?'Por emitir':inv.due===0?'Pagada':inv.payments.length?'Pago parcial':'Por cobrar';
+const billPill=inv=>`<span class="stateTag ${!inv?'amber':inv.due?'blue':'mint'}">${billStatus(inv)}</span>`;
+function billCenter(){
+ view='directory';directoryPath('facturacion');
+ const items=trips.filter(t=>t.step>=5).flatMap(t=>[false,...(authorizedExtra(t)?[true]:[])].map(extra=>({t,extra,inv:invoiceOf(t,extra)}))).sort((a,b)=>Number(!!a.inv)-Number(!!b.inv)||b.t.id-a.t.id);
+ const outstanding=items.filter(i=>!i.inv).length,open=items.filter(i=>i.inv?.due>0);
+ showHub(`<div class="controlPage">${adminBar('bills')}
+ <div class="hh lineh spread">${heading('Administración  /  MXN','Facturación','Del precio aceptado al cobro · CFDI 4.0 de prueba')}</div>
+ <section class="billBanner"><div><span>${ico('wallet')} Saldo por cobrar</span><strong>${moneyMx(sum(open.map(i=>i.inv.due)))}</strong><small>${open.length} con saldo · ${outstanding} por emitir</small></div>
+ <div><h2>${outstanding?'Revisa tu siguiente factura':'Facturas al día'}</h2><p>${outstanding?'Ya cargamos la tarifa y los datos del viaje. Confirma los datos fiscales y mide el tiempo de la simulación.':'Registra un abono para actualizar el saldo y ver el complemento de pagos.'}</p></div>
+ ${outstanding?flow('bill:'+items[0].t.id+':'+(items[0].extra?'extra':'base'),'Revisar '+codeFor(items[0].t),'arrow-right','primary'):''}</section>
+ <section class="panel controlBody"><div class="lineh spread"><h2>Facturas por viaje</h2><small>Datos ficticios · Sin valor fiscal</small></div>
+ <div class="controlHead billingLine"><span>Viaje</span><span>Cliente</span><span>Importe</span><span>Estado</span></div>
+ ${items.map(({t,extra,inv})=>`<button class="controlRow billingLine" type="button" data-flow="bill:${t.id}:${extra?'extra':'base'}"><span><b>${codeFor(t)}</b><small>${extra?'Espera autorizada':phaseName(t)}</small></span>
+ <span>${esc(clientFor(t))}<small>${esc(inv?.label||'Borrador de flete')}</small></span><span><b>${moneyMx(inv?inv.total:extra?t.extra:t.rate)}</b><small>${inv?'Saldo '+moneyMx(inv.due):'Antes de IVA'}</small></span>${billPill(inv)}${ico('chevron-right')}</button>`).join('')}</section>
+ <p>Solo viajes aceptados. El saldo incluye impuestos del ejemplo. Los viáticos y los cargos en disputa quedan fuera.</p></div>`)
+}
+function billNumbers(v){
+ return pair('Subtotal',moneyMx(v.base))+pair('IVA · 16%',moneyMx(v.vat))+pair('Retención de IVA'+(v.withheld?' · 4%':''),'− '+moneyMx(v.withheld))+`<div class="totalBill">${pair('Total MXN',moneyMx(v.total))}</div>`
+}
+function billing(t,extra=false){
+ if(!t||t.step<5||extra&&!authorizedExtra(t))return billCenter();
+ x=t;view='directory';directoryPath('facturacion');
+ const inv=invoiceOf(t,extra),v=inv||estimateBill(t,extra,0);
+ const blocked=t.step===5?dispatchProblem():'';
+ const waitAmount=t.extra||(t.step===6&&t.stage===2?sum(t.delay):0);
+ const msg=waitAmount?(t.pass===1?(authorizedExtra(t)?'Cargo aprobado y separado de la factura original.':'Se conciliará al entregar.'):t.pass===-1?'Cargo objetado. Se excluye de la factura.':'Cargo sin autorización. Queda fuera del cobro.'):'';
+ const paid=inv&&inv.due===0;
+ const contactInfo=`<div class="billMeta">${pair('Emisor',esc(inv?.issuedBy||issuer(t)))+pair('Receptor',client())+pair('Ruta',path())+pair('Unidad',esc(off().unit))}</div>`;
+ const caseName=extra?'Servicio adicional de espera':'Flete nacional · '+desc();
+ const details=extra?'Solo el cargo aprobado por el cliente. Revisar tratamiento del adicional y relación con el comprobante original.':
+ t.type==='B'?'Este ejemplo supone que el intermediario contrata y presta el transporte al cliente. Conciliar por separado el CFDI del porteador. Si solo coordina, detener y revisar el contrato.':'El transportista presta y factura el servicio al cliente. Ejemplo de trayecto federal.';
+ const confirmText=extra?'Confirmé el cargo, su tratamiento fiscal y la referencia al flete.':'Revisé emisor, receptor, impuestos y Carta Porte para este traslado.';
+ showHub(`<div class="controlPage">${adminBar('bills')}
+ <div class="billBack">${flow('bills','Todas las facturas','arrow-left','textLink')}${B('resume-'+t.id,t.step===5?'Volver a la salida':'Ver viaje','textLink','route')}</div>
+ <div class="hh lineh spread">${heading(codeFor(t)+'  /  '+(inv?inv.label:'Borrador'),extra?'Cargo adicional':inv?'Factura de prueba':'Revisar factura',caseName)}${billPill(inv)}</div>
+ <div class="grid ${inv?'issuedGrid':''}"><section class="panel stack billDetails"><h2>${extra?'Ingreso por servicio adicional':'Ingreso · Carta Porte 3.1'}</h2>
+ ${contactInfo}
+ ${t.type==='B'&&!extra&&!inv?sel('fiscalRole','Papel del intermediario en este contrato',['Presta el servicio de transporte','Solo coordina o está por confirmar'],t.reviewRole?1:0):''}
+ <p id="fiscalScope">${details}</p>
+ ${!extra&&t.type==='B'?box('Compra al transportista',esc(off().carrier)+' · '+moneyMx(off().price)+' antes de IVA. Esta compra se controla por separado y no se suma al cobro.'):''}
+ ${extra?flow('bill:'+t.id,'Ver flete original','receipt'):''}
+ ${!extra&&msg?box('Espera · '+moneyMx(waitAmount),msg,t.pass===1?'sub':'warn')+(authorizedExtra(t)?flow('bill:'+t.id+':extra','Abrir cargo adicional','receipt'):''):''}
+ <details class="taxDetails" ${inv?'':'open'}><summary>Perfil fiscal de prueba</summary>
+ ${pair('RFC de ejemplo','DEMO · '+t.clientId)+pair('Nombre fiscal',client())+pair('C.P. fiscal',['','44100','06000','28000'][t.clientId]||'44100 · Perfil de muestra')+pair('Régimen','601 · General de Ley PM')+pair('Uso CFDI','G03 · Gastos en general')}
+ <small>Datos simulados. No ingreses RFC, documentos ni certificados reales.</small></details>
+ ${!extra?`<details class="taxDetails"><summary>Datos del traslado</summary>
+ ${pair('Mercancía',desc())+pair('Configuración',configs[kind()])+pair('Origen',origin())+pair('Destino',dest())+pair('Recorrido de referencia',plan().km+' km')+pair('Operador',esc(selectedOp().name))}
+ <small>Revisar claves, pesos, domicilios, permisos, seguros, figuras y datos aduaneros aplicables. La demo solo muestra una selección.</small></details>`:''}
+ ${inv?pair('Tratamiento fiscal',taxCases[inv.tax])+pair('Pago',methodNames[inv.method]):sel('taxCase','Supuesto de impuestos',taxCases,0)+sel('billMethod','Método de pago',methodNames,0)}
+ </section><aside class="stack">
+ <section class="panel stack"><h2>${inv?'Resumen de emisión':'Desglose del cobro'}</h2>
+ <div id="amountLines">${billNumbers(v)}</div>
+ ${inv?`<div class="stampOk">${ico('circle-check')}<span><b>Emisión simulada${inv.seconds===null?'':' en '+inv.seconds+' s'}</b><small>${inv.seconds===null?'Ejemplo precargado':'Desde que abriste la revisión. No mide el tiempo del SAT ni del PAC.'}</small></span></div>
+ ${pair('Saldo pendiente',moneyMx(inv.due))}
+ ${inv.payments.map((a,i)=>box('Pago '+(i+1)+' · '+moneyMx(a.amount),'Transferencia · REP 2.0 simulado · saldo '+moneyMx(a.due))).join('')}
+ ${paid?box('Cobro completo',inv.method?'PUE · Pago recibido en el ejemplo.':'Pagos conciliados con la factura de prueba.'):flow('pay:'+t.id+':'+(extra?'extra':'base'),'Registrar pago','wallet','primary')}
+ ${t.step===5?B('resume-'+t.id,'Continuar a la salida','primary','truck')+flow('void:'+t.id,'Anular simulación','rotate-ccw','textLink'):''}`:
+ `<small id="payHint">PPD · Forma 99. Al recibir un abono se simulará el complemento de pagos.</small>
+ ${blocked?box('Revisa la asignación',esc(blocked),'warn')+B('resume-'+t.id,'Revisar expediente','primary'):`
+ ${check('taxConfirm',confirmText)}
+ ${!extra&&(t.mode||!t.trade||t.load>=2)?check('specialConfirm','Confirmé los datos aplicables de consolidación, aduana o carga especial.'):''}
+ ${flow('issue:'+t.id+':'+(extra?'extra':'base'),'Simular timbrado','zap','primary')}`}`}
+ <small>Sin valor fiscal. Sin conexión al SAT, al proveedor de certificación ni al banco.</small></section>
+ </aside></div></div>`);
+ if(!inv){
+  const start=performance.now();
+  el('taxCase').onchange=e=>{el('amountLines').innerHTML=billNumbers(estimateBill(t,extra,+e.target.value));if(el('taxConfirm'))el('taxConfirm').checked=false};
+  el('billMethod').onchange=e=>{if(el('taxConfirm'))el('taxConfirm').checked=false;el('payHint').textContent=+e.target.value?'PUE · Forma 03. Simula el total ya recibido por transferencia.':'PPD · Forma 99. El complemento se simula al recibir el pago.'};
+  const issueBtn=root.querySelector('[data-flow^="issue:"]');
+  if(el('fiscalRole')){
+   const selectRole=()=>{
+    t.reviewRole=el('fiscalRole').value==='1';
+    el('fiscalScope').textContent=t.reviewRole?'Se requiere revisión fiscal. Identifica quién presta el transporte y solicita su comprobante. Revisa por separado la comisión o coordinación. La demo solo emite en el supuesto de prestación del transporte.':details;
+    el('fiscalScope').classList.toggle('roleWarning',t.reviewRole);
+    if(issueBtn){issueBtn.disabled=t.reviewRole;el('taxConfirm').checked=false}
+   };
+   el('fiscalRole').onchange=selectRole;selectRole()
+  }
+  if(issueBtn)issueBtn.onclick=()=>{
+   if(invoiceOf(t,extra)||!issueBtn.isConnected||t.reviewRole&&!extra)return;
+   if(!el('taxConfirm').checked||el('specialConfirm')&&!el('specialConfirm').checked)return err('Confirma las revisiones fiscales antes de simular el timbrado.');
+   if(t.step===5&&dispatchProblem())return err(dispatchProblem());
+   const issued=recordBill(t,extra,+el('taxCase').value,+el('billMethod').value,((performance.now()-start)/1000).toFixed(1));
+   tickLog(412,'Factura simulada · '+issued.label,moneyMx(issued.total),'Administración','Documentos',null,false,false);
+   billing(t,extra)
+  }
+ }
+}
+function collectBill(t,extra){
+ const inv=invoiceOf(t,extra);if(!inv?.due)return;
+ const form=openControl('Registrar pago',inv.label+' / Cobranza',
+  `<p class="netWarning">Transferencia ficticia en MXN · saldo ${moneyMx(inv.due)}. Se simulará un complemento de pagos 2.0 por este abono.</p>
+  ${num('amountPaid','Importe recibido',inv.due,.01,inv.due,.01)}
+  <div class="netActions"><button class="primary" type="submit">Simular pago y complemento</button></div>`);
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const amount=pesos(+el('amountPaid').value);
+  if(amount<=0||amount>inv.due||!editor.open)return;
+  inv.due=pesos(inv.due-amount);inv.payments.push({amount,due:inv.due});
+  tickLog(415,'Abono simulado',moneyMx(amount)+' · '+inv.label,'Cobranza','Gastos',null,false,false);
+  editor.close();billing(t,extra)
+ }
+}
+function voidBill(t){
+ if(t.step!==5||!t.bill)return;
+ const form=openControl('Anular simulación',t.bill.label,`<p class="netWarning">Se quitarán el comprobante de prueba y sus abonos de la simulación. La salida quedará pendiente hasta emitir otro. No se realiza una cancelación fiscal.</p>
+ <div class="netActions"><button type="submit">Confirmar anulación de prueba</button></div>`);
+ form.onsubmit=e=>{
+  e.preventDefault();
+  tickLog(416,'Emisión anulada',t.bill.label,'Administración','Documentos',null,false,false);
+  t.bill=null;t.voids=(t.voids||0)+1;t.docs[2]=false;editor.close();renderStep()
+ }
+}
+function driverChannel(d,t){
+ if(!d||t&&(t.step!==6||persona!==0||originFleet||modeMap!=='live'))return;
+ const inbox=t||d;
+ const options=['Confirma tu estatus en la siguiente parada segura.','Reporta cualquier demora al llegar a un lugar seguro.','Confirma la cita cuando estés estacionado.'];
+ const form=openControl('Contactar chofer',d.name+(t?' · '+codeFor(t):' · Mi red'),
+  `<p class="netWarning">Canal privado de operaciones · sin mostrar el teléfono. El cliente no ve estos mensajes. El chofer debe responder solo con la unidad estacionada.</p>
+  ${sel('msgPick','Mensaje de prueba',options,0)}
+  <div id="contactLog" role="status"></div><div class="netActions"><button type="submit" class="primary">${ico('send')} Simular mensaje</button></div>
+  <small>Se guarda en esta sesión. No se envían mensajes ni se realizan llamadas.</small>`);
+ const renderMessages=()=>el('contactLog').innerHTML=(inbox.messages||[]).map(s=>'<p><b>Simulado · </b>'+esc(s)+'</p>').join('');
+ renderMessages();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(t&&(persona!==0||modeMap!=='live'||t!==x))return;
+  const s=options[+el('msgPick').value];(inbox.messages??=[]).unshift(s);
+  if(t){
+   tickLog(485,'Mensaje privado al chofer',s,'Operaciones','Ruta',null,false,true);
+   timeline(true)
+  }
+  renderMessages()
+ }
+}
+editor.addEventListener('close',()=>{if(!editor.open&&editor.querySelector('.controlForm'))editor.replaceChildren()});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-flow]');if(!btn||!btn.isConnected)return;
+ const [action,id,arg,target]=btn.dataset.flow.split(':'),t=trips.find(v=>v.id===+id);
+ switch(action){
+  case 'net':return directory();
+  case 'docs':return fileCenter();
+  case 'bills':return billCenter();
+  case 'file':return reviewFile(id,+arg,target);
+  case 'filter':fileFilter=+id;fileCenter(false);root.querySelector('.controlStats .picked').focus({preventScroll:true});return;
+  case 'bill':return billing(t,arg==='extra');
+  case 'pay':return collectBill(t,arg==='extra');
+  case 'void':return voidBill(t);
+  case 'driver':return driverChannel(ref('crew',+id));
+  case 'contact':return driverChannel(x.assigned,x)
+ }
+});
+
+
+seed();seedBills();
 let sourceMode=0, pendingPlan=null, recog=null;
 const modeLabels=['Mensaje','Correo','Voz'];
 const samples=[
@@ -3642,6 +4153,7 @@ function entrada(cotiza=false){
  <div class="qintro lineh spread"><div><h1 id="htitle" tabindex="-1"><span class="onDash">Panel de operaciones</span><span class="onQuote">Cotizar</span></h1>
  <div class="opsCounts"><span>${active} ${active===1?'viaje activo':'viajes activos'}</span><i></i><span>${urgent===1?'1 requiere atención':urgent+' requieren atención'}</span></div></div>
  ${B('newA','<span>Publicar<span class="longLabel"> carga</span></span>','public','plus')}</div>
+ <div class="flowHome">${flow('docs','Documentos <b>'+fileAlerts()+'</b>','bell-ring')+flow('bills','Facturación','receipt')}</div>
  <div class="qgrid">
  <section id="spotlight" aria-label="Seguimiento destacado" class="panel"></section>
  <section class="panel qinput" id="composeCard">
@@ -3730,7 +4242,7 @@ function quoteDraft(manual){
  x=pendingPlan;x.id=++seq;trips.push(x);pendingPlan=null;
  if(manual){x.step=0;x.confirmed=false;return renderStep()}
  let rate=+el('qPrice').value;
- const assignedIndex=x.driver;publish();choose(x.offer);driver(assignedIndex);x.rate=rate;send();renderStep()
+ const assignedIndex=x.driver;if(issue(off())||deny(people()[assignedIndex])){x.step=1;renderStep();return err('Revisa los expedientes antes de asignar.')}publish();choose(x.offer);driver(assignedIndex);x.rate=rate;send();renderStep()
 }
 function dictar(){
  if(!speechEngine)return;
@@ -3763,7 +4275,7 @@ root.addEventListener('input',e=>{
 });
 function marginLabel(rate,buy){return usd(rate-buy)+' · '+((rate-buy)/rate*100).toFixed(1)+'%'}
 function offForPending(){let previous=x;x=pendingPlan;let n=off().price;x=previous;return n}
-document.addEventListener('click',e=>{if(e.target.closest('[data-hub]'))stopRecord()},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-hub],[data-flow]'))stopRecord()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRecord()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#htitle')return;stopRecord();if(!openFromLink()&&!location.hash)entrada()});
 if(!openFromLink())entrada();
