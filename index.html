@@ -3159,6 +3159,108 @@ body:has(.fuelModal[open]){overflow:hidden}
 @media(forced-colors:active){
  #hub .safetyLevels input:checked+label{outline:2px solid Highlight}
 }
+
+/* Resumen de reservas y detalle por cierre. */
+.impactStrip{display:grid;grid-template-columns:1.22fr 1.3fr .96fr 1fr auto;align-items:center;gap:12px;padding:18px 21px;border-radius:17px;background:#fff;border:1px solid #d8e5e6;border-left:5px solid #25789a;margin-bottom:20px;box-shadow:var(--lift)}
+#hub .impactStrip h2{font-size:1.22rem;letter-spacing:-.45px;margin:0 0 3px}
+.impactStrip strong{display:block;font-size:1.25rem;letter-spacing:-.4px;overflow-wrap:anywhere;margin:3px 0}
+.impactSaved strong{color:#006957}
+.impactShort strong,[data-impact-total=short] strong{color:#a04717}
+.impactSkip{grid-column:2/5;line-height:1.5}
+#hub .impactGo{color:#005775;background:#e5f3fa;border-color:transparent;box-shadow:none;font-size:.9rem}
+#hub .impactGo:hover{background:#d4edf8}
+#hub #impactReset,#hub .impactCalc .textLink{background:none;border:none;box-shadow:none;color:#006657;padding:6px 0;min-height:40px}
+#impactFilters{padding-bottom:10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+#impactChoices{display:contents}
+#hub #impactToggle{display:none}
+#impactSample{grid-column:1;grid-row:2;font-size:.9rem;color:#405e70}
+#impactReset{grid-column:2;grid-row:2}
+#impactFilters .histFields{grid-column:1/-1;grid-row:1;grid-template-columns:1.15fr .92fr 1.35fr 1.2fr}
+.impactExplanation,.impactCalc>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+.impactExplanation{padding:14px 18px;margin:14px 0 0;color:#17475c;background:#e8f3f7;border-radius:12px;font-size:1rem}
+.impactExplanation b{white-space:nowrap}
+.impactExplanation small{flex-basis:100%;color:#395867}
+.impactCalc>div{justify-content:space-between}
+#hub #impactTabs button{min-height:42px;padding:8px 12px}
+#hub #impactTabs button[aria-pressed=true]{color:#005b50;background:#dbf3eb}
+#hub #impactTabs button:disabled{opacity:1;color:#596d7e;cursor:default}
+#impactTabs span{font-variant-numeric:tabular-nums;font-weight:550}
+.impactGrid{overflow:auto;max-height:70vh;scroll-margin-block:90px}
+#impactTable{width:100%;border-spacing:0;white-space:nowrap;text-align:right;font-size:.94rem;line-height:1.4}
+#impactTable th,#impactTable td{padding:12px 10px;border-bottom:1px solid #e0eaed}
+#impactTable thead th{background:#eff5f7;color:#41596c;font-size:.9rem;position:sticky;top:0;z-index:2}
+#impactTable tr>*:nth-child(-n+2){text-align:left}
+#impactTable th:first-child{position:sticky;left:0}
+#impactTable thead th:first-child{z-index:3}
+#impactTable tbody th{background:#fff;z-index:1}
+#impactTable tbody th small{font-weight:500;font-size:.83rem}
+#impactTable td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
+#impactTable td>span{display:none}
+#hub #impactTable [data-expand]{background:none;border:0;box-shadow:none;padding:3px 0;min-height:38px;color:#006654;scroll-margin-block:75px}
+#hub #impactTable [data-expand]:hover{text-decoration:underline}
+#impactTable [aria-expanded=true] svg{transform:rotate(180deg)}
+.impactBadge{display:inline-block;border-radius:7px;padding:5px 8px;background:#e8f5ee;color:#176451;font-size:.875rem}
+.impactBadge.short{background:#fff0db;color:#903e11}
+.impactBadge.surplus{color:#225b76;background:#e8f3f8}
+.impactBadge.unused{color:#44586c;background:#eff4f7}
+#impactTable tr.impactExpanded td{padding:0;white-space:normal;background:#f3f8f9}
+.impactCalc{padding:16px 20px;overflow-wrap:anywhere}
+.impactCalc p{margin-bottom:0}
+.impactCalc dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+.impactCalc dt,#impactTable td>span{font-size:.875rem;color:#4d6575}
+.impactCalc dd{margin:1px 0 0;font-weight:700}
+#impactMore{margin-top:14px}
+@media(max-width:1090px){
+ .impactStrip{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+ .impactStrip>div:first-child{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+ .impactSkip{grid-column:1/4}
+}
+@media(max-width:760px){
+ .impactStrip{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px}
+ .impactSaved,.impactGo,.impactSkip{grid-column:1/-1}
+ .impactSaved{border-block:1px solid #e0eaed;padding:8px 0}
+}
+@container history (max-width:1030px){
+ #impactFilters .histFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #impactFilters .histFields>div{grid-column:auto}
+}
+@container history (max-width:940px){
+ .impactGrid{overflow:visible;max-height:none}
+ #impactTable,#impactTable tbody{display:block}
+ #impactTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #impactTable tbody{border-top:1px solid #d5e2e6}
+ #impactTable tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:10px;padding:13px 0;white-space:normal}
+ #impactTable tbody th:first-child{position:static}
+ #impactTable tbody tr>*:nth-child(-n+2){grid-column:span 2}
+ #impactTable th,#impactTable td{border:0;padding:0;text-align:left;overflow-wrap:anywhere}
+ #impactTable tbody td:nth-child(n+3){align-self:start}
+ #impactTable tbody td:nth-child(n+3)>span{display:block;margin-bottom:3px}
+ #impactTable .impactExpanded{display:block;padding-top:0}
+ .impactCalc{padding:13px}
+ .impactCalc dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container history (max-width:620px){
+ #hub #impactToggle{display:flex;padding:6px 0;justify-content:space-between;text-align:left;width:100%;background:none;box-shadow:none;border:none;color:#006657;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ #impactToggle svg{flex-shrink:0}
+ #impactToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+ #impactToggle[aria-expanded=false]+#impactChoices{display:none}
+ #impactFilters{display:block;padding-block:7px 12px}
+ #impactFilters .histFields{grid-template-columns:minmax(0,1fr);gap:10px;margin:8px 0}
+ #impactSample{margin-top:3px}
+ #impactNumbers .scoreTiles>div{padding:12px}
+ #impactNumbers .scoreTiles strong{font-size:clamp(1.13rem,5.5vw,1.45rem)}
+ #impactTable tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #impactTable tbody th:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}
+ #hub #impactTable [data-expand]{min-height:44px}
+ .impactBadge{padding:5px 6px}
+ #impactTabs{width:100%}
+ #hub #impactTabs button{padding:8px}
+ .impactExplanation{padding:12px}
+}
+@container history (max-width:322px){
+ #impactNumbers .scoreTiles{grid-template-columns:1fr}
+ .impactCalc dl{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -3969,13 +4071,13 @@ const primary=(txt,key,ic='arrow-right')=>B(key,txt,'primary',ic);
 const heading=(ey,h,t='')=>`<div><div class="eyebrow">${ey}</div><h1 id="htitle" tabindex="-1">${h}</h1>${t?'<p class="ex">'+t+'</p>':''}</div>`;
 const nav=()=>`<a class="skip" href="#htitle">Saltar al contenido</a><header class="navh"><div class="wrap navinner">
 <button type="button" data-hub="rapido" class="brand" aria-label="ShippiHub, inicio">${logo}</button>
-<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard','historico','precision'].includes(view))||(k==='home'&&!['rapido','directory','dashboard','historico','precision'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
+<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard','historico','precision','reservas'].includes(view))||(k==='home'&&!['rapido','directory','dashboard','historico','precision','reservas'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
 <div class="userblock"><span class="demoTag">Demo <span>· México</span></span><button type="button" data-hub="help" class="hint" aria-label="Guía de la demo" title="Guía de la demo">${ico('circle-help')||ico('circle-question-mark')}</button><span class="avatar" aria-label="Perfil de operaciones">OP</span></div></div></header>`;
 function leaveMap(){
  modeMap='';pilotFit=null;originFleet=false;desk.hidden=true;desk.classList.remove('solo','tallSheet');stopMenu.hidden=false;el('orders').hidden=true;root.hidden=false;el('notice').textContent='';map.closePopup();clearHistory()
 }
 function showHub(content,top=true){
- if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico'&&view!=='precision')directoryPath(null);
+ if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico'&&view!=='precision'&&view!=='reservas')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
  root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los viajes se reinician al recargar. Los ajustes y errores de cotización se conservan en este navegador.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
@@ -4384,6 +4486,7 @@ function controls(ev){
  if(k==='addClient')return editRecord('clients',0,c=>{if(!c.state)selectParty(x,c.id);x.confirmed=false;renderStep(false)});
  if(k==='addStaff')return editRecord('team',0,d=>{if(!d.state)x.leadId=d.id;renderStep(false)});
  if(k==='addProvider')return editRecord('providers',0,p=>{if(!p.state)return editRecord('trucks',0,()=>renderStep(),{provider:p.id,equipment:kind()});renderStep()});
+ if(k==='reservas')return impactPage();
  if(k==='precision'||k==='myAccuracy')return precisionPage(true,k==='myAccuracy'?'mine':'all');
  if(k==='historico')return historyPage();
  if(k==='dashboard'||(k==='rapido'&&window.ShipLive))return dashboard();
@@ -4648,8 +4751,8 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision','reservas'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision','reservas'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
@@ -4662,6 +4765,7 @@ function openFromLink(){
   if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
   return true
  }
+ if(location.hash==='#reservas'){impactPage();return true}
  if(location.hash==='#precision'){precisionPage();return true}
  if(location.hash==='#cierre'){financeTrip(trips.find(t=>t.id===80));directoryPath('cierre');return true}
  if(location.hash==='#cotizar'||location.hash==='#recomendacion'){
@@ -6610,6 +6714,7 @@ function dashboard(){
  refreshDashboard()
 }
 function refreshDashboard(note=''){
+ if(view==='reservas'&&!root.hidden&&el('impactFilters'))return updateImpact(note);
  if(view==='precision'&&!root.hidden&&el('scoreFilters')){
   if(note)window.ShipLive?.status(note);
   return updatePrecision(note)
@@ -6656,6 +6761,7 @@ function refreshDashboard(note=''){
  <label>ISR estimado<input type="number" step="0.01" min="0" max="99999999" required placeholder="MXN" id="taxEstimate" inputmode="decimal" value="${netAssumptions[1]}"></label>
  <div>Utilidad neta estimada<output id="netResult" for="indirectCosts taxEstimate"></output></div></div></details>
  ${precisionSummary()}
+ ${impactSummary()}
  <div class="dashBody">
  <section class="dashCard">
   <div class="dashHeading"><div><h2>Viajes activos <span>${open.length}</span></h2><small>${waits.length} en espera · ${arrived.length} para entregar · ${open.every(isManaged)?'Red privada':'Todos los canales'}</small></div>${B('home','Ver todos','textLink')}</div>
@@ -7328,6 +7434,8 @@ function observeClose(t,sample=false){
   if(e.amount>0)causes.add(['Maniobras','Maniobras en destino','Almacenaje','Seguro adicional'].includes(e.label)?e.label:'Otros costos directos')
  }
  const score={estimate:p.cost,base:pesos(p.purchase+p.raw),error,stamp:t.closedAt,reconstructed:!!p.example,causes:[...causes]};
+ // Conservar la decisión al cotizar, sin datos del cliente ni del operador.
+ if(p.safety&&!p.example)score.reserve=reserveRecord(p,t.id);
  const v={id:t.observationId,date:t.closedOn,dest:p.dest,provider:p.provider,delta,sample,score};
  if(!validObservation(v))return;
  learning.observations.set(v.id,v);
@@ -7478,7 +7586,7 @@ function replayScores(history){
    if(!f.known)continue;
    const estimate=pesos(r.cost-r.overrun+f.allowance);
    const item=scoreEntry({date:r.date,lane,provider:r.provider,code:r.code,stamp:0,
-    mine:false,reconstructed:true,causes:r.causes},estimate,pesos(r.cost-estimate));
+    mine:false,reconstructed:true,causes:r.causes,neighbors:f.codes},estimate,pesos(r.cost-estimate));
    if(item)rows.push(item)
   }
  }
@@ -7502,7 +7610,7 @@ function scoredTrips(){
     !Number.isSafeInteger(s.stamp)||typeof s.reconstructed!=='boolean'||!ref('providers',v.provider))continue;
   const t=tripsByKey.get(v.id);
   const item=scoreEntry({date:v.date,lane:v.dest,provider:v.provider,stamp:s.stamp,
-   mine:!v.sample,base:s.base,causes:Array.isArray(s.causes)?s.causes:[],reconstructed:s.reconstructed,trip:t?.id,code:t?codeFor(t):'Cierre guardado'},s.estimate,s.error);
+   mine:!v.sample,base:s.base,reserve:s.reserve,causes:Array.isArray(s.causes)?s.causes:[],reconstructed:s.reconstructed,trip:t?.id,code:t?codeFor(t):'Cierre guardado'},s.estimate,s.error);
   if(item)list.push(item)
  }
  return list.sort((a,b)=>a.date.localeCompare(b.date)||a.stamp-b.stamp)
@@ -7901,9 +8009,270 @@ function renderSafety(t,c,s,rate,valid,maximum){
 function safetyReview(p,error){
  const s=p.safety;
  const diff=pesos(s.amount-error);
+ const result=reserveImpact({estimate:p.cost,real:pesos(p.cost+error)},reserveRecord(p));
  return `<p class="safetyReview"><b>Reserva ${s.applied?'aplicada':'simulada'} · cobertura del ${s.percentile} %</b> · ${amountText(s.amount)} (${reservePercent(s.amount,p.cost)} del costo previsto). El costo a cargo ${diff===0?'coincidió con el escenario.':'quedó '+amountText(Math.abs(diff))+(diff>0?' por debajo':' por encima')+' del escenario de '+amountText(s.floor)+'.'} La reserva no se registra como gasto.</p>
+ ${result&&result.source!=='unused'?`<p class="reserveOutcome"><b>${impactBalance(result)}</b> · Sobrecosto cubierto ${amountText(result.used)} · Pérdida evitada estimada ${amountText(result.avoided)} frente al precio base.</p>`:''}
  <p class="safetyChoice">${s.automatic?'Seleccionaste el modo automático. La próxima cotización usará el historial actualizado.':'Elegiste la cobertura manual. La IA recomendó reservar '+reservePercent(s.recommendedAmount,p.cost)+' ('+amountText(s.recommendedAmount)+') para cubrir el '+s.recommended+' % del historial.'}</p>`
 }
+
+// Una fila por cierre. La pérdida depende de la tarifa. La suficiencia
+// de la reserva se evalúa contra el faltante después de los extras recuperados.
+function reserveRecord(p,folio){
+ const s=p.safety;
+ return {folio,basePrice:p.suggested,sale:p.sales,level:s.percentile,amount:s.amount,
+  recommended:s.recommendedAmount,automatic:s.automatic,applied:s.applied&&s.price===p.sales}
+}
+function reserveImpact(row,q){
+ if(!q||!safetyRules.levels.includes(q.level)||typeof q.automatic!=='boolean'||typeof q.applied!=='boolean'||
+    ![q.basePrice,q.sale,q.amount,q.recommended,row.estimate,row.real].every(n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*100)))||
+    !q.basePrice||!q.sale||!row.estimate||q.automatic&&q.amount!==q.recommended||
+    q.applied&&q.sale<q.basePrice)return null;
+ const source=!q.applied?'unused':q.automatic?'auto':'manual';
+ const reserved=q.applied?q.amount:0,needed=Math.max(0,pesos(row.real-row.estimate));
+ const used=Math.min(needed,reserved);
+ const short=pesos(needed-used),surplus=pesos(reserved-used);
+ const lossBefore=Math.max(0,pesos(row.real-q.basePrice)),lossAfter=Math.max(0,pesos(row.real-q.sale));
+ // Solo una tarifa aplicada permite atribuir la diferencia a la reserva.
+ // Nunca sumar utilidad positiva ni compensar pérdidas entre viajes.
+ const avoided=q.applied?pesos(lossBefore-lossAfter):0;
+ const status=!q.applied?'unused':short?'short':surplus?'surplus':'exact';
+ return {...row,source,status,level:q.level,recommended:q.recommended,basePrice:q.basePrice,sale:q.sale,
+  reserved,needed,used,short,surplus,lossBefore,lossAfter,avoided}
+}
+function impactTotals(rows){
+ const totals={n:rows.length,counts:{all:rows.length,avoided:0,short:0,surplus:0,exact:0,unused:0}};
+ for(const k of ['reserved','needed','used','short','surplus','avoided','lossAfter']){
+  totals[k]=sumMoney(rows,r=>r[k])
+ }
+ for(const r of rows){
+  totals.counts[r.status]++;
+  if(r.avoided>0)totals.counts.avoided++
+ }
+ return totals
+}
+// Los H son exclusivamente escenarios. La política vigente solo ve errores
+// previos a cada fecha. Los vecinos ya se eligieron en replayScores.
+function replayReserves(archive){
+ const rows=[];
+ const lanes=scoreLanes.map((_,i)=>archive.filter(r=>r.lane===i));
+ const goal=quoteTarget({});
+ for(const r of archive){
+  const from=new Date(Date.parse(r.date)-safetyRules.days*86400000).toISOString().slice(0,10);
+  const past=lanes[r.lane].filter(v=>v.date>=from&&v.date<r.date);
+  const reliability=reliabilityFor(past,r.lane,r.provider);
+  const rec=recommendSafety({cost:r.estimate,reliability,forecast:{known:true,codes:r.neighbors}});
+  if(!rec)continue;
+  const item=reserveImpact(r,{amount:rec.amount,recommended:rec.amount,level:rec.level,automatic:true,
+   applied:true,basePrice:priceFor(r.estimate,goal),sale:priceFor(pesos(r.estimate+rec.amount),goal)});
+  if(item)rows.push({...item,source:'demo'})
+ }
+ return rows.sort((a,b)=>b.date.localeCompare(a.date)||a.code.localeCompare(b.code))
+}
+const reserveExamples=(()=>{
+ let source,rows;
+ return ()=>{
+  const next=replayArchive();
+  if(source!==next){source=next;rows=replayReserves(next)}
+  return rows
+ }
+})();
+function savedReserves(){
+ const rows=[];
+ for(const r of scoredTrips()){
+  const q=r.reserve;
+  if(!r.mine||r.reconstructed||!Number.isSafeInteger(q?.folio)||q.folio<1)continue;
+  const item=reserveImpact(r,q);
+  if(item)rows.push({...item,code:codeFor({id:q.folio})})
+ }
+ return rows.reverse()
+}
+function defaultImpactSource(saved){
+ const recent=saved.filter(r=>r.date>=historyDate(89));
+ return recent.find(r=>r.source==='auto')?.source||recent[0]?.source||'demo'
+}
+function impactSelection(saved,filters){
+ const {source,days,lane,provider}=filters;
+ const from=historyDate(Number(days)-1);
+ return (source==='demo'?reserveExamples():saved).filter(r=>r.date>=from&&r.source===source&&
+  (!lane||String(r.lane)===lane)&&(!provider||String(r.provider)===provider))
+}
+
+// Solo para el intermediario. Una muestra a la vez, sin atribuir al modelo
+// las decisiones manuales ni confundir simulación con reservas aceptadas.
+const impactSources={demo:'Simulación histórica',auto:'Mis cierres · Auto',manual:'Mis cierres · Manual',unused:'Mis cierres · Sin aplicar'};
+const impactGroups={all:'Todos',avoided:'Pérdida evitada',short:'Faltó reserva',surplus:'Sobró reserva',exact:'Reserva justa'};
+const impactState={filters:null,group:'all',limit:8};
+const tripCount=n=>n===1?'1 viaje':n+' viajes';
+function impactDefaults(saved){
+ return {source:defaultImpactSource(saved),days:'90',lane:'',provider:''}
+}
+function impactSummary(){
+ const saved=savedReserves(),filters=impactDefaults(saved);
+ const m=impactTotals(impactSelection(saved,filters)),s=filters.source;
+ const cell=(label,value,sub,cls='')=>`<div class="${cls}"><small>${label}</small><strong>${amountText(value)}</strong><small>${sub}</small></div>`;
+ return `<section class="impactStrip" aria-labelledby="impactHeading">
+ <div><h2 id="impactHeading">${s==='manual'?'Reservas manuales':s==='unused'?'Reservas sin aplicar':'Reservas de la IA'}</h2>
+ <small>${impactSources[s]} · 90 días</small></div>
+ ${s==='unused'?`<div class="impactSkip">En ${tripCount(m.n)} se conservó otra tarifa. No se atribuye ahorro a la IA.</div>`:
+ cell('Pérdida evitada estimada',m.avoided,'En '+m.counts.avoided+' de '+tripCount(m.n),'impactSaved')+
+ cell('Faltó reserva',m.short,tripCount(m.counts.short),'impactShort')+
+ cell('Sobró reserva',m.surplus,tripCount(m.counts.surplus))}
+ ${B('reservas','Ver reservas','impactGo')}</section>`
+}
+function impactPage(){
+ const saved=savedReserves();
+ const f=impactState.filters=impactDefaults(saved);
+ view='reservas';stopRecord();directoryPath(view);
+ const choose=(key,title,list)=>`<div><label for="ir-${key}">${title}</label><select id="ir-${key}" name="${key}">
+ ${list.map(([id,name])=>`<option value="${id}" ${String(id)===f[key]?'selected':''}>${esc(name)}</option>`).join('')}</select></div>`;
+ showHub(`<section class="historyPage scorePage impactPage" aria-labelledby="htitle">
+ <div class="historyTop"><div><div class="eyebrow">Red privada · Datos ficticios · MXN sin IVA</div>
+ <h1 id="htitle" tabindex="-1">Impacto de las reservas</h1></div>${B('dashboard','Volver al resumen','','layout-dashboard')}</div>
+ <form id="impactFilters" class="scorePanel" aria-label="Filtrar viajes con estimación de reserva">
+ <button type="button" id="impactToggle" aria-expanded="false" aria-controls="impactChoices"><span></span> ${ico('chevron-down')}</button>
+ <div id="impactChoices"><div class="histFields">
+ ${choose('source','Muestra',Object.entries(impactSources))}
+ ${choose('days','Fecha de cierre',[7,30,90,180].map(n=>[n,'Últimos '+n+' días']))}
+ ${choose('lane','Ruta',[['','Todas las rutas'],...scoreLanes.map((name,i)=>[i,name])])}
+ ${choose('provider','Transportista',[['','Todos los transportistas'],...book.providers.map(v=>[v.id,v.name])])}
+ </div><button type="button" id="impactReset">${ico('rotate-ccw')} Restablecer</button></div>
+ <div id="impactSample"></div></form>
+ <div id="impactStatus" role="status" class="vh"></div>
+ <div id="impactNumbers"></div>
+ <section class="scorePanel" id="impactDetail" aria-labelledby="impactTitle">
+ <div class="scoreTools"><h2 id="impactTitle">Resultado por viaje</h2>
+ <div role="group" aria-label="Mostrar viajes por resultado" id="impactTabs">
+ ${Object.entries(impactGroups).map(([k,label])=>`<button type="button" data-impact="${k}">${label} <span></span></button>`).join('')}
+ </div></div>
+ <div id="impactTrips"></div></section>
+ <details class="scorePanel scoreMethod"><summary>Cómo se mide el impacto</summary>
+ <p><b>Pérdida evitada estimada.</b> Para cada viaje comparamos la pérdida directa al precio base sugerido y al precio con reserva, con los mismos costos finales. Si ambas tarifas daban utilidad, el ahorro es $0. Si ambas daban pérdida, solo cuenta la reducción. Suponemos que el cliente habría aceptado el precio base.</p>
+ <p><b>Uso de la reserva.</b> Restamos del costo final los extras aceptados por el cliente y descontamos el costo previsto, que ya incluye imprevistos. Si queda un sobrecosto, la reserva lo cubre hasta agotarse. El resto es faltante. Lo que no hizo falta es sobrante, aunque el costo final quede por debajo del previsto. Una reserva de $0 sin sobrecosto también cuenta como justa.</p>
+ <p><b>Precio y costo.</b> El aumento de precio incluye margen y redondeo, por eso puede diferir del monto reservado. Un faltante puede consumir parte del margen sin generar pérdida. Un viaje puede tener faltante y a la vez haber evitado una pérdida. Los importes de las tarjetas no se suman ni se registran como pagos.</p>
+ <p><b>Simulación histórica.</b> Para cada viaje H reconstruimos el costo con datos de días anteriores. Aplicamos Auto con hasta 90 días previos y al menos 20 cierres comparables. Simulamos dos tarifas al ${quoteTarget({})} % de margen con y sin reserva. Conservamos el costo final de ejemplo. Las tarifas simuladas no cambian las ventas del Histórico.</p>
+ <p><b>Mis cierres.</b> Usamos la cotización aceptada, sin recalcular la recomendación al cerrar. Separamos Auto, cobertura manual y sugerencias sin aplicar. Excluimos viajes abiertos o sin registro de reserva. Los cambios en costos actualizan el mismo cierre. ${learning.persistent?'Se conservan hasta 120 cierres de los transportistas iniciales por 180 días en este navegador. Las altas nuevas solo duran esta sesión.':'Los cierres solo duran esta sesión.'} Los folios pueden repetirse al recargar. La hora distingue los cierres.</p>
+ </details></section>`);
+ el('impactToggle').onclick=e=>{
+  const btn=e.currentTarget;
+  btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'))
+ };
+ el('impactFilters').onchange=e=>{
+  if(e.target.tagName!=='SELECT')return;
+  f[e.target.name]=e.target.value;
+  updateImpact('',true)
+ };
+ el('impactReset').onclick=()=>{Object.assign(f,impactDefaults(savedReserves()));
+  for(const [key,value] of Object.entries(f))el('ir-'+key).value=value;
+  updateImpact('',true)
+ };
+ updateImpact('',true)
+}
+function impactTiles(m){
+ if(!m.n)return `<div class="scorePanel"><h2>Sin viajes para esta selección</h2>
+ <p>Prueba otra muestra o cambia los filtros. Para ver un cierre en Auto, aplica el precio con reserva automática, acepta la cotización y registra la entrega.</p>
+ ${B('compose','Cotizar viaje','primary')}</div>`;
+ if(m.counts.unused)return '<div class="scoreBenefit">Estos viajes se aceptaron con otra tarifa. La reserva sugerida se muestra como referencia y no se atribuye ahorro ni faltante a la IA.</div>';
+ const tile=(k,label,sub)=>`<div data-impact-total="${k}"><small>${label}</small><strong>${amountText(m[k])}</strong><small>${sub}</small></div>`;
+ return `<div class="scoreTiles">
+ ${tile('avoided','Pérdida evitada estimada','En '+m.counts.avoided+' de '+tripCount(m.n))}
+ ${tile('used','Sobrecosto cubierto','De '+amountText(m.reserved)+' en reservas')}
+ ${tile('short','Faltó reserva',tripCount(m.counts.short)+' por encima del límite')}
+ ${tile('surplus','Sobró reserva',tripCount(m.counts.surplus)+' con saldo sin usar')}
+ </div>
+ <div class="impactExplanation"><span>Pérdida directa sin reserva <b>${amountText(pesos(m.avoided+m.lossAfter))}</b></span>
+ <span>Con reserva <b>${amountText(m.lossAfter)}</b></span>
+ <small>Solo cuenta la reducción de pérdidas. Cubrir un sobrecosto también puede proteger la utilidad de un viaje rentable.</small></div>`
+}
+
+function impactBalance(r){
+ if(r.status==='unused')return 'Sin aplicar';
+ if(r.short)return 'Faltaron '+amountText(r.short);
+ if(r.surplus)return 'Sobraron '+amountText(r.surplus);
+ return 'Reserva justa'
+}
+function impactBreakdown(r){
+ const item=(label,n)=>`<div><dt>${label}</dt><dd>${amountText(n)}</dd></div>`;
+ const demo=r.source==='demo',applied=r.source!=='unused';
+ const causes=r.causes.filter(c=>typeof c==='string').map(esc);
+ return `<div class="impactCalc">
+ <div><b>${esc(r.code)} · ${demo?'Simulación histórica':'Cotización guardada'}</b>
+ ${r.trip?ledgerButton('trip:'+r.trip,'Abrir cierre','history','textLink'):''}</div>
+ <dl>${item('Costo previsto',r.estimate)+item('Costo final a cargo',r.real)+item('Sugerencia de la IA',r.recommended)+item('Reserva utilizada',r.used)}
+ ${item('Precio base sugerido',r.basePrice)+item(demo?'Precio simulado':'Precio aceptado',r.sale)}
+ ${applied?item('Pérdida sin reserva',r.lossBefore)+item('Pérdida con reserva',r.lossAfter):item('Utilidad directa',pesos(r.sale-r.real))}
+ </dl>
+ <p>${applied?'Cobertura del '+r.level+' %. '+(r.avoided?'La pérdida se redujo en '+amountText(r.avoided)+'.':'El precio base '+(r.lossBefore?'y el precio final dejaron la misma pérdida.':'ya cubría el costo final.')):'La sugerencia no se aplicó.'}
+ ${applied?`${demo?'Resultado simulado':'Utilidad directa'} · <b>${signedMoney(pesos(r.sale-r.real))}</b>.`:''}
+ ${causes.length?'Eventos registrados · '+causes.join(' · '):'Sin imprevistos registrados.'}</p></div>`
+}
+function impactList(rows){
+ const {group,limit}=impactState;
+ const all=rows.filter(r=>group==='all'||(group==='avoided'?r.avoided>0:r.status===group));
+ const sortKey=['avoided','short','surplus'].includes(group)?group:null;
+ if(sortKey)all.sort((a,b)=>b[sortKey]-a[sortKey]);
+ const visible=all.slice(0,limit),unused=impactState.filters.source==='unused';
+ const heads=['Viaje','Ruta y transportista',unused?'Sugerencia IA':'Reserva','Sobrecosto','Resultado','Pérdida evitada'];
+ const cell=(i,value)=>`<td><span aria-hidden="true">${heads[i]}</span><div>${value}</div></td>`;
+ const line=(r,i)=>{
+  const amount=unused?r.recommended:r.reserved;
+  const time=r.source==='demo'?'':' · '+new Date(r.stamp).toLocaleTimeString('es-MX',{hour12:false});
+  return `<tbody><tr>
+  <th scope="row"><button type="button" data-expand="${i}" aria-expanded="false" aria-controls="ic-${i}" aria-label="Ver cálculo de ${esc(r.code)}">
+  ${esc(r.code)} ${ico('chevron-down')}</button><small>${civil(r.date)}${time}</small></th>
+  ${cell(1,esc(scoreLanes[r.lane])+'<small>'+esc(scoreLabel('provider',r.provider))+'</small>')}
+  ${cell(2,amountText(amount)+'<small>'+reservePercent(amount,r.estimate)+' del costo</small>')}
+  ${cell(3,amountText(r.needed))}
+  ${cell(4,`<b class="impactBadge ${r.status}">${impactBalance(r)}</b>`)}
+  ${cell(5,`<b class="${r.avoided?'scoreBetter':''}">${unused?'—':amountText(r.avoided)}</b>`)}
+  </tr><tr id="ic-${i}" class="impactExpanded" hidden><td colspan="6">${impactBreakdown(r)}</td></tr></tbody>`
+ };
+ const more=Math.min(8,all.length-visible.length);
+ return `<p>${visible.length} de ${tripCount(all.length)} · ${sortKey?'De mayor a menor importe':'Más recientes primero'}. Selecciona un folio para ver el cálculo.</p>
+ <div class="impactGrid" tabindex="0" role="region" aria-labelledby="impactTitle">
+ <table id="impactTable"><caption class="vh">Reservas, sobrecostos y pérdidas por viaje en MXN</caption>
+ <thead><tr>${heads.map(title=>`<th scope="col">${title}</th>`).join('')}</tr></thead>
+ ${visible.map(line).join('')}</table></div>
+ ${more?`<button type="button" id="impactMore">Ver ${more} más</button>`:''}`
+}
+function updateImpact(note='',reset=false){
+ const state=impactState,f=state.filters;
+ const rows=impactSelection(savedReserves(),f),m=impactTotals(rows);
+ if(reset||!m.counts[state.group]){state.group='all';state.limit=8}
+ const info={demo:'Simulación con Auto y margen del '+quoteTarget({})+' %. Las tarifas son hipotéticas.',
+  auto:'Cotizaciones aceptadas con la reserva automática de la IA.',
+  manual:'Solo reservas manuales. Estos resultados se atribuyen a tu elección.',
+  unused:'Cotizaciones aceptadas sin aplicar el precio con reserva.'};
+ const sample=tripCount(m.n)+' · '+info[f.source];
+ el('impactToggle').querySelector('span').textContent=['Filtros',f.days+' días',f.lane&&scoreLanes[+f.lane],f.provider&&scoreLabel('provider',f.provider)].filter(Boolean).join(' · ');
+ el('impactSample').textContent=sample;
+ el('impactNumbers').innerHTML=impactTiles(m);
+ el('impactDetail').hidden=!m.n;
+ el('impactTabs').hidden=f.source==='unused';
+ for(const btn of el('impactTabs').querySelectorAll('button')){
+  const k=btn.dataset.impact;
+  btn.querySelector('span').textContent=m.counts[k];
+  btn.setAttribute('aria-pressed',String(k===state.group));
+  btn.disabled=!m.counts[k]
+ }
+ el('impactTrips').innerHTML=m.n?impactList(rows):'';
+ el('impactStatus').textContent=[note,sample,m.n&&!m.counts.unused?'Pérdida evitada estimada de '+amountText(m.avoided):'',
+  impactGroups[state.group]+' · '+tripCount(m.counts[state.group])].filter(Boolean).join(' ')
+}
+root.addEventListener('click',e=>{
+ const btn=e.target.closest('#impactDetail button');
+ if(!btn)return;
+ if(btn.dataset.impact){
+  impactState.group=btn.dataset.impact;impactState.limit=8;updateImpact()
+ }else if(btn.dataset.expand!==undefined){
+  const pane=el(btn.getAttribute('aria-controls'));
+  pane.hidden=!pane.hidden;btn.setAttribute('aria-expanded',String(!pane.hidden))
+ }else if(btn.id==='impactMore'){
+  const prev=impactState.limit,open=[...el('impactTrips').querySelectorAll('[aria-expanded=true]')].map(b=>b.dataset.expand);
+  impactState.limit+=8;updateImpact();
+  for(const i of open)el('impactTrips').querySelector('[data-expand="'+i+'"]')?.click();
+  el('impactTrips').querySelector('[data-expand="'+prev+'"]')?.focus()
+ }
+});
 
 
 seed();seedBills();seedFinances();sampleCosts();initializeLearning();
