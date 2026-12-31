@@ -3261,6 +3261,50 @@ body:has(.fuelModal[open]){overflow:hidden}
  #impactNumbers .scoreTiles{grid-template-columns:1fr}
  .impactCalc dl{grid-template-columns:1fr}
 }
+
+.marketSummary{margin:12px 0;background:#143e43;color:#fff;border-radius:12px;padding:14px 15px;line-height:1.42;overflow-wrap:anywhere}
+.marketSummary .safeLine>b{font-size:.98rem}
+.marketSummary .safeLine strong{font-size:1.45rem;line-height:1.2;letter-spacing:-.04em}
+.marketSummary .marketRef{font-size:.9rem;color:#acefe0;margin-top:6px}
+#hub .safetyBox .marketSummary p{color:#eff8f8;margin:10px 0}
+#hub .safetyBox .marketSummary .bidCaution{color:#ffe0a0;font-weight:650}
+#hub .marketSummary small{display:block;font-size:.86rem;color:#cae2e5;border-top:1px solid #457174;padding-top:9px;line-height:1.5}
+#hub .declineBid{background:none;border:0;color:#a13c29;box-shadow:none}
+#hub .declineBid:hover{background:#fff0ec}
+#netEditor #bidReason:user-invalid{border:2px solid #af3921}
+#bidRequired{display:none}
+#bidReason:user-invalid+#bidRequired{display:block;color:#a03925}
+.bidNote{padding:13px 15px;background:#e7f5f1;border-radius:12px;color:#165849;line-height:1.5}
+#hub .bidNote p{margin:5px 0 0;font-size:.95rem;color:#265655}
+.bidLost{max-width:740px}
+.bidStats{margin:0 0 20px;background:#fff;border:1px solid #d8e5e6;box-shadow:var(--lift);border-radius:17px;font-variant-numeric:tabular-nums}
+.bidStats summary{display:grid;grid-template-columns:1.5fr repeat(4,minmax(0,1fr)) auto;align-items:center;gap:12px;padding:17px 21px;cursor:pointer;list-style:none}
+.bidStats summary::-webkit-details-marker{display:none}
+.bidStats summary span,.bidStats small{display:block;min-width:0;overflow-wrap:anywhere}
+.bidStats summary strong,.bidStats summary b{font-size:1.2rem;line-height:1.4;letter-spacing:-.4px}
+.bidStats .bidLink{display:flex;gap:8px;color:#006956;font-weight:700;align-items:center;font-size:.93rem}
+.bidStats[open] .bidLink svg{transform:rotate(180deg)}
+.bidStats>div{border-top:1px solid #d8e5e6;padding:15px 21px;line-height:1.5}
+#hub .bidStats p{margin:0 0 10px;color:#41586b;font-size:.94rem}
+.bidStats ul{margin:4px 0 12px;padding:0;list-style:none;max-height:380px;overflow:auto}
+.bidStats li{display:grid;grid-template-columns:1.1fr 1.7fr .9fr 1.6fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e2eaec;overflow-wrap:anywhere}
+#hub .bidStats :focus-visible{outline:3px solid #007764;outline-offset:2px}
+@media(max-width:840px){
+ .bidStats summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 5px;padding:14px}
+ .bidStats summary span:first-child,.bidStats summary .bidLink{grid-column:1/-1}
+ .bidStats>div{padding:14px}
+ .bidStats li{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:440px){
+ .bidStats summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bidStats summary .bidLink{min-height:40px}
+ .bidStats li{grid-template-columns:1fr;gap:6px}
+ #hub .clientSummary .end .declineBid{order:3}
+}
+@container coverage (max-width:345px){
+ .marketSummary{padding:12px}
+ .marketSummary .safeLine{gap:3px 8px}
+}
 </style>
 </head>
 <body>
@@ -4079,7 +4123,7 @@ function leaveMap(){
 function showHub(content,top=true){
  if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico'&&view!=='precision'&&view!=='reservas')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
- root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los viajes se reinician al recargar. Los ajustes y errores de cotización se conservan en este navegador.</footer></main>';
+ root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los viajes se reinician al recargar. Los ajustes y resultados de cotización se conservan en este navegador.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
  if(top){window.scrollTo(0,0);el('htitle')?.focus({preventScroll:true})}
 }
@@ -4087,13 +4131,13 @@ function err(t){el('oops').textContent=t;el('oops').scrollIntoView({block:'neare
 const showHome=()=>{
  view='home';showHub(`<div class="hh lineh spread">${heading('Operaciones','Viajes','Busca una carga o retoma el último paso guardado en esta sesión.')}<div class="lineh actions">${shareBtn('open','Compartir viaje','send')+B('newA','Publicar carga','','megaphone')+B('newB','Crear plan','primary','plus')}</div></div>
  <div class="searchBox"><label class="findTrip">${ico('search')}<input type="search" autocomplete="off" id="searchTrip" aria-label="Buscar viajes" placeholder="Buscar folio, cliente o destino"></label>
- <div class="choiceBar" role="group" aria-label="Mostrar viajes">${['Todos','En curso','Por preparar','Cerrados'].map((s,i)=>`<button type="button" data-state="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
+ <div class="choiceBar" role="group" aria-label="Mostrar viajes">${['Todos','En curso','Por preparar','Cerrados','Perdidas'].map((s,i)=>`<button type="button" data-state="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div></div>
  <div id="resultsList">${recent()}</div><div id="numFound" class="vh" role="status"></div>`);
  let selected=0;
  function update(){
   const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const term=plain(el('searchTrip').value.trim());
-  const matching=trips.filter(t=>(selected===0||(selected===1?t.step===6:selected===2?t.step<6:t.step===7))&&plain([codeFor(t),'Manzanillo',namesD[t.dest],clientFor(t),loads[t.load],phaseName(t)].join(' ')).includes(term));
+  const matching=trips.filter(t=>(selected===0||(selected===1?t.step===6:selected===2?t.step<6&&!t.lost:selected===3?t.step===7:!!t.lost))&&plain([codeFor(t),'Manzanillo',namesD[t.dest],clientFor(t),loads[t.load],phaseName(t)].join(' ')).includes(term));
   el('resultsList').innerHTML=recent(matching);
   el('numFound').textContent=matching.length+' viajes encontrados'
  }
@@ -4212,7 +4256,7 @@ function quote(){
  <div>${pair('Servicio',configs[kind()])+pair('Salida estimada','Día 1 · 08:00')+pair('Llegada orientativa',timeText(arrival()))}</div>
  ${box('Condiciones de espera','Incluye dos horas en destino. Si hay un día de espera, solo se cobrarán los gastos comprobados que apruebes por separado.','')}
  <small>La salida depende de que la carga esté disponible y se revise la documentación.</small>
- <div class="end">${B('reprice',x.type==='B'?'Pedir ajuste':'Revisar ofertas')+primary('Aceptar cotización','approve','check')}</div></section>
+ <div class="end">${x.type==='B'?B('decline','Rechazar cotización','declineBid'):''}${B('reprice',x.type==='B'?'Pedir ajuste':'Revisar ofertas')+primary('Aceptar cotización','approve','check')}</div></section>
  <aside class="panel stack"><h2>Ruta propuesta</h2><div class="clientRoute">${atlas()}</div>
  <p>${plan().km} km de referencia · ${docs().length} controles previos a la salida. Recibirás actualizaciones sobre la liberación y los cambios de horario.</p>${B('preview','Consultar ruta e historial','','route')}</aside></div>`
 }
@@ -4220,6 +4264,7 @@ function docView(){
  const total=docs().length,done=x.docs.filter(Boolean).length;
  return `<div class="grid"><section class="panel stack">
  <div class="lineh spread"><h2>Expediente de salida</h2>${badge(done+' de '+total+' revisados',done===total?'':'alert')}</div>
+ ${x.bidResult?decisionNote(x):''}
  <p>Confirma los requisitos del viaje. El comprobante fiscal se revisa por separado.</p>
  ${clearancePanel()}
  <div>${docs().map(([h,b,o],i)=>`<div class="doc">${i===2?`<b>Fiscal · ${x.bill?'Emisión simulada':'Pendiente de emitir'}</b><small>${b}</small>`:check('docv'+i,`<b>${h}</b><small>${b}</small><span>${o}</span>`,!!x.docs[i])}</div>`).join('')}</div>
@@ -4266,6 +4311,7 @@ function endView(){
 }
 function renderStep(top=true){
  view='steps';
+ if(x.lost)return lostView(x);
  const a=x.type==='A',s=x.step;
  const person=['Cliente','Cliente','Transportista','Transportista','Cliente','Tráfico',x.stage===2?'Transportista':'Cliente','Administración'][s];
  const ops=!a&&s<4?'Intermediario':person;
@@ -4300,6 +4346,7 @@ function send(){
  tickLog(395,'Cotización presentada',usd(x.rate)+' MXN antes de IVA, salvo desglose fiscal.',x.type==='A'?'Transportista':'Intermediario','Solicitud',null,true,false);
 }
 function approve(){
+ if(x.type==='B')x.bidResult=recordDecision(x,'won');
  x.prediction=x.proposal||null;
  x.step=5;tickLog(400,'Precio aceptado',usd(x.rate)+' MXN. Salida sujeta a revisión.','Cliente','Solicitud',null,true,false)
 }
@@ -4531,6 +4578,7 @@ function controls(ev){
  }
  if(k==='saveOp'){if(!valid())return;x.operator={until:el('opUntil').value,name:el('opName').value,lic:+el('lic').value,ok:el('vig').checked&&el('rest').checked};tickLog(380,'Operador registrado','Expediente de prueba para revisión.','Transportista','Documentos',null,false)}
  if(k==='send'){if(!valid())return;if(x.rate<off().price)return err('En este piloto el precio no puede quedar por debajo de la compra.')}
+ if(k==='decline')return declineBid(x);
  if(k==='reprice'){x.step=x.type==='B'?3:1;tickLog(399,'Ajuste solicitado','Se devuelve la cotización para revisión.','Cliente')}
  if(['approve','dispatch','send'].includes(k)&&dispatchProblem()){
   err(k==='approve'?'El equipo de tráfico debe confirmar de nuevo la disponibilidad antes de aceptar.':dispatchProblem()+' Revisa la asignación para continuar.');
@@ -4968,8 +5016,8 @@ root.addEventListener('click',event=>{
 let spotlight=84,mini=null;
 const codeFor=t=>'MX-'+String(t.id).padStart(3,'0'),clientFor=t=>t.clientLabel||'Cliente por elegir';
 const held=t=>t.step===6&&[2,3].includes(t.stage);
-const phaseName=t=>t.step===7?'Cerrado':t.step===6?['En salida','En tránsito','Espera de 24 h','Gasto en revisión','Nueva cita','En destino'][t.stage]:['Borrador',t.type==='A'?'Con ofertas':'Propuesta privada','Asignación','Presupuesto','Por aceptar','Documentación'][t.step];
-const stateTag=t=>`<span class="stateTag ${held(t)?'amber':t.step===6?'mint':t.step===7?'muted':'blue'}">${phaseName(t)}</span>`;
+const phaseName=t=>t.lost?'Cotización perdida':t.step===7?'Cerrado':t.step===6?['En salida','En tránsito','Espera de 24 h','Gasto en revisión','Nueva cita','En destino'][t.stage]:['Borrador',t.type==='A'?'Con ofertas':'Propuesta privada','Asignación','Presupuesto','Por aceptar','Documentación'][t.step];
+const stateTag=t=>`<span class="stateTag ${t.lost?'muted':held(t)?'amber':t.step===6?'mint':t.step===7?'muted':'blue'}">${phaseName(t)}</span>`;
 const sortedTrips=arr=>arr.slice().sort((a,b)=>Number(held(b))-Number(held(a))||b.id-a.id);
 function recent(data=trips,limit=Infinity){
  if(!data.length)return '<section class="panel empty"><h2>Sin coincidencias</h2><p>Revisa los filtros o prueba con otro folio.</p>'+B('home','Ver todos los viajes','quiet','rotate-ccw')+'</section>';
@@ -6725,6 +6773,7 @@ function refreshDashboard(note=''){
  }
  const target=el('summaryContent');if(!target||root.hidden||view!=='dashboard')return;
  const estimating=el('netCalc')?.open;
+ const bidsOpen=el('bidHistory')?.open;
  const prev=document.activeElement,focusId=[...target.querySelectorAll('button')].findIndex(v=>v===prev);
  const all=privateTrips(),closed=all.filter(t=>t.step===7),results=closed.map(outcome);
  const sales=sumMoney(results,r=>r.sales),profit=sumMoney(results,r=>r.profit);
@@ -6762,6 +6811,7 @@ function refreshDashboard(note=''){
  <div>Utilidad neta estimada<output id="netResult" for="indirectCosts taxEstimate"></output></div></div></details>
  ${precisionSummary()}
  ${impactSummary()}
+ ${bidSummary(bidsOpen)}
  <div class="dashBody">
  <section class="dashCard">
   <div class="dashHeading"><div><h2>Viajes activos <span>${open.length}</span></h2><small>${waits.length} en espera · ${arrived.length} para entregar · ${open.every(isManaged)?'Red privada':'Todos los canales'}</small></div>${B('home','Ver todos','textLink')}</div>
@@ -7157,12 +7207,12 @@ function quoteOptions(t){
   const key=offer.provider+'-'+offer.price;
   if(!memo.has(key))memo.set(key,learnForecast(t,offer,rows));
   if(!profiles.has(offer.provider))profiles.set(offer.provider,safetyReference(t,offer,scores));
-  candidates.push({...evaluateOffer(offer,memo.get(key)),reliability:profiles.get(offer.provider),i,driverIndex,op:crew[driverIndex]})
+  candidates.push({...evaluateOffer(offer,memo.get(key)),reliability:profiles.get(offer.provider),market:marketSample(t,offer),i,driverIndex,op:crew[driverIndex]})
  }
  return {ranked:rankOffers(candidates,t.priority||0),excluded,routeCount:rows.length}
 }
 function assignedForecast(t){
- return {...evaluateOffer(t.chosen,learnForecast(t,t.chosen,quoteTraining(t))),reliability:safetyReference(t,t.chosen)}
+ return {...evaluateOffer(t.chosen,learnForecast(t,t.chosen,quoteTraining(t))),reliability:safetyReference(t,t.chosen),market:marketSample(t,t.chosen)}
 }
 
 // Vista interna del intermediario. Al cliente solo le llega el precio revisado.
@@ -7269,8 +7319,8 @@ function selectionAdvice(t,info){
  const best=info.ranked[0];
  return `<section class="aiIntro"><div class="qbetween"><strong>Recomendación de IA</strong>${priorityPicker(t)}</div>
  ${best?`<h3>${esc(best.offer.carrier)} · ${esc(best.offer.unit)}</h3>
- <p>${candidateNote(best)} · ${shortConfidence(best)}${candidateReserve(best)}</p>
- <small>${best.forecast.known?'Venta sugerida de '+amountText(priceFor(best.cost,quoteTarget(t)))+' para un margen de '+quoteTarget(t)+' %.':'Referencia solo de compra.'} Datos ficticios.</small>
+ <p>${candidateNote(best)} · ${shortConfidence(best)}${candidateReserve(best,quoteTarget(t))}</p>
+ <small>${best.forecast.known?'Precio base de '+amountText(priceFor(best.cost,quoteTarget(t)))+' para un margen de '+quoteTarget(t)+' %.':'Referencia solo de compra.'} Datos ficticios.</small>
  ${modelExplanation(t,best)}`:'<p>Sin combinación disponible de unidad y chofer. Revisa las restricciones para poder asignar.</p>'}</section>`
 }
 
@@ -7298,7 +7348,7 @@ function showPlanProposal(t,choice){
   t.rate=t.manualRate?prior:(suggested&&suggested<=500000?suggested:'');
   const comparisonOpen=el('compareCarriers')?.open??(innerWidth>800);
   const row=v=>`<label class="aiOption" for="aiTruck-${v.i}"><input id="aiTruck-${v.i}" type="radio" name="aiTruck" value="${v.i}" ${v===c?'checked':''}>
-   <span><b>${esc(v.offer.carrier)} · ${esc(v.offer.unit)}</b><small>${candidateNote(v)}</small><small class="scoreCandidate">${shortConfidence(v)}${candidateReserve(v)}</small></span>
+   <span><b>${esc(v.offer.carrier)} · ${esc(v.offer.unit)}</b><small>${candidateNote(v)}</small><small class="scoreCandidate">${shortConfidence(v)}<span data-reserve-unit="${v.i}">${candidateReserve(v,quoteTarget(t))}</span></small></span>
    <span><b>${amountText(v.cost)}</b><small>${v.forecast.known?'Costo previsto':'Compra'}</small></span></label>`;
   el('qpanel').innerHTML=`<form id="qForm" aria-labelledby="qTitle">
   <div class="qOverview"><div><div class="eyebrow">Cotización interna · IA local · Datos ficticios</div>
@@ -7330,6 +7380,9 @@ function showPlanProposal(t,choice){
   const form=el('qForm');
   form.onsubmit=e=>e.preventDefault();
   bindPrice(t,c);
+  el('aiGoal').addEventListener('input',()=>{
+   for(const v of ranked)form.querySelector('[data-reserve-unit="'+v.i+'"]').textContent=candidateReserve(v,quoteTarget(t))
+  });
   form.onchange=e=>{
    const node=e.target;
    if(node.id!=='qPriority'&&node.name!=='aiTruck')return;
@@ -7529,13 +7582,14 @@ function closeReview(t,inFinance=false){
 }
 
 function quoteAgain(t){
- if(!t?.prediction||t.step!==7)return;
+ if(!t||(!t.lost&&(!t.prediction||t.step!==7)))return;
+ const original=t.lost?t.proposal:t.prediction;
  const former=x;
  const planCopy=x=fresh('B');seq--;
  for(const key of ['clientId','clientLabel','leadId','preset','msg','mode','pack','weight','load','temp','dest','trade','pallets','volume','length','width','height','danger','piece','pL','pW','pH','priority']){
   if(t[key]!==undefined)x[key]=t[key]
  }
- x.parsed=true;x.hasOrigin=true;x.goal=t.prediction.target;x.safetyLevel=t.prediction.safety?.automatic?null:t.prediction.safety?.percentile;
+ x.parsed=true;x.hasOrigin=true;x.goal=original?.target??quoteTarget(t);x.safetyLevel=t.lost||original?.safety?.automatic?null:original?.safety?.percentile;
  const manual=x.load>=2||unavailable('clients',ref('clients',x.clientId))||x.leadId&&unavailable('team',ref('team',x.leadId));
  const choices=manual?[]:quoteOptions(x).ranked;
  if(!choices.length){
@@ -7843,8 +7897,8 @@ function safetyScenario(profile,cost,percentile,goal){
  const covered=profile.excess.filter(v=>v*cost<=amount+1e-8).length;
  return {percentile,amount,floor,price,basePrice,covered,n:profile.n,pooled:profile.pooled}
 }
-// La IA local identifica los vecinos. Esta política decide qué cobertura
-// sugerir sin usar el precio de venta, el margen ni la reserva anterior.
+// La referencia de riesgo solo usa el historial de costos. La decisión
+// comercial se toma después, al comparar las tarifas con el margen elegido.
 function costlyEvents(rows){
  const costly=rows.filter(r=>r.error>0&&!r.hit);
  const counts=new Map();
@@ -7856,7 +7910,7 @@ function costlyEvents(rows){
  const [cause,count]=[...counts].sort((a,b)=>b[1]-a[1])[0]||['',0];
  return {n:rows.length,miss:costly.length,cause,count}
 }
-function recommendSafety(c){
+function recommendSafety(c,goal=15){
  const p=c.reliability;
  if(!c.forecast.known||!p||p.n<safetyRules.min)return null;
  const normal=safetyScenario(p,c.cost,90,0),higher=safetyScenario(p,c.cost,95,0);
@@ -7871,18 +7925,20 @@ function recommendSafety(c){
  const reason=higher.amount===normal.amount?'same':p.pooled?'pooled':
   recurrent(recent)?'recent':recurrent(reference)?'reference':'normal';
  const scenario=['recent','reference','pooled'].includes(reason)?higher:normal;
- return {level:scenario.percentile,amount:scenario.amount,reason,recent,reference,useNeighbors,
+ const risk={level:scenario.percentile,amount:scenario.amount,reason,recent,reference,useNeighbors,
   extra:pesos(higher.amount-normal.amount),extraCases:higher.covered-normal.covered}
+ return c.market?marketChoice(c,risk,goal):risk
 }
 function safetyLevel(t){
  return safetyRules.levels.includes(t.safetyLevel)?t.safetyLevel:null
 }
 function scenarioFor(t,c,goal=quoteTarget(t)){
- const rec=recommendSafety(c);
+ const rec=recommendSafety(c,goal);
  if(!rec)return null;
  const manual=safetyLevel(t);
  const s=safetyScenario(c.reliability,c.cost,manual??rec.level,goal);
- return {...s,automatic:!manual,recommended:rec.level,recommendedAmount:rec.amount}
+ return {...s,automatic:!manual,recommended:rec.level,recommendedAmount:rec.amount,
+  reference:rec.market?.reference??null}
 }
 function plannedPrice(t,c){
  if(!c.forecast.known)return null;
@@ -7924,8 +7980,8 @@ function confidencePanel(t,c){
 function reservePercent(amount,cost){
  return scorePct(amount/cost)
 }
-function candidateReserve(c){
- const rec=recommendSafety(c);
+function candidateReserve(c,goal){
+ const rec=recommendSafety(c,goal);
  return rec?' · Reserva sugerida '+reservePercent(rec.amount,c.cost):''
 }
 function recommendationText(rec){
@@ -7935,7 +7991,7 @@ function recommendationText(rec){
  if(reason==='same')return 'Ambas coberturas requieren la misma reserva en esta muestra.';
  if(reason==='pooled')return 'Hay pocos cierres del transportista. Usamos la cobertura más prudente de toda la ruta.';
  const event=events.cause?' '+esc(events.cause)+' en '+events.count+(events.count===1?' caso.':' casos.'):'';
- if(reason==='normal')return 'En los últimos '+recent.n+' viajes, '+(recent.miss?'solo uno superó':'ninguno superó')+' el costo previsto en más de '+scoreTolerance+' %. La cobertura del 90 % es la referencia para este historial.';
+ if(reason==='normal')return 'En los últimos '+recent.n+' viajes, '+(recent.miss?'solo uno superó':'ninguno superó')+' el costo previsto en más de '+scoreTolerance+' %. La referencia de riesgo es una cobertura del 90 %.';
  const group=reason==='reference'?reference.n+' '+source:'los últimos '+recent.n+' viajes';
  return events.miss+' de '+group+' superaron el costo previsto en más de '+scoreTolerance+' %.'+event
 }
@@ -7943,14 +7999,15 @@ function recommendationDetail(rec){
  const {recent,reference}=rec;
  const group=rec.useNeighbors?'viajes similares que identificó la IA':'viajes de toda la muestra';
  return `<p>Revisamos los últimos ${recent.n} cierres y los ${reference.n} ${group}. En cada grupo hubo ${recent.miss} y ${reference.miss} viajes, respectivamente, que superaron el costo previsto en más de ${scoreTolerance} %. Un viaje puede aparecer en ambos grupos.</p>
- <p>La demo sugiere 95 % si esos sobrecostos se presentaron en al menos ${safetyRules.trigger*100} % de cualquiera de los dos grupos o si solo hay referencia de ruta. En los demás casos sugiere 90 %, incluido el empate en pesos. Si hay menos de ${safetyRules.recent} viajes similares evaluables, se usa toda la muestra para el segundo grupo.</p>
+ <p>Antes de analizar las cotizaciones, usamos 95 % si esos sobrecostos se presentaron en al menos ${safetyRules.trigger*100} % de cualquiera de los dos grupos o si solo hay referencia de ruta. En los demás casos sugiere 90 %, incluido el empate en pesos. Si hay menos de ${safetyRules.recent} viajes similares evaluables, se usa toda la muestra para el segundo grupo.</p>
  <p>Pasar del 90 % al 95 % aumenta la reserva en ${amountText(rec.extra)} y cubre ${rec.extraCases} ${rec.extraCases===1?'cierre adicional':'cierres adicionales'} de la muestra histórica.</p>`
 }
 function safetyPanel(t,c){
- const rec=recommendSafety(c);
+ const rec=recommendSafety(c,quoteTarget(t));
  if(!rec)return '<div class="safeWarning">Sin reserva sugerida. Faltan datos para calcularla. Revisa las condiciones y el precio con el transportista.</div>';
  return `<section class="safetyBox" aria-labelledby="safetyTitle">
  <div class="safeLine"><h3 id="safetyTitle">Reserva de seguridad</h3><span class="safeMode" id="safeMode"></span></div>
+ <div class="marketSummary" id="marketSummary" role="status" aria-atomic="true"></div>
  <div class="autoRationale">
  <strong id="reserveRecommendation">La IA sugiere reservar ${reservePercent(rec.amount,c.cost)} del costo<span id="manualReference"> · ${amountText(rec.amount)} con ${rec.level} % de cobertura</span></strong>
  <p id="reserveReason">${recommendationText(rec)}</p>
@@ -7968,12 +8025,14 @@ function safetyPanel(t,c){
  <button id="applySafety" type="button" class="primary">Usar precio con reserva</button>
  <details><summary>Cómo se calcula la reserva</summary>
  ${recommendationDetail(rec)}
+ ${marketMethod(c.market)}
  <p>La cobertura indica qué proporción de cierres buscamos cubrir. La reserva es el monto adicional sobre el costo previsto. Ordenamos los faltantes como porcentaje del costo previsto, contando como cero los viajes sin faltante. Usamos el primer valor que alcanza la cobertura elegida y lo aplicamos al costo de hoy, redondeado hacia arriba a pesos.</p>
  <p>El costo previsto ya incluye los imprevistos habituales. La reserva contempla solo lo que faltó después de descontar extras recuperados del cliente. No mueve dinero ni se suma al fondo del chofer.</p>
  <p>Para conservar el margen dividimos el costo con reserva entre uno menos el margen y redondeamos hacia arriba a centenas. Son escenarios antes de IVA, gastos generales e ISR. Puede haber pérdidas si los costos son mayores.</p></details></section>`
 }
 function renderSafety(t,c,s,rate,valid,maximum){
  const apply=el('applySafety');if(!apply||!s)return;
+ renderMarket(t,c,s,rate,valid,maximum);
  const delta=s.price?pesos(s.price-s.basePrice):0;
  el('safeMode').textContent=s.automatic?'Automática':'Manual · '+s.percentile+' %';
  el('manualReference').hidden=s.automatic||s.percentile===s.recommended;
@@ -8003,7 +8062,7 @@ function renderSafety(t,c,s,rate,valid,maximum){
  if(active)msg='Precio con reserva aplicado. '+msg;
  el('safetyAdvice').classList.toggle('warn',warning);
  el('safetyAdvice').innerHTML=`<span class="vh">${s.automatic?'Automática':'Manual'} · cobertura de ${s.percentile} % · reserva de ${amountText(s.amount)}. </span>${esc(msg)}`;
- apply.hidden=!s.price||s.price>maximum||active||!delta||!!meets;
+ apply.hidden=!s.price||s.price>maximum||active||(!delta&&rate===s.price);
  apply.textContent='Usar '+(s.price?amountText(s.price):'precio')+' con reserva'
 }
 function safetyReview(p,error){
@@ -8149,7 +8208,7 @@ function impactPage(){
  <p><b>Pérdida evitada estimada.</b> Para cada viaje comparamos la pérdida directa al precio base sugerido y al precio con reserva, con los mismos costos finales. Si ambas tarifas daban utilidad, el ahorro es $0. Si ambas daban pérdida, solo cuenta la reducción. Suponemos que el cliente habría aceptado el precio base.</p>
  <p><b>Uso de la reserva.</b> Restamos del costo final los extras aceptados por el cliente y descontamos el costo previsto, que ya incluye imprevistos. Si queda un sobrecosto, la reserva lo cubre hasta agotarse. El resto es faltante. Lo que no hizo falta es sobrante, aunque el costo final quede por debajo del previsto. Una reserva de $0 sin sobrecosto también cuenta como justa.</p>
  <p><b>Precio y costo.</b> El aumento de precio incluye margen y redondeo, por eso puede diferir del monto reservado. Un faltante puede consumir parte del margen sin generar pérdida. Un viaje puede tener faltante y a la vez haber evitado una pérdida. Los importes de las tarjetas no se suman ni se registran como pagos.</p>
- <p><b>Simulación histórica.</b> Para cada viaje H reconstruimos el costo con datos de días anteriores. Aplicamos Auto con hasta 90 días previos y al menos 20 cierres comparables. Simulamos dos tarifas al ${quoteTarget({})} % de margen con y sin reserva. Conservamos el costo final de ejemplo. Las tarifas simuladas no cambian las ventas del Histórico.</p>
+ <p><b>Simulación histórica.</b> Para cada viaje H reconstruimos el costo con datos de días anteriores. Aplicamos Auto sin historial de ofertas, con hasta 90 días previos y al menos 20 cierres comparables. Simulamos dos tarifas al ${quoteTarget({})} % de margen con y sin reserva. Conservamos el costo final de ejemplo. Las tarifas simuladas no cambian las ventas del Histórico.</p>
  <p><b>Mis cierres.</b> Usamos la cotización aceptada, sin recalcular la recomendación al cerrar. Separamos Auto, cobertura manual y sugerencias sin aplicar. Excluimos viajes abiertos o sin registro de reserva. Los cambios en costos actualizan el mismo cierre. ${learning.persistent?'Se conservan hasta 120 cierres de los transportistas iniciales por 180 días en este navegador. Las altas nuevas solo duran esta sesión.':'Los cierres solo duran esta sesión.'} Los folios pueden repetirse al recargar. La hora distingue los cierres.</p>
  </details></section>`);
  el('impactToggle').onclick=e=>{
@@ -8274,8 +8333,217 @@ root.addEventListener('click',e=>{
  }
 });
 
+// El modelo comercial solo ve respuestas definitivas. Nunca escribe en el
+// modelo de costos, que aprende de entregas con gastos comprobados.
+const marketPolicy={days:90,limit:200,min:10,perClass:3,scale:.05,danger:.4};
+const marketStore='shippi.demo.cotizaciones.v1';
+const lossReasons={price:'Precio alto',time:'Plazo de entrega',capacity:'Falta de disponibilidad',
+ service:'Condiciones del servicio',cancel:'El viaje se canceló',unknown:'Otro motivo o sin información'};
+const decisions={items:new Map(),persistent:true};
+function validDecision(r){
+ const validPrice=v=>Number.isFinite(v)&&v>0&&v<=500000;
+ return r&&typeof r.id==='string'&&/^bid-[0-9-]{1,60}$/.test(r.id)&&Number.isSafeInteger(r.folio)&&r.folio>0&&
+  Number.isInteger(r.provider)&&r.provider>0&&[0,1].includes(r.lane)&&[0,1].includes(r.mode)&&
+  Number.isInteger(r.equipment)&&r.equipment>=0&&r.equipment<=6&&
+  (r.reason==='won'||Object.hasOwn(lossReasons,r.reason))&&validPrice(r.price)&&
+  (r.cost===null||validPrice(r.cost))&&Number.isSafeInteger(r.stamp)&&r.stamp>0&&
+  typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.date<=inDays(0)&&r.date>=inDays(1-marketPolicy.days)
+}
+function loadDecisions(){
+ if(!decisions.persistent)return;
+ try{
+  const data=JSON.parse(localStorage.getItem(marketStore)||'[]');
+  const session=[...decisions.items.values()].filter(r=>r.provider>3);
+  const saved=Array.isArray(data)?data.filter(r=>validDecision(r)&&r.provider<=3).slice(-marketPolicy.limit):[];
+  decisions.items=new Map([...saved,...session].map(r=>[r.id,r]))
+ }catch{decisions.persistent=false}
+}
+function decisionRows(){
+ return [...decisions.items.values()].filter(validDecision).sort((a,b)=>b.stamp-a.stamp)
+}
+function recordDecision(t,reason){
+ if(t.type!=='B'||t.step!==4||!t.chosen||!trips.includes(t)||t.lost)return;
+ // Un ajuste no se convierte en otra venta. Si se reabre el mismo folio,
+ // solo permanece el resultado de la oferta final.
+ t.bidId??='bid-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+ const r={id:t.bidId,folio:t.id,lane:t.dest,provider:t.chosen.provider,mode:t.mode,
+  equipment:t.chosen.equipment,cost:t.proposal?.cost??null,price:t.rate,
+  date:inDays(0),stamp:Date.now(),reason};
+ if(!validDecision(r))return;
+ loadDecisions();
+ decisions.items.set(r.id,r);
+ if(decisions.persistent){
+  try{
+   const list=decisionRows().filter(v=>v.provider<=3).slice(0,marketPolicy.limit).reverse();
+   localStorage.setItem(marketStore,JSON.stringify(list))
+  }catch{decisions.persistent=false}
+ }
+ // Congelar el efecto al responder para que una venta posterior no lo reescriba.
+ const m=marketSample({...t,bidId:null},t.chosen);
+ t.referenceAfter=priceSignal(r)&&m.ratio?Math.round(m.ratio*r.cost):null;
+ return r
+}
+function priceSignal(r){
+ return r.cost>0&&(r.reason==='won'||r.reason==='price')
+}
+// Ejemplos comerciales independientes de los viajes H (todos ya ganados).
+// Son índices de tarifa respecto al costo previsto, solo para contenedores FTL.
+function marketExamples(lane,provider,mode,equipment){
+ if(![0,1].includes(lane)||provider<1||provider>3||mode!==0||![0,6].includes(equipment))return [];
+ const offset=(lane?-6:0)+[0,2,1][provider-1]-(equipment===0?3:0);
+ return [120,124,127,130,132,134,136,138,140,143,146,150].map((level,i)=>({
+  ratio:(level+offset)/100,won:[0,1,2,3,5,7].includes(i),weight:.5
+ }))
+}
+// Regresión logística de un parámetro. Se ajusta el punto de equilibrio
+// de la curva a las respuestas observadas, manteniendo fija la pendiente.
+// No se interpreta como probabilidad calibrada ni se extrapola fuera del rango.
+function fitMarket(points){
+ const wins=points.filter(v=>v.won).length,losses=points.length-wins;
+ const result={wins,losses,ratio:null};
+ if(points.length<marketPolicy.min||Math.min(wins,losses)<marketPolicy.perClass)return result;
+ let low=Math.min(...points.map(v=>v.ratio)),high=Math.max(...points.map(v=>v.ratio));
+ if(high-low<.01)return result;
+ for(let i=0;i<32;i++){
+  const mid=(low+high)/2;
+  const error=points.reduce((s,v)=>s+v.weight*(Number(v.won)-1/(1+Math.exp((v.ratio-mid)/marketPolicy.scale))),0);
+  if(error>0)low=mid;else high=mid
+ }
+ result.ratio=(low+high)/2;
+ return result
+}
+function marketSample(t,offer,rows=decisionRows()){
+ const same=rows.filter(r=>r.id!==t.bidId&&r.lane===t.dest&&r.provider===offer.provider&&
+  r.equipment===offer.equipment&&r.mode===t.mode);
+ const own=same.filter(priceSignal).map(r=>({ratio:r.price/r.cost,won:r.reason==='won',weight:1}));
+ const examples=own.length>=marketPolicy.min?[]:marketExamples(t.dest,offer.provider,t.mode,offer.equipment);
+ return {...fitMarket([...own,...examples]),own:own.length,examples:examples.length,excluded:same.length-own.length}
+}
+function marketChoice(c,risk,goal){
+ const m=c.market;
+ if(!m||!risk||!Number.isFinite(m.ratio)||!Number.isFinite(goal))return risk;
+ const standard=safetyScenario(c.reliability,c.cost,90,goal),plus=safetyScenario(c.reliability,c.cost,95,goal);
+ if(!standard?.price||!plus?.price)return risk;
+ const reference=Math.round(m.ratio*c.cost);
+ const locked=c.reliability.pooled||[risk.recent,risk.reference].some(g=>g.miss>=marketPolicy.danger*g.n);
+ // No se baja de P90 ni se rebaja una ruta con riesgo alto. Si ambas
+ // opciones rebasan la referencia, mostramos el mínimo admisible y la brecha.
+ const choice=standard.amount===plus.amount||locked?risk.level:
+  plus.price<=reference?95:90;
+ const target=choice===95?plus:standard;
+ return {...risk,level:choice,amount:target.amount,market:{reference,locked,original:risk.level,
+  originalPrice:risk.level===95?plus.price:standard.price,price:target.price,standard:standard.price,higher:plus.price}}
+}
 
-seed();seedBills();seedFinances();sampleCosts();initializeLearning();
+// Privado del intermediario. Las ofertas compartidas solo muestran la tarifa.
+function marketMethod(m){
+ return `<p><b>Cómo aprende el precio.</b> Comparamos cotizaciones de los últimos 90 días de la misma ruta, transportista, equipo y modalidad. Usamos el precio final ofrecido respecto al costo previsto. Solo cuentan las ventas y las negativas por precio que tienen una estimación. ${m.excluded?m.excluded+' respuestas quedan fuera de este cálculo.':''}</p>
+ <p>La referencia es el precio donde el modelo local equilibra aceptaciones y negativas. Ajustamos una curva logística con pendiente fija al historial. Es una orientación de la demo, sin garantía de venta. Con menos de 10 resultados propios, algunos contenedores FTL usan ejemplos ficticios con la mitad de peso. Necesitamos al menos 10 casos, 3 de cada resultado y variedad de precios.</p>
+ <p>Auto elige la cobertura del 95 % si cabe en la referencia y aporta una reserva mayor. Si no cabe, prueba con 90 %. Mantenemos la protección de riesgo cuando se usa la ruta completa o cuando al menos 4 de cada 10 casos de un grupo superaron el costo en más de 5 %. Sin referencia comercial se conserva el cálculo de riesgo.</p>
+ <p>El precio sugerido mantiene tu margen si los costos llegan hasta la reserva elegida. Con menos cobertura asumes más riesgo. Si no alcanza, revisa el flete o las condiciones antes de ofrecer una rebaja.</p>`
+}
+function renderMarket(t,c,s,rate,valid,maximum){
+ const m=c.market,goal=quoteTarget(t),rec=recommendSafety(c,goal),market=rec.market;
+ const label=el('reserveRecommendation').firstChild;
+ label.textContent='La IA sugiere reservar '+reservePercent(rec.amount,c.cost)+' del costo';
+ root.querySelector('label[for="coverage-auto"]').textContent='Auto · '+rec.level+' %';
+ el('manualReference').textContent=' · '+amountText(rec.amount)+' con '+rec.level+' % de cobertura';
+ const box=el('marketSummary');
+ const slot=s.automatic?box:el('safetyAdvice');
+ if(slot.nextElementSibling!==el('applySafety'))slot.after(el('applySafety'));
+ if(!s.price){box.textContent='Corrige el margen para comparar precios.';return}
+ const sample=`${m.wins} ganadas · ${m.losses} perdidas por precio`;
+ const origin=`${m.own} ${m.own===1?'propia':'propias'}${m.examples?' + '+m.examples+' de ejemplo':''} · 90 días`;
+ if(!market){
+  box.innerHTML=`<b>Sin referencia comercial suficiente</b><p>${sample}. Mantenemos la reserva por riesgo.</p><small>${origin}</small>`;
+  return
+ }
+ const {price,reference,original,originalPrice,locked}=market;
+ const gap=price-reference,changed=original!==rec.level;
+ const action=changed?'Auto ajusta la cobertura de '+original+' % a '+rec.level+' %. Frente al precio por riesgo de '+amountText(originalPrice)+', cubre '+rec.extraCases+(rec.extraCases===1?' viaje':' viajes')+(rec.level<original?' menos.':' más.'):
+  locked?'Se conserva la cobertura por riesgo.':'Se mantiene la cobertura del '+rec.level+' %.';
+ const title=price>maximum?'Fuera del límite de la demo':gap>0?'Precio mínimo con protección':'Precio competitivo';
+ const warning=gap>0?'La referencia queda '+amountText(gap)+' por debajo. Negocia el flete antes de bajar el precio.':'';
+ const manual=!s.automatic?'Elegiste cobertura manual. Selecciona Auto para usar esta sugerencia.':'';
+ const low=valid&&rate*(100-goal)<s.floor*100-1e-6;
+ const caution=low?'Tu oferta actual de '+amountText(rate)+' no alcanza ese margen con la reserva elegida.':s.automatic&&s.price===rate&&t.withSafety?'Precio con reserva aplicado.':'';
+ const note=[warning,manual,caution].filter(Boolean).join(' ');
+ const html=`<div class="safeLine"><b>${title}</b><strong id="marketPrice">${amountText(price)}</strong></div>
+ <div class="safeLine marketRef"><span>Referencia comercial</span><b id="marketReference">${amountText(reference)}</b></div>
+ <p>${action} Conservas al menos ${goal} % de margen si el sobrecosto no supera la reserva de Auto.</p>
+ ${note?`<p class="bidCaution">${note}</p>`:''}
+ <small>${sample}<br>${origin}</small>`;
+ if(box.innerHTML!==html)box.innerHTML=html
+}
+function declineBid(t){
+ if(t.type!=='B'||t.step!==4||t.lost)return;
+ const form=openControl('Rechazar cotización',codeFor(t)+' · '+amountText(t.rate)+' MXN',
+  `<p>Esta propuesta quedará cerrada. Si todavía quieres negociar, cierra esta ventana y elige «Pedir ajuste».</p>
+  <div class="field"><label for="bidReason">Motivo del rechazo</label>
+  <select id="bidReason" name="reason" required aria-describedby="bidRequired">
+  <option value="">Elige un motivo</option>${Object.entries(lossReasons).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <small id="bidRequired">Selecciona un motivo para confirmar.</small></div>
+  <div class="netActions"><button type="button" data-close>Cancelar</button><button class="primary" type="submit">Confirmar rechazo</button></div>`);
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!editor.open||!form.isConnected||t!==x||t.lost||!form.reportValidity())return;
+  const reason=el('bidReason').value;if(!Object.hasOwn(lossReasons,reason))return;
+  t.bidResult=recordDecision(t,reason);t.lost=reason;
+  tickLog(399,'Cotización rechazada',lossReasons[reason],'Cliente','Solicitud',null,false,false);
+  editor.close();renderStep()
+ }
+}
+function decisionNote(t){
+ const r=t.bidResult;
+ if(!r)return '';
+ const headline=r.reason==='won'?'Cotización ganada':'Cotización perdida';
+ let info=priceSignal(r)?'Este resultado se usará para cotizar servicios similares.':'Este resultado no modifica la recomendación de precio.';
+ const before=t.proposal?.safety?.reference,after=t.referenceAfter;
+ if(priceSignal(r)&&before&&after){
+  info='Para el mismo costo, la referencia comercial '+(after===before?'se mantuvo en '+amountText(before):'pasó de '+amountText(before)+' a '+amountText(after))+'.';
+ }
+ return `<div class="bidNote"><b>${headline} · ${amountText(r.price)}</b><p>${info} ${!decisions.persistent||r.provider>3?'Solo en esta sesión.':''}</p></div>`
+}
+function lostView(t){
+ showHub(`<div class="hh">${heading('Intermediario · '+codeFor(t),'Cotización perdida',path())}</div>
+ <section class="panel stack bidLost"><h2>${lossReasons[t.lost]}</h2>
+ <p>${esc(clientFor(t))} · ${esc(t.chosen.carrier)} · ${desc()}</p>
+ ${decisionNote(t)}
+ <small>La propuesta quedó cerrada. La unidad y el operador siguen disponibles. El rechazo no genera una venta ni un gasto.</small>
+ <div class="end">${B('dashboard','Ver resumen')}<button type="button" class="primary" data-repeat-quote="${t.id}">Cotizar otro viaje similar</button></div></section>`)
+}
+function bidSummary(open){
+ const rows=decisionRows(),n=rows.length,wins=rows.filter(r=>r.reason==='won').length;
+ const rejected=rows.filter(r=>r.reason==='price').length;
+ const cell=(label,value)=>`<span><small>${label}</small><strong>${value}</strong></span>`;
+ const line=r=>`<li><span><b>${codeFor({id:r.folio})}</b><small>${civil(r.date)} · ${new Date(r.stamp).toLocaleTimeString('es-MX',{hour12:false})}</small></span>
+ <span>${esc(scoreLanes[r.lane])}<small>${esc(scoreLabel('provider',r.provider))} · ${r.mode?'LTL':'FTL'}</small></span>
+ <b>${amountText(r.price)}</b><span>${r.reason==='won'?'Ganada':'Perdida · '+lossReasons[r.reason]}<small>${priceSignal(r)?'Cuenta para el precio':'Sin efecto en el precio'}</small></span></li>`;
+ return `<details class="bidStats" id="bidHistory" ${open?'open':''}>
+ <summary><span><b>Cotizaciones</b><small>Mis resultados · 90 días</small></span>
+ ${cell('Ganadas',wins)+cell('Perdidas',n-wins)+cell('Por precio',rejected)+cell('Conversión',n?scorePct(wins/n):'—')}
+ <span class="bidLink">Historial ${ico('chevron-down')}</span></summary>
+ <div><p>La conversión compara las ganadas con todas las respuestas definitivas de tu red privada. Pedir ajustes deja la propuesta pendiente. Los ejemplos comerciales quedan fuera de este resumen.</p>
+ ${n?`<ul tabindex="0" aria-label="Respuestas más recientes">${rows.map(line).join('')}</ul>`:
+ '<p>Acepta o rechaza una cotización desde la vista de cliente para registrar el primer resultado.</p>'}
+ <small>${decisions.persistent?'Hasta 200 respuestas de los transportistas iniciales en este navegador. Las altas nuevas duran esta sesión.':'El almacenamiento local no está disponible. Solo se conservan las respuestas de esta sesión.'} Importes antes de IVA.</small>
+ ${B('compose','Cotizar viaje','textLink','plus')}</div></details>`
+}
+function refreshDecisions(){
+ loadDecisions();
+ // Los viajes de la demo se reinician al recargar, pero sus resultados siguen
+ // visibles. Evitar que la próxima cotización repita un folio guardado.
+ for(const r of decisionRows())if(r.folio<999999)seq=Math.max(seq,r.folio)
+}
+window.addEventListener('storage',e=>{
+ if(e.key===marketStore||e.key===null){
+  refreshDecisions();
+  if(view==='dashboard')refreshDashboard('Historial comercial actualizado')
+ }
+});
+
+
+seed();seedBills();seedFinances();sampleCosts();initializeLearning();refreshDecisions();
 let sourceMode=0, pendingPlan=null, recog=null;
 const modeLabels=['Mensaje','Correo','Voz'];
 const samples=[
