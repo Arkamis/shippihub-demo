@@ -2969,6 +2969,125 @@ body:has(.fuelModal[open]){overflow:hidden}
 }
 .reviewNext+.reviewFine{margin:10px 0 4px}
 .closeReview thead th{position:sticky;top:0}
+
+/* Precisión de las cotizaciones */
+.scoreStrip,.scorePanel,.scoreTiles>div{background:#fff;border:1px solid #d8e5e6;border-radius:17px;box-shadow:var(--lift);min-width:0}
+.scoreStrip{display:grid;grid-template-columns:1.22fr .88fr 1fr 1.4fr auto;gap:10px 15px;align-items:center;margin:0 0 20px;padding:18px 21px;border-left:5px solid #068371}
+#hub .scoreStrip h2,#hub .scorePage h2{font-size:1.22rem;letter-spacing:-.45px;margin:0;line-height:1.25}
+.scoreStrip strong{display:block;font-size:1.25rem;margin-top:3px;letter-spacing:-.5px}
+.scoreStrip .scoreOwn{grid-column:1/-1}
+#hub .scoreStrip .scoreGo,#hub .scorePage .scorePick{color:#006454;background:#e4f5f1;border:0;box-shadow:none;font-size:.9rem}
+#hub .scoreStrip .scoreGo:hover,#hub .scorePage .scorePick:hover{background:#cff0e7}
+.scorePage{font-variant-numeric:tabular-nums;color:#163447;padding-bottom:12px}
+.scorePage small,.scorePage p{color:#4d6575;line-height:1.48;font-size:.9rem}
+.scorePage small{display:block}
+.scorePage p{margin:7px 0 14px}
+.scorePage .scorePanel{padding:20px;margin:18px 0;scroll-margin-top:90px}
+#scoreFilters{padding-bottom:9px}
+.scoreTools,.scoreCount,.scoreAxis{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scoreCount{margin-top:8px;color:#485f73;font-size:.9rem}
+#hub #scoreReset,#hub .scoreItems .textLink{border:0;background:none;box-shadow:none;color:#006658;padding:5px 0;min-height:40px}
+#hub .scoreItems .textLink{min-height:30px;font-size:1rem}
+.scoreTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.scoreTiles>div{padding:18px;display:flex;flex-direction:column;gap:6px}
+.scoreTiles>div:first-child{background:#103d3d;border-color:#103d3d;color:white}
+.scoreTiles>div:first-child small{color:#c0f6eb}
+.scoreTiles strong,.scoreStory strong{display:block;font-size:clamp(1.45rem,2.15vw,2rem);letter-spacing:-.8px;line-height:1.2;overflow-wrap:anywhere}
+.scoreTiles small:first-child{font-weight:650}
+.scoreBenefit{margin-top:14px;padding:13px 17px;background:#e2f3ed;color:#145545;border-radius:12px;line-height:1.55}
+.scoreBetter{color:#006957}.scoreWorse{color:#a04717}
+.scoreStory{display:grid;grid-template-columns:1fr 1.54fr;align-items:center;gap:28px}
+.scoreStory strong{margin-top:11px}
+.scoreStory figure{min-width:0;margin:0;padding:15px 18px;border-radius:13px;background:#f4f8fa}
+.scoreStory figcaption{font-weight:650;font-size:.9rem}
+.scorePlot{display:flex;gap:8px;justify-content:center;border-bottom:1px solid #afc7ce;padding:13px 0 6px}
+.scoreBar{flex:1;text-align:center;font-size:.9rem;display:flex;flex-direction:column;align-items:center}
+.scoreBar>div{width:100%;display:flex;justify-content:center;align-items:end;height:76px;margin-bottom:6px}
+.scoreBar i{display:block;width:70%;max-width:60px;border-radius:6px 6px 0 0;background:#84b9b3}
+.scoreBar:nth-last-child(2) i{background:#397f80}
+.scoreBar:last-child i{background:#006657}
+.scoreAxis{margin-top:5px}
+.scoreGrid{overflow:auto;max-height:480px;scroll-margin:90px}
+#scoreTable{width:100%;border-spacing:0;border-collapse:separate;text-align:right;white-space:nowrap;font-size:.94rem}
+#scoreTable th,#scoreTable td{padding:10px;border-bottom:1px solid #e6edef}
+#scoreTable th{background:#fff}
+#scoreTable thead th{position:sticky;top:0;background:#f0f5f7;z-index:2;color:#3e5768;font-size:.9rem}
+#scoreTable tr>th:first-child{text-align:left;position:sticky;left:0;z-index:1;width:25%}
+#scoreTable thead tr>th:first-child{z-index:3}
+#hub .scorePage .scorePick{font-size:.94rem;text-align:left;min-height:42px;padding:9px 12px;word-break:normal;overflow-wrap:anywhere;white-space:normal}
+#hub .scorePage .scorePick[aria-pressed=true]{background:#0c665c;color:white}
+.scoreMeter{height:5px;background:#e2eced;border-radius:4px;margin:5px 0 0 auto;max-width:105px}
+.scoreMeter i{display:block;height:100%;background:#168578;border-radius:4px}
+.scoreItems{list-style:none;margin:0;padding:0}
+.scoreItems li{display:grid;grid-template-columns:1.25fr 1.62fr repeat(3,.82fr) 1fr;align-items:center;gap:8px 15px;border-top:1px solid #e0e9ed;padding:14px 0;font-size:.94rem;overflow-wrap:anywhere;scroll-margin-block:90px}
+.scoreItems li>div:nth-child(n+3){text-align:right}
+#hub .scorePage :focus-visible{outline:3px solid #0b7366;outline-offset:2px}
+#hub #scoreTable button:focus-visible{outline-offset:-3px}
+#hub #scoreTable button[aria-pressed=true]:focus-visible{outline-color:#ffdb70}
+.scoreMethod summary{cursor:pointer;color:#006657;font-weight:700}
+.scoreMethod p{font-size:1rem;max-width:90ch;margin:12px 0 4px}
+@media(max-width:1050px){
+ .scoreStrip{grid-template-columns:1fr 1fr 1fr auto}
+ .scoreStrip>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}
+}
+@media(max-width:760px){
+ .scoreStrip{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px}
+ .scoreStrip .stripTrend{grid-column:1/-1}
+ .scoreStrip strong{font-size:1.15rem}
+ .scoreStrip .scoreGo{grid-column:1/-1}
+}
+@container history (max-width:950px){
+ .scoreStory{grid-template-columns:1fr;gap:15px}
+ .scoreTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .scorePage .scorePanel,.scoreTiles>div{padding:15px}
+ .scoreItems li{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .scoreItems li>div:nth-child(-n+2){grid-column:span 2}
+ .scoreItems li>div:nth-child(n+3){text-align:left}
+ #scoreTable tr>th:first-child{max-width:190px}
+}
+@container history (max-width:660px){
+ .scoreGrid{max-height:none;overflow:visible}
+ #scoreTable,#scoreTable tbody{display:block}
+ #scoreTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #scoreTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:10px;padding:10px 0 0;border-top:1px solid #dee7eb;white-space:normal}
+ #scoreTable tbody tr th:first-child{position:static;max-width:none;width:auto;grid-column:1/-1}
+ #scoreTable th,#scoreTable td{padding:4px 0;text-align:left;border:0;overflow-wrap:anywhere}
+ #scoreTable td::before{display:block;color:#4d6575;font-size:.875rem}
+ #scoreTable td:nth-child(2)::before{content:'Cierres'}
+ #scoreTable td:nth-child(3)::before{content:'Dentro de ±5 %'}
+ #scoreTable td:nth-child(4)::before{content:'Error medio'}
+ #scoreTable td:nth-child(5)::before{content:'Error relativo'}
+ #scoreTable td:nth-child(6)::before{content:'Se quedó corta'}
+ #scoreTable td:nth-child(7)::before{content:'Tendencia'}
+ .scoreMeter{margin-left:0}
+ .scoreItems li{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scoreItems li>div:nth-child(-n+2){grid-column:1/-1}
+ .scoreStory figure{padding:12px}
+ .scorePlot{display:grid;gap:6px;padding:10px 0;justify-content:stretch}
+ .scoreBar{display:grid;grid-template-columns:4rem 1fr 4rem;text-align:right;gap:5px}
+ .scoreBar small{order:-1;text-align:left}
+ .scoreBar>div{height:12px;align-items:start;margin:0;justify-content:start;background:#e0ebee;border-radius:4px}
+ .scoreBar i{height:100%!important;width:var(--bar);max-width:none;border-radius:4px}
+ .scoreAxis{display:none}
+ .scoreStory figcaption:after{content:' · del más antiguo al más reciente'}
+ .scorePage .histFields{grid-template-columns:1fr 1fr}
+ .scorePage .histFields>div:nth-child(n+3){grid-column:1/-1}
+}
+@container history (max-width:445px){
+ .scorePage .histFields{grid-template-columns:minmax(0,1fr)}
+ .scorePage .scorePanel,.scoreTiles>div{padding:13px}
+ .scorePage .scoreTiles small{font-size:.875rem}
+ .scorePage .scoreTools [role=group]{flex-wrap:wrap}
+}
+.scoreOwn{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;border-top:1px solid #e3edee;padding-top:6px}
+#hub .scoreStrip .scoreOwn button{min-height:38px}
+#hub .scorePage [data-score-by][aria-pressed=true]{background:#e0f4ee;color:#005c50}
+#hub .scorePage [data-score-by][aria-pressed=true]:hover{background:#cfede6}
+.scorePlot small{font-size:.875rem}
+@container history (max-width:660px){
+ .scoreBar{grid-template-columns:4.1rem minmax(0,1fr) minmax(4rem,max-content)}
+ .scoreBar b{overflow-wrap:anywhere;max-width:6rem}
+}
 </style>
 </head>
 <body>
@@ -3779,15 +3898,15 @@ const primary=(txt,key,ic='arrow-right')=>B(key,txt,'primary',ic);
 const heading=(ey,h,t='')=>`<div><div class="eyebrow">${ey}</div><h1 id="htitle" tabindex="-1">${h}</h1>${t?'<p class="ex">'+t+'</p>':''}</div>`;
 const nav=()=>`<a class="skip" href="#htitle">Saltar al contenido</a><header class="navh"><div class="wrap navinner">
 <button type="button" data-hub="rapido" class="brand" aria-label="ShippiHub, inicio">${logo}</button>
-<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard','historico'].includes(view))||(k==='home'&&!['rapido','directory','dashboard','historico'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
+<nav aria-label="Operación">${[['rapido','Inicio','layout-dashboard'],['home','Viajes','route'],['compose','Cotizar','square-pen'],['fleet','<span class="wideMap">Mapa de flota</span><span class="shortMap">Mapa</span>','map'],['directory','Mi red','layers']].map(([k,label,icon])=>`<button type="button" data-hub="${k}" ${(k==='rapido'&&['rapido','dashboard','historico','precision'].includes(view))||(k==='home'&&!['rapido','directory','dashboard','historico','precision'].includes(view))||(k==='directory'&&view==='directory')?'aria-current="page"':''}>${ico(icon)}<span>${label}</span></button>`).join('')}</nav>
 <div class="userblock"><span class="demoTag">Demo <span>· México</span></span><button type="button" data-hub="help" class="hint" aria-label="Guía de la demo" title="Guía de la demo">${ico('circle-help')||ico('circle-question-mark')}</button><span class="avatar" aria-label="Perfil de operaciones">OP</span></div></div></header>`;
 function leaveMap(){
  modeMap='';pilotFit=null;originFleet=false;desk.hidden=true;desk.classList.remove('solo','tallSheet');stopMenu.hidden=false;el('orders').hidden=true;root.hidden=false;el('notice').textContent='';map.closePopup();clearHistory()
 }
 function showHub(content,top=true){
- if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico')directoryPath(null);
+ if(view!=='directory'&&view!=='access'&&view!=='dashboard'&&view!=='historico'&&view!=='precision')directoryPath(null);
  root.classList.remove('drafting','composing');clearMini();leaveMap();
- root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los cambios duran hasta recargar la página.</footer></main>';
+ root.innerHTML=nav()+'<main class="wrap containerh">'+content+'<div id="oops" role="alert"></div><footer>Datos simulados · MXN · Saldos con impuestos de prueba y tarifas antes de IVA · Los viajes se reinician al recargar. Los ajustes y errores de cotización se conservan en este navegador.</footer></main>';
  const form=root.querySelector('form');if(form)form.onsubmit=e=>e.preventDefault();
  if(top){window.scrollTo(0,0);el('htitle')?.focus({preventScroll:true})}
 }
@@ -4194,6 +4313,7 @@ function controls(ev){
  if(k==='addClient')return editRecord('clients',0,c=>{if(!c.state)selectParty(x,c.id);x.confirmed=false;renderStep(false)});
  if(k==='addStaff')return editRecord('team',0,d=>{if(!d.state)x.leadId=d.id;renderStep(false)});
  if(k==='addProvider')return editRecord('providers',0,p=>{if(!p.state)return editRecord('trucks',0,()=>renderStep(),{provider:p.id,equipment:kind()});renderStep()});
+ if(k==='precision'||k==='myAccuracy')return precisionPage(true,k==='myAccuracy'?'mine':'all');
  if(k==='historico')return historyPage();
  if(k==='dashboard'||(k==='rapido'&&window.ShipLive))return dashboard();
  if(k==='rapido'||k==='quick')return entrada();
@@ -4457,8 +4577,8 @@ const dirKeys=Object.keys(dirConfig);
 const directoryPaths=['mi-red','transportistas','unidades','choferes','personal'];
 function directoryPath(key){
  if(!/^https?:$/.test(location.protocol))return;
- const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
- if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre'].includes(location.hash.slice(1)))return;
+ const slug=/^(factura|movimientos)-[0-9]+$/.test(key)||['documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision'].includes(key)?key:directoryPaths[dirKeys.indexOf(key)];
+ if(!slug&&!/^#(factura|movimientos)-[0-9]+$/.test(location.hash)&&![...directoryPaths,'documentos','facturacion','finanzas','entrega','accesos','movimientos','operador','dashboard','historico','cotizar','recomendacion','cierre','precision'].includes(location.hash.slice(1)))return;
  history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''))
 }
 function openFromLink(){
@@ -4471,6 +4591,7 @@ function openFromLink(){
   if(!t)billCenter();else if(detail[1]==='factura')billing(t);else tripMoney(t);
   return true
  }
+ if(location.hash==='#precision'){precisionPage();return true}
  if(location.hash==='#cierre'){financeTrip(trips.find(t=>t.id===80));directoryPath('cierre');return true}
  if(location.hash==='#cotizar'||location.hash==='#recomendacion'){
   const preview=location.hash==='#recomendacion';
@@ -6418,6 +6539,10 @@ function dashboard(){
  refreshDashboard()
 }
 function refreshDashboard(note=''){
+ if(view==='precision'&&!root.hidden&&el('scoreFilters')){
+  if(note)window.ShipLive?.status(note);
+  return updatePrecision(note)
+ }
  if(view==='historico'&&!root.hidden&&el('histFilters')){
   if(note)window.ShipLive?.status(note);
   return updateHistory()
@@ -6459,6 +6584,7 @@ function refreshDashboard(note=''){
  <div><label>Gastos generales y financieros<input type="number" step="0.01" min="0" max="99999999" required placeholder="MXN" id="indirectCosts" inputmode="decimal" value="${netAssumptions[0]}"></label>
  <label>ISR estimado<input type="number" step="0.01" min="0" max="99999999" required placeholder="MXN" id="taxEstimate" inputmode="decimal" value="${netAssumptions[1]}"></label>
  <div>Utilidad neta estimada<output id="netResult" for="indirectCosts taxEstimate"></output></div></div></details>
+ ${precisionSummary()}
  <div class="dashBody">
  <section class="dashCard">
   <div class="dashHeading"><div><h2>Viajes activos <span>${open.length}</span></h2><small>${waits.length} en espera · ${arrived.length} para entregar · ${open.every(isManaged)?'Red privada':'Todos los canales'}</small></div>${B('home','Ver todos','textLink')}</div>
@@ -7056,7 +7182,10 @@ function persistObservation(v){
  }catch{learning.persistent=false}
 }
 window.addEventListener('storage',event=>{
- if(event.key===adjustmentStore||event.key===null)loadVariations()
+ if(event.key===adjustmentStore||event.key===null){
+  loadVariations();
+  refreshDashboard('Se actualizaron los cierres de este navegador')
+ }
 });
 function learnedAllowance(raw,purchase,events){
  const cap=Math.floor(purchase*.1);
@@ -7096,12 +7225,16 @@ function actualDeviation(t){
 function observeClose(t,sample=false){
  const p=t.prediction;
  if(t.step!==7||t.type!=='B'||!p||!t.closedOn)return;
- const {absorbed}=actualDeviation(t);
+ const {absorbed,error}=actualDeviation(t);
  // Centrar en la predicción sin corregir evita acumular ajustes previos.
  const cap=Math.floor(p.purchase*.10),delta=Math.max(-cap,Math.min(cap,pesos(absorbed-p.raw)));
  t.observationId??=sample?'example-'+t.id:'trip-'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
  sample=sample||t.observationId.startsWith('example-');
- const v={id:t.observationId,date:t.closedOn,dest:p.dest,provider:p.provider,delta,sample};
+ // El tablero conserva el error íntegro de la oferta, aunque el ajuste se limite.
+ // Un costo tardío no altera la cronología del cierre.
+ t.closedAt??=Date.now();
+ const score={estimate:p.cost,base:pesos(p.purchase+p.raw),error,stamp:t.closedAt,reconstructed:!!p.example};
+ const v={id:t.observationId,date:t.closedOn,dest:p.dest,provider:p.provider,delta,sample,score};
  if(!validObservation(v))return;
  learning.observations.set(v.id,v);
  persistObservation(v)
@@ -7218,6 +7351,269 @@ function quoteAgain(t){
 root.addEventListener('click',ev=>{
  const btn=ev.target.closest('[data-repeat-quote]');if(!btn)return;
  quoteAgain(trips.find(t=>t.id===Number(btn.dataset.repeatQuote)))
+});
+
+// Cada viaje pesa una vez. El error conserva su signo para diagnosticar
+// faltantes y se convierte en valor absoluto para evaluar la precisión.
+const scoreLanes=routesDemo.map(historyRouteName);
+const scoreTolerance=5;
+function scoreEntry(fields,estimate,error){
+ const cents=Math.round(estimate*100),diff=Math.round(error*100);
+ if(!Number.isSafeInteger(cents)||cents<=0||!Number.isSafeInteger(diff)||diff+cents<0)return null;
+ return {...fields,estimate:cents/100,error:diff/100,real:(cents+diff)/100,
+  relative:Math.abs(diff)/cents,hit:Math.abs(diff)*100<=scoreTolerance*cents}
+}
+function scoreMetrics(rows){
+ const n=rows.length;
+ if(!n)return null;
+ const hits=rows.filter(r=>r.hit).length,short=rows.filter(r=>r.error>0).length;
+ return {n,hits,short,hitRate:hits/n,mae:pesos(sumMoney(rows,r=>Math.abs(r.error))/n),
+  relative:sum(rows.map(r=>r.relative))/n,
+  shortage:short?pesos(sumMoney(rows,r=>Math.max(0,r.error))/short):0}
+}
+// Reproducir el modelo por fecha. Ni el día del cierre ni el futuro entran
+// en los vecinos. El precio de compra está disponible antes de la salida.
+function replayScores(history){
+ const rows=[];
+ const byLane=scoreLanes.map(name=>history.filter(r=>r.route===name));
+ for(const [lane,list] of byLane.entries()){
+  for(const r of list){
+   const training=list.filter(v=>v.date<r.date).map(v=>({...v,age:dayGap(v.date,r.date)}));
+   const f=predictQuote(training,r.client,r.provider);
+   if(!f.known)continue;
+   const estimate=pesos(r.cost-r.overrun+f.allowance);
+   const item=scoreEntry({date:r.date,lane,provider:r.provider,code:r.code,stamp:0,
+    mine:false,reconstructed:true},estimate,pesos(r.cost-estimate));
+   if(item)rows.push(item)
+  }
+ }
+ return rows
+}
+const replayArchive=(()=>{
+ let source,examples;
+ return ()=>{
+  const next=demoHistory();
+  if(next!==source){source=next;examples=replayScores(next)}
+  return examples
+ }
+})();
+function scoredTrips(){
+ const list=replayArchive().slice();
+ const tripsByKey=new Map(privateTrips().filter(t=>t.observationId).map(t=>[t.observationId,t]));
+ for(const v of learning.observations.values()){
+  const s=v.score;
+  // Un ajuste de la versión anterior no contiene el error original.
+  if(!validObservation(v)||!s||!Number.isFinite(s.estimate)||!Number.isFinite(s.error)||
+    !Number.isSafeInteger(s.stamp)||typeof s.reconstructed!=='boolean'||!ref('providers',v.provider))continue;
+  const t=tripsByKey.get(v.id);
+  const item=scoreEntry({date:v.date,lane:v.dest,provider:v.provider,stamp:s.stamp,
+   mine:!v.sample,base:s.base,reconstructed:s.reconstructed,trip:t?.id,code:t?codeFor(t):'Cierre guardado'},s.estimate,s.error);
+  if(item)list.push(item)
+ }
+ return list.sort((a,b)=>a.date.localeCompare(b.date)||a.stamp-b.stamp)
+}
+function filterScores(rows,filters){
+ const start=historyDate(+filters.days-1);
+ return rows.filter(r=>r.date>=start&&(!filters.lane||String(r.lane)===filters.lane)&&
+  (!filters.provider||String(r.provider)===filters.provider)&&
+  (filters.source==='all'||(filters.source==='mine'?r.mine:!r.reconstructed)))
+}
+function scoreGroups(rows,field){
+ const groups=new Map();
+ for(const row of rows){
+  if(!groups.has(row[field]))groups.set(row[field],[]);
+  groups.get(row[field]).push(row)
+ }
+ return [...groups].map(([id,list])=>({id,...scoreMetrics(list),trend:scoreTrend(list)}))
+  .sort((a,b)=>b.relative-a.relative||b.n-a.n||a.id-b.id)
+}
+// Lotes consecutivos del mismo tamaño, anclados en el cierre más reciente.
+function scoreTrend(rows){
+ const size=rows.length>=20?10:5,blocks=[];
+ for(let end=rows.length;end>=size&&blocks.length<6;end-=size){
+  const start=end-size,batch=rows.slice(start,end);
+  blocks.unshift({start:start+1,end,from:batch[0].date,to:batch.at(-1).date,...scoreMetrics(batch)})
+ }
+ const current=blocks.at(-1),previous=blocks.at(-2);
+ const delta=previous?Math.round((current.relative-previous.relative)*1000)/10:null;
+ return {size,blocks,current,previous,delta}
+}
+function learningBenefit(rows){
+ const pairs=rows.filter(r=>!r.reconstructed&&Number.isFinite(r.base)&&r.base>0);
+ if(!pairs.length)return null;
+ const before=pesos(sumMoney(pairs,r=>Math.abs(r.real-r.base))/pairs.length);
+ const after=scoreMetrics(pairs).mae;
+ return {n:pairs.length,before,after,saved:pesos(before-after)}
+}
+
+// Resumen y análisis del intermediario. Los filtros nunca modifican el modelo.
+const scoreDefaults=()=>({days:'90',lane:'',provider:'',source:'all'});
+const scores={filters:scoreDefaults(),group:'lane',limit:8};
+const scorePct=n=>historyPercent(n);
+const scoreLabel=(field,id)=>field==='lane'?scoreLanes[id]:ref('providers',+id)?.name||'Sin transportista';
+function scoreChange({delta}){
+ if(delta===null)return 'Faltan cierres';
+ if(!delta)return 'Sin cambio';
+ return (delta<0?'Bajó ':'Subió ')+Math.abs(delta).toLocaleString('es-MX')+' pp'
+}
+function precisionSummary(){
+ const rows=filterScores(scoredTrips(),scoreDefaults()),m=scoreMetrics(rows);
+ if(!m)return '';
+ const trend=scoreTrend(rows),mine=rows.filter(r=>r.mine).length;
+ return `<section class="scoreStrip" aria-labelledby="scoreHeading">
+  <div><h2 id="scoreHeading">Precisión de la IA</h2><small>90 días · ${closeCount(m.n)} con ejemplos</small></div>
+  <div><small>Dentro de ±5 %</small><strong>${scorePct(m.hitRate)}</strong></div>
+  <div><small>Error medio por viaje</small><strong>${amountText(m.mae)}</strong></div>
+  <div class="stripTrend"><small>Error relativo · últimos ${trend.size} vs. ${trend.size} previos</small>
+  <strong class="${trend.delta<0?'scoreBetter':trend.delta>0?'scoreWorse':''}">${scoreChange(trend)}</strong></div>
+  ${B('precision','Analizar precisión','scoreGo')}
+  ${mine?`<div class="scoreOwn"><small>Incluye ${closeCount(mine)} de este navegador.</small> ${B('myAccuracy','Ver mis cierres','textLink')}</div>`:''}
+ </section>`
+}
+function precisionPage(reset=false,source='all'){
+ if(reset){scores.filters={...scoreDefaults(),source};scores.group='lane'}
+ scores.limit=8;view='precision';stopRecord();directoryPath('precision');
+ const chooser=(key,label,items)=>`<div><label for="pf-${key}">${label}</label>
+ <select id="pf-${key}" name="${key}">${items.map(([value,title])=>`<option value="${value}" ${String(value)===scores.filters[key]?'selected':''}>${esc(title)}</option>`).join('')}</select></div>`;
+ showHub(`<section class="historyPage scorePage" aria-labelledby="htitle">
+ <div class="historyTop"><div><div class="eyebrow">Cotizaciones · Red privada · Datos ficticios</div>
+ <h1 id="htitle" tabindex="-1">Precisión de la IA</h1></div>
+ ${B('dashboard','Volver al resumen','','layout-dashboard')}</div>
+ <form id="scoreFilters" class="scorePanel" aria-label="Filtrar la precisión de las cotizaciones">
+ <div class="histFields">
+ ${chooser('days','Fecha de cierre',[7,30,90,180].map(n=>[n,'Últimos '+n+' días']))}
+ ${chooser('source','Muestra',[['all','Con ejemplos'],['mine','Mis cierres'],['saved','Cotización guardada']])}
+ ${chooser('lane','Ruta',[['','Todas las rutas'],...scoreLanes.map((name,i)=>[i,name])])}
+ ${chooser('provider','Transportista',[['','Todos los transportistas'],...book.providers.map(v=>[v.id,v.name])])}
+ </div><div class="scoreCount"><span id="scoreSample"></span><button type="button" id="scoreReset">${ico('rotate-ccw')} Restablecer</button></div>
+ </form>
+ <div id="scoreNote" class="vh" role="status"></div>
+ <div id="scoreTotals"></div>
+ <div id="scoreDetail">
+ <div class="scorePanel scoreTrendWrap" id="scoreEvolution"></div>
+ <div class="scorePanel" id="scoreBreakdown">
+ <div class="scoreTools"><h2 id="scoreGroupTitle">Dónde se equivoca más</h2>
+ <div role="group" aria-label="Agrupar resultados"><button type="button" data-score-by="lane">Por ruta</button><button type="button" data-score-by="provider">Por transportista</button></div></div>
+ <div id="scoreGroups"></div></div>
+ <div class="scorePanel" id="scoreTrips"></div>
+ </div>
+ <details class="scorePanel scoreMethod"><summary>Cómo medimos la precisión</summary>
+ <p>Comparamos el costo previsto al cotizar (flete más imprevistos) con el costo directo final menos los extras que aceptó el cliente. Una espera recuperada se compensa. Descuentos, impuestos y pagos no cambian el error.</p>
+ <p>Un acierto queda dentro de ±5 % del costo previsto. Es una tolerancia de la demo. Calculamos el error absoluto por viaje, en pesos y como porcentaje del costo previsto, y luego promediamos. Los errores de signo contrario no se cancelan. Se incluyen completos, incluso si se limita su efecto al aprender.</p>
+ <p>Los ejemplos H se estiman con viajes anteriores al día del cierre. Los viajes precargados MX usan datos anteriores al pedido. Quedan fuera los viajes sin estimación suficiente y los ajustes antiguos sin error original.</p>
+ <p>«Mis cierres» incluye las entregas que cerraste aquí, incluso las que ya estaban en curso. «Cotización guardada» usa solo ofertas cuya estimación quedó registrada antes de salir. Las reconstrucciones se identifican por separado.</p>
+ <p>${learning.persistent?'Se guardan hasta 120 cierres de los transportistas iniciales por 180 días en este navegador.':'El almacenamiento no está disponible. Los cierres se conservarán solo durante esta sesión.'} Las altas nuevas duran esta sesión. Los ejemplos cambian a diario. Los filtros solo afectan este análisis.</p>
+ </details></section>`);
+ el('scoreFilters').onchange=e=>{
+  if(e.target.tagName!=='SELECT')return;
+  scores.filters[e.target.name]=e.target.value;scores.limit=8;updatePrecision()
+ };
+ updatePrecision()
+}
+function scoreTiles(rows,m){
+ const tile=(key,title,value,sub)=>`<div data-stat="${key}"><small>${title}</small><strong>${value}</strong><small>${sub}</small></div>`;
+ const benefit=learningBenefit(rows);
+ return `<div class="scoreTiles">
+ ${tile('hits','Dentro de ±5 %',scorePct(m.hitRate),m.hits+' de '+closeCount(m.n))}
+ ${tile('mae','Error medio por viaje',amountText(m.mae),'MXN · sin IVA')}
+ ${tile('relative','Error relativo medio',scorePct(m.relative),'Sobre el costo previsto')}
+ ${tile('short','Se quedó corta',m.short+' de '+m.n,m.short?'Faltaron '+amountText(m.shortage)+' en promedio':'Sin faltantes')}
+ </div>
+ ${benefit?`<div class="scoreBenefit"><b>¿Ayudaron los ajustes?</b> Con ${benefit.n===1?'una cotización guardada':benefit.n+' cotizaciones guardadas'}, el error medio ${benefit.saved?'pasó de '+amountText(benefit.before)+' a '+amountText(benefit.after):'se mantuvo en '+amountText(benefit.after)}. Comparamos los mismos viajes con y sin el ajuste aprendido.</div>`:''}`
+}
+function trendPanel(rows){
+ const {blocks,delta,current,previous,size}=scoreTrend(rows),low=delta===null;
+ if(low)return `<h2>Evolución del error</h2><p>${rows.length===9?'Falta':'Faltan'} ${closeCount(10-rows.length)} para comparar dos grupos de 5 viajes. Cada nuevo cierre actualiza el indicador.</p>`;
+ const max=Math.max(.001,...blocks.map(t=>t.relative));
+ const tone=delta<0?'scoreBetter':delta>0?'scoreWorse':'';
+ return `<div class="scoreStory"><div><h2>Evolución del error</h2><strong class="${tone}">${scoreChange({delta})}</strong>
+ <p>El error relativo medio pasó de <b>${scorePct(previous.relative)}</b> a <b>${scorePct(current.relative)}</b> en los últimos ${size} viajes frente a los ${size} anteriores.</p>
+ <small>Menos error indica mayor precisión. La mezcla de rutas también influye. «pp» son puntos porcentuales.</small></div>
+ <figure><figcaption>Error relativo medio por grupo de ${size} cierres</figcaption>
+ <div class="scorePlot">${blocks.map(v=>`<div class="scoreBar" title="${civil(v.from)} – ${civil(v.to)}">
+ <div aria-hidden="true"><i style="--bar:${100*v.relative/max}%;height:var(--bar)"></i></div><b>${scorePct(v.relative)}</b>
+ <small><span class="vh">Cierres </span>${v.start}–${v.end}</small></div>`).join('')}</div>
+ <div class="scoreAxis"><small>Más antiguos</small><small>Más recientes</small></div>
+ </figure></div>`
+}
+
+function groupPrecision(rows){
+ const key=scores.group,byLane=key==='lane',groups=scoreGroups(rows,key);
+ const item=v=>{
+  const name=esc(scoreLabel(key,v.id).replace(' → ',' a ')),chosen=scores.filters[key]===String(v.id);
+  const trend=v.trend;
+  return `<tr><th scope="row"><button type="button" class="scorePick" data-pick="${v.id}" aria-pressed="${chosen}">${name}</button></th>
+  <td>${v.n}</td><td>${scorePct(v.hitRate)}</td><td>${amountText(v.mae)}</td>
+  <td><b>${scorePct(v.relative)}</b><div class="scoreMeter" aria-hidden="true"><i style="width:${v.relative/Math.max(0.00001,groups[0].relative)*100}%"></i></div></td>
+  <td>${v.short}</td><td class="${trend.delta<0?'scoreBetter':trend.delta>0?'scoreWorse':''}">${scoreChange(trend)}
+  <small>${trend.delta===null?'Mínimo 10':trend.size+' vs. '+trend.size+' previos'}</small></td></tr>`
+ };
+ return `<p>Ordenado por error relativo. Selecciona ${byLane?'una ruta':'un transportista'} para filtrar todo el análisis y ver los viajes. Vuelve a pulsar para quitar el filtro.</p>
+ <div role="region" tabindex="0" class="scoreGrid" aria-labelledby="scoreGroupTitle">
+ <table id="scoreTable"><caption class="vh">Error de costo por ${byLane?'ruta':'transportista'}</caption>
+ <thead><tr>${[byLane?'Ruta':'Transportista','Cierres','Dentro de ±5 %','Error medio','Error relativo','Se quedó corta','Tendencia'].map(l=>`<th scope="col">${l}</th>`).join('')}</tr></thead>
+ <tbody>${groups.map(item).join('')}</tbody></table></div>`
+}
+function scoreList(rows){
+ const data=rows.slice().reverse(),visible=data.slice(0,scores.limit);
+ const line=r=>`<li>
+ <div><b>${r.trip?ledgerButton('trip:'+r.trip,esc(r.code),'','textLink'):esc(r.code)}</b>
+ <small>${civil(r.date)} · ${r.reconstructed?'Reconstruida':'Guardada'}</small></div>
+ <div><b>${esc(scoreLanes[r.lane])}</b><small>${esc(scoreLabel('provider',r.provider))}</small></div>
+ <div><small>Previsto</small><b>${amountText(r.estimate)}</b></div>
+ <div><small>Costo a cargo</small><b>${amountText(r.real)}</b></div>
+ <div><small>${r.error>0?'Faltaron':r.error<0?'Sobraron':'Sin diferencia'}</small><b>${amountText(Math.abs(r.error))}</b></div>
+ <div class="${r.hit?'scoreBetter':'scoreWorse'}"><b>${scorePct(r.relative)}</b><small>${r.hit?'Dentro del rango':'Fuera del rango'}</small></div></li>`;
+ return `<div class="scoreTools"><h2 tabindex="-1" id="scoreListTitle">Cierres más recientes</h2><small>${visible.length} de ${data.length}</small></div>
+ <p>El costo a cargo descuenta los extras que cubrió el cliente. Los folios de esta sesión abren el cierre en Finanzas.</p>
+ <ul class="scoreItems">${visible.map(line).join('')}</ul>
+ ${visible.length<data.length?`<button type="button" id="scoreMore">Ver ${Math.min(8,data.length-visible.length)} más</button>`:''}`
+}
+function updatePrecision(note=''){
+ const rows=filterScores(scoredTrips(),scores.filters),m=scoreMetrics(rows);
+ const kept=rows.filter(r=>!r.reconstructed).length;
+ const sample=[closeCount(rows.length),kept?kept+' con cotización guardada':'',rows.length>kept?(rows.length-kept)+' con estimación reconstruida':''].filter(Boolean).join(' · ');
+ el('scoreSample').textContent=sample;
+ el('scoreNote').textContent=(note?note+'. ':'')+sample+(m?'. Error medio por viaje de '+amountText(m.mae)+'.':'');
+ el('scoreDetail').hidden=!m;
+ if(!m){
+  el('scoreTotals').innerHTML=`<div class="scorePanel"><h2>Aún no hay cierres para esta selección</h2>
+  <p>Prueba otro filtro o acepta una cotización de la red privada y registra la entrega. Los viajes abiertos y los que no tuvieron estimación quedan fuera.</p>
+  ${B('compose','Cotizar viaje','primary')}</div>`;
+  return
+ }
+ el('scoreTotals').innerHTML=scoreTiles(rows,m);
+ el('scoreEvolution').innerHTML=trendPanel(rows);
+ el('scoreGroups').innerHTML=groupPrecision(rows);
+ el('scoreTrips').innerHTML=scoreList(rows);
+ for(const b of root.querySelectorAll('[data-score-by]'))b.setAttribute('aria-pressed',String(b.dataset.scoreBy===scores.group))
+}
+root.addEventListener('click',ev=>{
+ const b=ev.target.closest('.scorePage button');if(!b)return;
+ if(b.id==='scoreMore'){
+  const prev=scores.limit;scores.limit+=8;
+  el('scoreTrips').innerHTML=scoreList(filterScores(scoredTrips(),scores.filters));
+  const next=el('scoreTrips').querySelectorAll('li')[prev];
+  if(next){next.tabIndex=-1;next.focus()}
+  return
+ }
+ if(b.id==='scoreReset'){
+  scores.filters=scoreDefaults();scores.limit=8;scores.group='lane';
+  for(const [key,value] of Object.entries(scores.filters))el('pf-'+key).value=value;
+  return updatePrecision()
+ }
+ if(b.dataset.scoreBy){
+  scores.group=b.dataset.scoreBy;
+  updatePrecision();el('scoreNote').textContent=scores.group==='lane'?'Resultados por ruta':'Resultados por transportista';return
+ }
+ if(b.dataset.pick!==undefined){
+  const k=scores.group,id=b.dataset.pick;
+  scores.filters[k]=scores.filters[k]===id?'':id;
+  el('pf-'+k).value=scores.filters[k];scores.limit=8;
+  updatePrecision();
+  el('scoreTotals').tabIndex=-1;el('scoreTotals').focus({preventScroll:true});
+  el('scoreFilters').scrollIntoView({block:'start'})
+ }
 });
 
 
