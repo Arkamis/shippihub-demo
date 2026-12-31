@@ -3108,12 +3108,24 @@ body:has(.fuelModal[open]){overflow:hidden}
 #hub .confidenceBox .safeSource{margin:7px 0 0}
 #hub :is(.confidenceBox,.safetyBox) summary{color:#006957;font-weight:650;font-size:.9rem;line-height:1.5;cursor:pointer;padding:10px 0 4px;min-height:40px}
 #hub #qForm .scoreCandidate{color:#006857;font-weight:650}
-.coverageControl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coverageControl{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;justify-content:space-between}
+.autoRationale{margin:11px 0 13px;padding:12px 14px;background:#e5f3f0;color:#064e44;border-radius:11px}
+.autoRationale strong{font-size:1rem;line-height:1.4}
+#hub .autoRationale #reserveReason{color:#2a5656;margin:5px 0 0}
+.safeMode{font-size:.875rem;color:#075c52;font-weight:650}
+#hub .safetyLevels>div:first-of-type label{min-width:100px}
+@container coverage (max-width:300px){
+ #hub .safetyLevels label{min-width:0;white-space:normal;line-height:1.2;text-align:center;padding:5px 3px;font-size:.875rem}
+ #hub .safetyLevels>div:first-of-type label{min-width:0}
+ .autoRationale{padding:10px}
+}
 .coverageControl>span{font-size:.875rem;color:#455f72}
-#hub .safetyLevels{margin:0;min-width:144px;padding:3px;display:flex;gap:3px;border:1px solid #cadde3;border-radius:12px;background:#fff}
-.safetyLevels>div{position:relative}
+#hub .safetyLevels{margin:0;min-width:0;padding:3px;display:flex;gap:3px;border:1px solid #cadde3;border-radius:12px;background:#fff}
+.safetyLevels>div{position:relative;flex:1}
+.safetyLevels>div:first-of-type{flex:1.6}
+#hub .safetyBox [hidden]{display:none}
 #hub .safetyLevels input{position:absolute;width:1px;height:1px;min-height:0;clip-path:inset(50%);margin:0}
-#hub .safetyLevels label{display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer;border-radius:9px;font-size:.91rem;font-weight:700;background:transparent;color:#345464;min-height:38px;min-width:65px;padding:5px 11px}
+#hub .safetyLevels label{display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer;border-radius:9px;font-size:.91rem;font-weight:700;background:transparent;color:#345464;min-height:40px;min-width:58px;padding:5px 9px;white-space:nowrap}
 #hub .safetyLevels input:checked+label{background:#0a655a;color:white;box-shadow:inset 0 -3px #00483f}
 #hub .safetyLevels input:focus-visible+label{outline:3px solid #1a61b4;outline-offset:2px}
 .safeExtra{justify-content:flex-start;gap:5px 10px;margin-top:10px}
@@ -3131,8 +3143,7 @@ body:has(.fuelModal[open]){overflow:hidden}
  .confidenceFacts strong{font-size:1rem;text-align:right}
  .safeLine:has(.safetyLevels){gap:10px}
  .coverageControl{width:100%;justify-content:space-between}
- .safeLine .safetyLevels{flex:1 1 144px}
- .safetyLevels>div{flex:1}
+ .coverageControl .safetyLevels{flex:1 1 250px}
  .safeLine:has(b){align-items:baseline;display:grid;grid-template-columns:minmax(0,1fr) fit-content(56%)}
  .safeLine b{text-align:right}
 }
@@ -7133,7 +7144,7 @@ function bindPrice(t,c){
  }
  goal.oninput=updateTarget;
  for(const option of container.querySelectorAll('[name="safetyLevel"]')){
-  option.onchange=()=>{if(option.checked){t.safetyLevel=Number(option.value);updateTarget()}}
+  option.onchange=()=>{if(option.checked){t.safetyLevel=option.value==='auto'?null:Number(option.value);updateTarget()}}
  }
  const add=el('applySafety');
  if(add)add.onclick=()=>{
@@ -7152,7 +7163,7 @@ function selectionAdvice(t,info){
  const best=info.ranked[0];
  return `<section class="aiIntro"><div class="qbetween"><strong>Recomendación de IA</strong>${priorityPicker(t)}</div>
  ${best?`<h3>${esc(best.offer.carrier)} · ${esc(best.offer.unit)}</h3>
- <p>${candidateNote(best)} · ${shortConfidence(best)}</p>
+ <p>${candidateNote(best)} · ${shortConfidence(best)}${candidateReserve(best)}</p>
  <small>${best.forecast.known?'Venta sugerida de '+amountText(priceFor(best.cost,quoteTarget(t)))+' para un margen de '+quoteTarget(t)+' %.':'Referencia solo de compra.'} Datos ficticios.</small>
  ${modelExplanation(t,best)}`:'<p>Sin combinación disponible de unidad y chofer. Revisa las restricciones para poder asignar.</p>'}</section>`
 }
@@ -7181,7 +7192,7 @@ function showPlanProposal(t,choice){
   t.rate=t.manualRate?prior:(suggested&&suggested<=500000?suggested:'');
   const comparisonOpen=el('compareCarriers')?.open??(innerWidth>800);
   const row=v=>`<label class="aiOption" for="aiTruck-${v.i}"><input id="aiTruck-${v.i}" type="radio" name="aiTruck" value="${v.i}" ${v===c?'checked':''}>
-   <span><b>${esc(v.offer.carrier)} · ${esc(v.offer.unit)}</b><small>${candidateNote(v)}</small><small class="scoreCandidate">${shortConfidence(v)}</small></span>
+   <span><b>${esc(v.offer.carrier)} · ${esc(v.offer.unit)}</b><small>${candidateNote(v)}</small><small class="scoreCandidate">${shortConfidence(v)}${candidateReserve(v)}</small></span>
    <span><b>${amountText(v.cost)}</b><small>${v.forecast.known?'Costo previsto':'Compra'}</small></span></label>`;
   el('qpanel').innerHTML=`<form id="qForm" aria-labelledby="qTitle">
   <div class="qOverview"><div><div class="eyebrow">Cotización interna · IA local · Datos ficticios</div>
@@ -7310,7 +7321,13 @@ function observeClose(t,sample=false){
  // El tablero conserva el error íntegro de la oferta, aunque el ajuste se limite.
  // Un costo tardío no altera la cronología del cierre.
  t.closedAt??=Date.now();
- const score={estimate:p.cost,base:pesos(p.purchase+p.raw),error,stamp:t.closedAt,reconstructed:!!p.example};
+ // Solo categorías de costo. La espera repercutida al cliente no genera un faltante.
+ const causes=new Set();
+ if(t.extra>0&&t.pass!==1)causes.add('Espera en destino');
+ for(const e of t.expenses||[]){
+  if(e.amount>0)causes.add(['Maniobras','Maniobras en destino','Almacenaje','Seguro adicional'].includes(e.label)?e.label:'Otros costos directos')
+ }
+ const score={estimate:p.cost,base:pesos(p.purchase+p.raw),error,stamp:t.closedAt,reconstructed:!!p.example,causes:[...causes]};
  const v={id:t.observationId,date:t.closedOn,dest:p.dest,provider:p.provider,delta,sample,score};
  if(!validObservation(v))return;
  learning.observations.set(v.id,v);
@@ -7410,7 +7427,7 @@ function quoteAgain(t){
  for(const key of ['clientId','clientLabel','leadId','preset','msg','mode','pack','weight','load','temp','dest','trade','pallets','volume','length','width','height','danger','piece','pL','pW','pH','priority']){
   if(t[key]!==undefined)x[key]=t[key]
  }
- x.parsed=true;x.hasOrigin=true;x.goal=t.prediction.target;x.safetyLevel=t.prediction.safety?.percentile;
+ x.parsed=true;x.hasOrigin=true;x.goal=t.prediction.target;x.safetyLevel=t.prediction.safety?.automatic?null:t.prediction.safety?.percentile;
  const manual=x.load>=2||unavailable('clients',ref('clients',x.clientId))||x.leadId&&unavailable('team',ref('team',x.leadId));
  const choices=manual?[]:quoteOptions(x).ranked;
  if(!choices.length){
@@ -7461,7 +7478,7 @@ function replayScores(history){
    if(!f.known)continue;
    const estimate=pesos(r.cost-r.overrun+f.allowance);
    const item=scoreEntry({date:r.date,lane,provider:r.provider,code:r.code,stamp:0,
-    mine:false,reconstructed:true},estimate,pesos(r.cost-estimate));
+    mine:false,reconstructed:true,causes:r.causes},estimate,pesos(r.cost-estimate));
    if(item)rows.push(item)
   }
  }
@@ -7485,7 +7502,7 @@ function scoredTrips(){
     !Number.isSafeInteger(s.stamp)||typeof s.reconstructed!=='boolean'||!ref('providers',v.provider))continue;
   const t=tripsByKey.get(v.id);
   const item=scoreEntry({date:v.date,lane:v.dest,provider:v.provider,stamp:s.stamp,
-   mine:!v.sample,base:s.base,reconstructed:s.reconstructed,trip:t?.id,code:t?codeFor(t):'Cierre guardado'},s.estimate,s.error);
+   mine:!v.sample,base:s.base,causes:Array.isArray(s.causes)?s.causes:[],reconstructed:s.reconstructed,trip:t?.id,code:t?codeFor(t):'Cierre guardado'},s.estimate,s.error);
   if(item)list.push(item)
  }
  return list.sort((a,b)=>a.date.localeCompare(b.date)||a.stamp-b.stamp)
@@ -7695,7 +7712,7 @@ root.addEventListener('click',ev=>{
 });
 
 // Escenarios internos, independientes de la tarifa y del fondo del operador.
-const safetyRules={days:90,min:20,levels:[90,95]};
+const safetyRules={days:90,min:20,levels:[90,95],recent:10,trigger:.20};
 function reliabilityFor(rows,lane,provider){
  const route=rows.filter(r=>r.lane===lane),direct=route.filter(r=>r.provider===provider);
  const m=scoreMetrics(direct),enough=direct.length>=safetyRules.min;
@@ -7704,7 +7721,7 @@ function reliabilityFor(rows,lane,provider){
  // El costo previsto ya incluye los imprevistos habituales. La reserva
  // cubre únicamente el faltante residual. Conservar los ceros del resto.
  const excess=sample.map(r=>Math.max(0,r.error/r.estimate)).sort((a,b)=>a-b);
- return {label,direct:m,pooled:!enough,n:sample.length,replayed:sample.filter(r=>r.reconstructed).length,excess}
+ return {label,direct:m,pooled:!enough,n:sample.length,replayed:sample.filter(r=>r.reconstructed).length,excess,sample}
 }
 function safetyReference(t,offer,rows){
  return reliabilityFor(rows??filterScores(scoredTrips(),{days:safetyRules.days,source:'all'}),t.dest,offer.provider)
@@ -7718,9 +7735,46 @@ function safetyScenario(profile,cost,percentile,goal){
  const covered=profile.excess.filter(v=>v*cost<=amount+1e-8).length;
  return {percentile,amount,floor,price,basePrice,covered,n:profile.n,pooled:profile.pooled}
 }
-function safetyLevel(t){return t.safetyLevel===95?95:90}
+// La IA local identifica los vecinos. Esta política decide qué cobertura
+// sugerir sin usar el precio de venta, el margen ni la reserva anterior.
+function costlyEvents(rows){
+ const costly=rows.filter(r=>r.error>0&&!r.hit);
+ const counts=new Map();
+ for(const r of costly){
+  for(const cause of new Set(r.causes||[])){
+   if(typeof cause==='string'&&cause.length<=40)counts.set(cause,(counts.get(cause)||0)+1)
+  }
+ }
+ const [cause,count]=[...counts].sort((a,b)=>b[1]-a[1])[0]||['',0];
+ return {n:rows.length,miss:costly.length,cause,count}
+}
+function recommendSafety(c){
+ const p=c.reliability;
+ if(!c.forecast.known||!p||p.n<safetyRules.min)return null;
+ const normal=safetyScenario(p,c.cost,90,0),higher=safetyScenario(p,c.cost,95,0);
+ if(!normal||!higher)return null;
+ const ordered=p.sample.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.stamp||0)-(b.stamp||0));
+ const neighbors=new Set(c.forecast.codes||[]);
+ const matches=ordered.filter(r=>r.code&&neighbors.has(r.code));
+ const recent=costlyEvents(ordered.slice(-safetyRules.recent));
+ const useNeighbors=matches.length>=safetyRules.recent;
+ const reference=costlyEvents(useNeighbors?matches:ordered);
+ const recurrent=v=>v.miss>=v.n*safetyRules.trigger;
+ const reason=higher.amount===normal.amount?'same':p.pooled?'pooled':
+  recurrent(recent)?'recent':recurrent(reference)?'reference':'normal';
+ const scenario=['recent','reference','pooled'].includes(reason)?higher:normal;
+ return {level:scenario.percentile,amount:scenario.amount,reason,recent,reference,useNeighbors,
+  extra:pesos(higher.amount-normal.amount),extraCases:higher.covered-normal.covered}
+}
+function safetyLevel(t){
+ return safetyRules.levels.includes(t.safetyLevel)?t.safetyLevel:null
+}
 function scenarioFor(t,c,goal=quoteTarget(t)){
- return c.forecast.known?safetyScenario(c.reliability,c.cost,safetyLevel(t),goal):null
+ const rec=recommendSafety(c);
+ if(!rec)return null;
+ const manual=safetyLevel(t);
+ const s=safetyScenario(c.reliability,c.cost,manual??rec.level,goal);
+ return {...s,automatic:!manual,recommended:rec.level,recommendedAmount:rec.amount}
 }
 function plannedPrice(t,c){
  if(!c.forecast.known)return null;
@@ -7759,14 +7813,43 @@ function confidencePanel(t,c){
  <p>${m?m.hits+' de '+closeCount(m.n)+' de este transportista quedaron dentro de ±5 % del costo previsto. ':''}Con al menos 20 cierres, la demo marca confiabilidad alta desde 85 % de aciertos, media desde 70 % y baja por debajo. El error medio usa diferencias absolutas.</p>
  <p>La muestra incluye distintas cargas y equipos. Los casos reconstruidos usan solo información anterior al viaje. Es un resultado histórico simulado y no garantiza el costo del próximo viaje.</p></details></section>`
 }
+function reservePercent(amount,cost){
+ return scorePct(amount/cost)
+}
+function candidateReserve(c){
+ const rec=recommendSafety(c);
+ return rec?' · Reserva sugerida '+reservePercent(rec.amount,c.cost):''
+}
+function recommendationText(rec){
+ const {reason,recent,reference,useNeighbors}=rec;
+ const events=reason==='reference'?reference:recent;
+ const source=useNeighbors?'cierres similares':'cierres de la muestra';
+ if(reason==='same')return 'Ambas coberturas requieren la misma reserva en esta muestra.';
+ if(reason==='pooled')return 'Hay pocos cierres del transportista. Usamos la cobertura más prudente de toda la ruta.';
+ const event=events.cause?' '+esc(events.cause)+' en '+events.count+(events.count===1?' caso.':' casos.'):'';
+ if(reason==='normal')return 'En los últimos '+recent.n+' viajes, '+(recent.miss?'solo uno superó':'ninguno superó')+' el costo previsto en más de '+scoreTolerance+' %. La cobertura del 90 % es la referencia para este historial.';
+ const group=reason==='reference'?reference.n+' '+source:'los últimos '+recent.n+' viajes';
+ return events.miss+' de '+group+' superaron el costo previsto en más de '+scoreTolerance+' %.'+event
+}
+function recommendationDetail(rec){
+ const {recent,reference}=rec;
+ const group=rec.useNeighbors?'viajes similares que identificó la IA':'viajes de toda la muestra';
+ return `<p>Revisamos los últimos ${recent.n} cierres y los ${reference.n} ${group}. En cada grupo hubo ${recent.miss} y ${reference.miss} viajes, respectivamente, que superaron el costo previsto en más de ${scoreTolerance} %. Un viaje puede aparecer en ambos grupos.</p>
+ <p>La demo sugiere 95 % si esos sobrecostos se presentaron en al menos ${safetyRules.trigger*100} % de cualquiera de los dos grupos o si solo hay referencia de ruta. En los demás casos sugiere 90 %, incluido el empate en pesos. Si hay menos de ${safetyRules.recent} viajes similares evaluables, se usa toda la muestra para el segundo grupo.</p>
+ <p>Pasar del 90 % al 95 % aumenta la reserva en ${amountText(rec.extra)} y cubre ${rec.extraCases} ${rec.extraCases===1?'cierre adicional':'cierres adicionales'} de la muestra histórica.</p>`
+}
 function safetyPanel(t,c){
- const s=scenarioFor(t,c);
- if(!s)return '<div class="safeWarning">Sin reserva sugerida. Faltan datos para calcularla. Revisa las condiciones y el precio con el transportista.</div>';
+ const rec=recommendSafety(c);
+ if(!rec)return '<div class="safeWarning">Sin reserva sugerida. Faltan datos para calcularla. Revisa las condiciones y el precio con el transportista.</div>';
  return `<section class="safetyBox" aria-labelledby="safetyTitle">
- <div class="safeLine"><h3 id="safetyTitle">Reserva de seguridad</h3>
+ <div class="safeLine"><h3 id="safetyTitle">Reserva de seguridad</h3><span class="safeMode" id="safeMode"></span></div>
+ <div class="autoRationale">
+ <strong id="reserveRecommendation">La IA sugiere reservar ${reservePercent(rec.amount,c.cost)} del costo<span id="manualReference"> · ${amountText(rec.amount)} con ${rec.level} % de cobertura</span></strong>
+ <p id="reserveReason">${recommendationText(rec)}</p>
+ </div>
  <div class="coverageControl"><span aria-hidden="true">Cobertura histórica</span><fieldset class="safetyLevels"><legend class="vh">Cobertura histórica de sobrecostos</legend>
- ${safetyRules.levels.map(q=>`<div><input type="radio" name="safetyLevel" id="coverage-${q}" value="${q}" ${s.percentile===q?'checked':''}>
- <label for="coverage-${q}">${q} %</label></div>`).join('')}</fieldset></div></div>
+ ${['auto',...safetyRules.levels].map(q=>`<div><input type="radio" name="safetyLevel" id="coverage-${q}" value="${q}" ${(safetyLevel(t)??'auto')===q?'checked':''} aria-describedby="reserveRecommendation">
+ <label for="coverage-${q}">${q==='auto'?'Auto · '+rec.level+' %':q+' %'}</label></div>`).join('')}</fieldset></div>
  <div class="safeExtra"><strong id="safetyAmount"></strong><span id="safetyRate"></span></div>
  <p id="safetySample"></p>
  <div class="safeLine safeFloor"><span>Costo con reserva</span><b id="safetyFloor"></b></div>
@@ -7776,15 +7859,18 @@ function safetyPanel(t,c){
  <div id="safetyAdvice" role="status" aria-atomic="true"></div>
  <button id="applySafety" type="button" class="primary">Usar precio con reserva</button>
  <details><summary>Cómo se calcula la reserva</summary>
- <p>90 % es la referencia inicial. Elige 95 % para contemplar más sobrecostos históricos. Ordenamos los faltantes como porcentaje del costo previsto, contando como cero los viajes sin faltante. Usamos el primer valor que alcanza la cobertura elegida y lo aplicamos al costo de hoy, redondeado hacia arriba a pesos.</p>
+ ${recommendationDetail(rec)}
+ <p>La cobertura indica qué proporción de cierres buscamos cubrir. La reserva es el monto adicional sobre el costo previsto. Ordenamos los faltantes como porcentaje del costo previsto, contando como cero los viajes sin faltante. Usamos el primer valor que alcanza la cobertura elegida y lo aplicamos al costo de hoy, redondeado hacia arriba a pesos.</p>
  <p>El costo previsto ya incluye los imprevistos habituales. La reserva contempla solo lo que faltó después de descontar extras recuperados del cliente. No mueve dinero ni se suma al fondo del chofer.</p>
  <p>Para conservar el margen dividimos el costo con reserva entre uno menos el margen y redondeamos hacia arriba a centenas. Son escenarios antes de IVA, gastos generales e ISR. Puede haber pérdidas si los costos son mayores.</p></details></section>`
 }
 function renderSafety(t,c,s,rate,valid,maximum){
  const apply=el('applySafety');if(!apply||!s)return;
  const delta=s.price?pesos(s.price-s.basePrice):0;
+ el('safeMode').textContent=s.automatic?'Automática':'Manual · '+s.percentile+' %';
+ el('manualReference').hidden=s.automatic||s.percentile===s.recommended;
  el('safetyAmount').textContent=signedMoney(s.amount);
- el('safetyRate').textContent=scorePct(s.amount/c.cost)+' del costo previsto';
+ el('safetyRate').textContent=s.automatic?'para cubrir el '+s.percentile+' % del historial':scorePct(s.amount/c.cost)+' del costo previsto';
  el('safetySample').textContent='Habría cubierto '+s.covered+' de '+s.n+' cierres '+(s.pooled?'de toda la ruta.':'con este transportista en la ruta.');
  el('safetyFloor').textContent=amountText(s.floor);
  el('safetyGoal').textContent=s.price?'Precio para conservar '+quoteTarget(t)+' %':'Precio con reserva';
@@ -7808,14 +7894,15 @@ function renderSafety(t,c,s,rate,valid,maximum){
  const active=t.withSafety&&s.price===rate;
  if(active)msg='Precio con reserva aplicado. '+msg;
  el('safetyAdvice').classList.toggle('warn',warning);
- el('safetyAdvice').textContent=msg;
+ el('safetyAdvice').innerHTML=`<span class="vh">${s.automatic?'Automática':'Manual'} · cobertura de ${s.percentile} % · reserva de ${amountText(s.amount)}. </span>${esc(msg)}`;
  apply.hidden=!s.price||s.price>maximum||active||!delta||!!meets;
  apply.textContent='Usar '+(s.price?amountText(s.price):'precio')+' con reserva'
 }
 function safetyReview(p,error){
  const s=p.safety;
  const diff=pesos(s.amount-error);
- return `<p class="safetyReview"><b>Reserva ${s.applied?'aplicada':'simulada'} · ${s.percentile} %</b> · ${amountText(s.amount)} sobre el costo previsto. El costo a cargo ${diff===0?'coincidió con el escenario.':'quedó '+amountText(Math.abs(diff))+(diff>0?' por debajo':' por encima')+' del escenario de '+amountText(s.floor)+'.'} La reserva no se registra como gasto.</p>`
+ return `<p class="safetyReview"><b>Reserva ${s.applied?'aplicada':'simulada'} · cobertura del ${s.percentile} %</b> · ${amountText(s.amount)} (${reservePercent(s.amount,p.cost)} del costo previsto). El costo a cargo ${diff===0?'coincidió con el escenario.':'quedó '+amountText(Math.abs(diff))+(diff>0?' por debajo':' por encima')+' del escenario de '+amountText(s.floor)+'.'} La reserva no se registra como gasto.</p>
+ <p class="safetyChoice">${s.automatic?'Seleccionaste el modo automático. La próxima cotización usará el historial actualizado.':'Elegiste la cobertura manual. La IA recomendó reservar '+reservePercent(s.recommendedAmount,p.cost)+' ('+amountText(s.recommendedAmount)+') para cubrir el '+s.recommended+' % del historial.'}</p>`
 }
 
 
